@@ -1,7 +1,10 @@
-/* ═════════════════ بروفايل المعمل ═════════════════ */
-/* بطاقة تعريف عامة — رابطها يُفتح دون رمز دخول، وما فيها ولا رقم من حساباتك.
-   تنشارك مع الزبائن والموردين مثل أي بطاقة رقمية. */
-function profUrl(){ return str(ST.appUrl||'') ? (str(ST.appUrl)+'?p=1') : ''; }
+/* ═════════════════ بطاقة المعمل ═════════════════ */
+/* صفحة عامة (src/card) تُفتح دون دخول، وتقرأ من الخادم معلومات التواصل فقط. */
+function profUrl(){ return str(ST.appUrl||''); }
+function profOn(v){
+  busy(true);
+  srv('mutate',['cfg','setting',{ key:'بطاقة المعمل العامة', value:v?'':'موقوفة' }],function(){ busy(false); hardReload(); },function(e){ busy(false); fail(e); });
+}
 function profGet(){
   var P=ST.prof||{};
   return { name:str(P.name)||FACT.name, owner:str(P.owner)||FACT.owner,
@@ -10,12 +13,10 @@ function profGet(){
            mail:str(P.mail)||FACT.mail, addr:str(P.addr)||FACT.addr,
            map:str(P.map)||'' };
 }
-/* رمز QR — ينتولّد مرة واحدة على الخادم وبينحفظ بالإعدادات،
-   وبعدها منعرضه جاهز. ما عاد في محرّك QR بالواجهة. */
+/* رمز QR يُحسب في core.js من رابط البطاقة */
 function qrSvgOf(){
   var v=str(ST.qrSvg||'');
-  if(!v) return '<div class="empty">يُولَّد الرمز عند أول فتح للبروفايل — '
-    + 'حدّث الصفحة إن لم يظهر</div>';
+  if(!v) return '';
   return v.replace('<svg ','<svg id="qrsvg" ');
 }
 function scrProf(){
@@ -32,11 +33,11 @@ function scrProf(){
    +   pfAct('phone','اتصال', telHref(P.phone))
    +   pfAct('whats','واتساب','https://wa.me/'+str(P.whats).replace(/\D/g,''))
    +   pfAct('mail','إيميل','mailto:'+P.mail)
-   +   pfAct('pin','الموقع', P.map||('https://www.google.com/maps/search/'+encodeURIComponent(P.addr)))
+   +   pfAct('pin','الموقع', /^https:\/\//.test(P.map)?P.map:('https://www.google.com/maps/search/'+encodeURIComponent(P.addr)))
    + '</div></div>';
   if(!url){
-    h+='<div class="card pad" style="margin-top:14px;color:var(--red);font-size:13.5px">'
-     + 'البطاقة العامة غير مفعّلة بعد.</div>';
+    h+='<div class="card pad" style="margin-top:14px;text-align:center"><p style="margin:0 0 12px;font-weight:700">البطاقة موقوفة</p>'
+     + (canEdit()?'<button class="btn" onclick="profOn(1)">تفعيل البطاقة</button>':'')+'</div>';
     return h;
   }
   h+= sec('الرابط الذي تشاركه','يُفتح دون رمز دخول',null,null,'share')
@@ -61,9 +62,10 @@ function scrProf(){
    + pfRow('mail','الإيميل','<bdi dir="ltr">'+esc(P.mail)+'</bdi>')
    + pfRow('pin','العنوان',esc(P.addr))
    + '</div>'
-   + '<div class="pad"><button class="btn" onclick="openProfEdit()">عدّل معلومات البروفايل</button>'
+   + '<div class="pad"><button class="btn" style="width:100%" onclick="openProfEdit()">تعديل معلومات البطاقة</button>'
    + '<button class="btn g" style="width:100%;margin-top:9px" onclick="profVcard()">'
-   +   'حفظ بطاقة جهة الاتصال</button></div></div>';
+   +   'حفظ جهة الاتصال</button>'
+   + (canEdit()?'<button class="btn g" style="width:100%;margin-top:9px" onclick="profOn(0)">إيقاف البطاقة العامة</button>':'')+'</div></div>';
   return h;
 }
 function pfAct(ic,t,href){
@@ -127,7 +129,7 @@ var PROF_F = [
 ];
 function openProfEdit(){
   var P=profGet();
-  $('modal').innerHTML='<h3>معلومات البروفايل</h3>'
+  $('modal').innerHTML='<h3>معلومات البطاقة</h3>'
     + PROF_F.map(function(f){
         return '<div class="fld"><label>'+esc(f[1])+'</label>'
           + '<input id="pf_'+f[0]+'" type="text"'

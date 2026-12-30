@@ -176,6 +176,7 @@ function impOpen(inp){
           var o={}, any=0; C.forEach(function(c,i){ if(c.charAt(0)==='=') return; var v=r[i]; if(typeof v==='string') v=v.trim(); if(v===''||v==null) return;
             if(K.NUM.indexOf(c)>-1){ if(isNaN(Number(v))){ R.warn.push(nm+': قيمة غير رقمية «'+v+'»'); return; } v=Number(v); } o[c]=v; any=1; });
           if(!any) return;
+          if(o.month) o.month=str(o.month).slice(0,7);
           var id=str(o.id).trim(); delete o.id;
           if(!id||seen[id]){ if(id) R.warn.push(nm+': المعرّف '+id+' مكرّر'); id=k.charAt(0)+'-x'+Math.random().toString(36).slice(2,10); }
           seen[id]=1; n++; R.recs.push([k,id,o]);
@@ -184,6 +185,12 @@ function impOpen(inp){
       }); }); },Promise.resolve());
   }).then(function(){ return X.sheet(K.TAB.cfg); }).then(function(rows){
     (rows||[]).slice(1).forEach(function(r){ var k=str(r[0]).trim(); if(k&&!K.secret(k)) R.settings[k]=str(r[1]); });
+    /* لون كل مستخدم وشكله في هذه النسخة يبقيان كما اختارهما */
+    if(ST.themeKey){ R.settings[ST.themeKey]=THEME; R.settings[ST.themeKey.replace('الثيم','الشكل')]=SKIN; }
+    delete R.settings['الثيم'];
+    /* المراجعة تكمل من أقدم تاريخ مراجعة في الدفتر القديم، لا من الصفر */
+    var rv=Object.keys(R.settings).filter(function(k){ return k.indexOf('مراجعة:')===0&&R.settings[k]; }).map(function(k){ return R.settings[k]; }).sort()[0];
+    if(rv&&ST.me&&!R.settings['مراجعة:'+ST.me.name]) R.settings['مراجعة:'+ST.me.name]=rv;
     R.settings['الشركاء']=str(R.settings['الشركاء'])||str(R.settings['نسب الشركاء الحالية']).split(/[·،,\n]+/).map(function(x){ return x.split(':')[0].trim(); }).filter(String).join(',')||PTRN.join(',');
     return X.sheet(K.TAB.log);
   }).then(function(rows){

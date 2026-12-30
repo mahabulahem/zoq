@@ -47,7 +47,7 @@ var PAGES = {
   cat1:{ draw:function(){ return scrCat1(); }, title:'حركة تصنيف', nav:'exp' },
   yinv1:{ draw:function(){ return scrYinv1(); }, title:'فاتورة شراء خيط', nav:'more' },
   ai:{ draw:function(){ return scrAi(); }, title:'المساعد الذكي', nav:'more' },
-  prof:{ draw:function(){ return scrProf(); }, title:'بروفايل المعمل', nav:'more' },
+  prof:{ draw:function(){ return scrProf(); }, title:'بطاقة المعمل', nav:'more' },
   home:{ draw:function(){ return ezOn()?ezHome():scrHome(); }, title:'دفتر المعمل' },
   exp:{ draw:function(){ return scrExp(); }, title:'المصاريف' },
   sal:{ draw:function(){ return scrSal(); }, title:'المبيعات' },

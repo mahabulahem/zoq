@@ -1,7 +1,7 @@
 /* ═════════════════ الوضع السهل ═════════════════
    أزرار كبيرة، وسؤال واحد في كل شاشة، ومراجعة قبل الحفظ.
    المستخدم يحدّد من الإعدادات الأزرار والشريط السفلي وشريط الأرقام، ومحفوظة في حسابه:
-   ST.prefs.ez = { on, h:[الأزرار], b:[الشريط السفلي], f:[الأرقام], n:{مفتاح:اسم}, s:[البارزة], c:أعمدة, z:حجم الخط, tel:{n,t} } */
+   ST.prefs.ez = { on, h:[الأزرار], b:[الشريط السفلي], f:[الأرقام], n:{مفتاح:اسم}, s:[البارزة], c:أعمدة, z:حجم الخط } */
 var EZDEF={ h:['a:sal','a:pay','a:exp','a:syp','a:prod','a:pkOut','a:pkIn','e:due','e:win','e:list'], b:['e:home','e:list','e:cash','e:due','e:set'], f:['usd','syp','dues'], s:['a:sal'], n:{}, c:2, z:1 };
 var EZZ=[['1','عادي'],['1.15','كبير'],['1.3','كبير جداً']];
 /* شاشة كل أداة سهلة، ليضيء زرها في الشريط */
@@ -28,7 +28,7 @@ function ezTools(){
   var L=[['e:home','الرئيسية','home',openPage('home')],['e:list','ما سجّلته','sheet',openPage('ezlist')],['e:cash','الصندوق','wallet',openPage('ezcash')]];
   if(canSee('cust')) L.push(['e:due','من عليه لنا','debt',openPage('ezdue')]);
   if(canSee('mcl')) L.push(['e:win','كم ربحنا','chart',openPage('ezwin')]);
-  L.push(['e:help','اتصال للمساعدة','phone',ezCall],['e:set','الإعدادات','cfg',openPage('ezset')]);
+  L.push(['e:set','الإعدادات','cfg',openPage('ezset')]);
   return L.map(function(r){ return { g:'ez', k:r[0], n:r[1], ic:r[2], f:r[3] }; })
     .concat(tools().filter(function(t){ return ['ez','a:play','home','keys'].indexOf(t.k)<0; }));
 }
@@ -115,22 +115,13 @@ function scrEzList(){
   return h+'</div>'+(n<L.length?ezBtn({ n:'عرض المزيد' },'mid','EZN0+=30;renderBody()'):'');
 }
 function scrEzSet(){
-  var p=ezP(), t=p.tel||{};
+  var p=ezP();
   return '<div class="ezrows"><h2>حجم الخط</h2></div><div class="ezseg">'+EZZ.map(function(z){ return '<button aria-pressed="'+(String(p.z)===z[0])+'" onclick="ezSave({z:'+z[0]+'});render()">'+z[1]+'</button>'; }).join('')+'</div>'
     + '<div class="ezg c1">'+ezBtn({ n:'تعديل الأزرار والشرايط', ic:'edit' },'star',"go('ezcfg')")
-    + ezBtn({ n:'الألوان', ic:'drop' },'',"go('look')")
-    + (t.t?ezBtn({ n:'اتصال بـ '+(t.n||t.t), ic:'phone' },'','ezCall()'):'')+'</div>'
+    + ezBtn({ n:'الألوان', ic:'drop' },'',"go('look')")+'</div>'
     + '<div class="ezrows"><h2>بصمة الوجه أو الإصبع</h2></div><div class="ezform">'+pkCard()+'</div>'
-    + '<div class="ezrows"><h2>من يساعدك؟</h2></div><div class="ezform"><label>الاسم<input id="ezhn" value="'+esc(t.n||'')+'"></label><label>رقم الهاتف<input id="ezht" type="tel" dir="ltr" value="'+esc(t.t||'')+'"></label>'
-    + '<button class="btn" onclick="ezTel()">حفظ</button></div>'
     + '<div class="ezg c1">'+ezBtn({ n:'الوضع المتطور', ic:'out' },'','ezTog(0)')+ezBtn({ n:'خروج من الحساب', ic:'out' },'no','logout()')+'</div>';
 }
-function ezTel(){
-  var n=$('ezhn').value.trim(), t=$('ezht').value.trim();
-  if(t&&!/^[+\d\s\-()]{6,}$/.test(t)) return toast('رقم هاتف غير صالح');
-  ezSave({ tel:{ n:n.slice(0,40), t:t.slice(0,24) } }); render(); toast('حُفظ ✓');
-}
-function ezCall(){ var t=ezP().tel; if(!t||!t.t){ go('ezset'); toast('اكتب رقم من يساعدك'); return; } location.href='tel:'+t.t.replace(/[^+\d]/g,''); }
 
 /* ═══ تخصيص الأزرار والشرايط ═══ */
 var EZW={ h:'الأزرار الكبيرة', b:'الشريط السفلي', f:'شريط الأرقام' };

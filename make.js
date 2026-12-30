@@ -17,5 +17,6 @@ const html=rd('index.html').replace(/__URL__/g,url).replace(/__VERSION__/g,V);
 const secret=[/localhost/,/@gmail/,/\+963/].filter(r=>!local&&r.test(js+css+html+cfg));if(secret.length)throw new Error('بيانات لا يجوز نشرها: '+secret);
 fs.mkdirSync(OUT,{recursive:true});const w=(f,t)=>fs.writeFileSync(p.join(OUT,f),t);
 w('app.js',js);w('style.css',css);w('index.html',html);w('config.js',cfg);
+fs.mkdirSync(p.join(OUT,'card'),{recursive:true});for(const f of ['index.html','card.css','card.js'])w('card/'+f,rd('card/'+f).replace(/__URL__/g,url).replace(/__VERSION__/g,V));
 for(const f of ['core.js','logo.js','icon-180.png','icon-512.png','manifest.webmanifest'])fs.copyFileSync(p.join(S,f),p.join(OUT,f));
 console.log(V,OUT,(js.length/1024|0)+'KB js',(css.length/1024|0)+'KB css');

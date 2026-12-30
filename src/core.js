@@ -10,7 +10,8 @@ function ss_(){ return { getUrl:function(){ return ''; }, getSpreadsheetTimeZone
 var _OUT=null, Utilities={ formatDate:function(d){ var z=function(n){ return (n<10?'0':'')+n; }; return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()); } };
 function sheet_(){ return { getRange:function(){ return { setNumberFormat:function(){} }; } }; }
 function writeBlock_(s,v){ _OUT=v; }
-function appUrl_(){ return String(_CFG['رابط البطاقة العامة']||''); }
+/* عنوان بطاقة المعمل العامة: مجلد card بجانب البرنامج */
+function appUrl_(){ return typeof location==='undefined'||_CFG['بطاقة المعمل العامة']==='موقوفة' ? '' : location.origin+location.pathname.replace(/[^\/]*$/,'')+'card/'; }
 function qrCached_(t,px){ return qrSvg_(t,px); }
 var SECRET=['مفتاح المساعد','توكن بوت تيليغرام','سر رابط تيليغرام','رمز الدخول','رمز ربط تيليغرام','محادثات تيليغرام','تتبّع تيليغرام'];
 var TAB = {
@@ -156,6 +157,15 @@ var QR_AL = {
   6:[6,34], 7:[6,22,38], 8:[6,24,42], 9:[6,26,46], 10:[6,28,50]
 };
 var QR_EXP = [], QR_LOG = [];
+(function () {
+  var x = 1, i;
+  for (i = 0; i < 255; i++) {
+    QR_EXP[i] = x; QR_LOG[x] = i;
+    x <<= 1;
+    if (x & 256) x ^= 285;                 /* كثير الحدود ١٠٠٠١١١٠١ */
+  }
+  for (i = 255; i < 512; i++) QR_EXP[i] = QR_EXP[i - 255];
+})();
 var PROF_DEF={name:'معمل ذوق للجوارب الفاخرة',owner:'',slogan:'تصنيع جوارب بجودة فاخرة وأسعار منافسة',items:'',phone:'',whats:'',mail:'',addr:'',map:''};
 var NUM=['amount', 'rate', 'dozens', 'deliv', 'cost', 'price',
      'total', 'monthly', 'months', 'done',
@@ -261,7 +271,7 @@ function stateFrom_(S) {
                 keep: (_USR && _USR.keep === false) ? 0 : 1 },
     hasUsers: users_().filter(function (u) { return u.active && u.pin; }).length,
     qrSvg:    (function () {
-                try { var u = appUrl_(); return u ? qrCached_(u + '?p=1', 206) : ''; }
+                try { var u = appUrl_(); return u ? qrCached_(u, 206) : ''; }
                 catch (e) { return ''; }
               })(),
     ordSsId:  String(cfg[CFG_ORD_SS] || '').trim(),
@@ -313,7 +323,7 @@ function qrSvg_(text, px) {
   return '<svg viewBox="0 0 ' + tot + ' ' + tot + '" width="' + px + '" height="' + px
     + '" shape-rendering="crispEdges" role="img" aria-label="QR">'
     + '<rect width="' + tot + '" height="' + tot + '" fill="#fff"/>'
-    + '<path d="' + d + '" fill="#0C5A55"/></svg>';
+    + '<path d="' + d + '" fill="#002623"/></svg>';
 }
 function qrMul(a, b) { return (a === 0 || b === 0) ? 0 : QR_EXP[QR_LOG[a] + QR_LOG[b]]; }
 function qrGen(n) {
