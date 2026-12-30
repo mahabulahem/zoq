@@ -152,3 +152,4 @@ main{padding-top:14px}
 #modal .fld .chps{margin-top:7px}
 @media(min-width:821px){.grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.slist{padding-bottom:40px}}
 @media(min-width:821px){.cols{margin-top:16px}}
+:root[data-base=dark]{color-scheme:dark}:root[data-base=light]{color-scheme:light}.slist{scrollbar-color:var(--line) transparent}
