@@ -1,0 +1,14 @@
+/* ═══ هوية ذوق: لونان فقط. القطع المتجاورة تتبادل اللونين ═══ */
+[data-duo=light] :is(.sl,.dw).b .base,[data-duo=dark] :is(.sl,.dw).b .base{fill:var(--bg);stroke:var(--nav)}
+:is([data-duo=light],[data-duo=dark]) :is(.sl,.dw).b{color:var(--acc)}
+:is([data-duo=light],[data-duo=dark]) :is(.sl,.dw).b .knit{stroke:var(--acc)}
+:is([data-duo=light],[data-duo=dark]) .dw.free .base{fill-opacity:.8}
+[data-duo=dark] :is(.sl,.dw).y .knit{stroke:var(--navInk)}
+:is([data-duo=light],[data-duo=dark]) .sl:is(.on,.hit,:active,:focus-visible) .base,:is([data-duo=light],[data-duo=dark]) .dw:is(.hit,:active,:focus-visible) .base{fill:var(--gold)}
+:is([data-duo=light],[data-duo=dark]) .sl:is(.on,.hit,:active,:focus-visible),:is([data-duo=light],[data-duo=dark]) .dw:is(.hit,:active,:focus-visible){color:var(--goldInk)}
+:is([data-duo=light],[data-duo=dark]) :is(.hub>circle,.dhub .core){stroke:var(--nav)}
+:is([data-duo=light],[data-duo=dark]) :is(.dhub .spool,#toast svg){stroke:var(--acc)}
+:is([data-duo=light],[data-duo=dark]) .fk.b{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--nav)}
+:is([data-duo=light],[data-duo=dark]) .hero{background:var(--nav);color:var(--navInk)}
+[data-duo=dark] .hero .dv.neg{color:#8c0f08}
+[data-duo=dark] #sync.err{color:#7a0d06}

@@ -207,7 +207,7 @@ function stateFrom_(S) {
     rate:     Number(cfg['سعر الدولار'] || 13100),
     cats:     csv_(cfg['التصنيفات']),
     theme:    String(cfg['الثيم:' + (((_USR && _USR.id) || 'owner'))]
-                     || cfg['الثيم'] || 'teal-l'),
+                     || cfg['الثيم'] || 'zoq'),
     themeKey: 'الثيم:' + (((_USR && _USR.id) || 'owner')),
     aiOn:     !!String(cfg[AI_KEY_NAME] || '').trim(),
     aiModel:  String(cfg[AI_MODEL_NAME] || '').trim(),
