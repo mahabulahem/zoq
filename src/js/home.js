@@ -103,47 +103,24 @@ function scrHome(){
       +qty(b.remQ)+' دزينة</div></div>');
     h+='<div class="hero">';
     if(on.cash){
-      var SF=b.sf||{};
-      var _cs=b.csh||{usd:0,syp:0}, _sh=b.sham||{usd:0,syp:0};
-      h+='<div class="lab">السيولة الحالية بالمعمل</div>'
-       + '<div class="duo">'
-       +   '<div><div class="dk">'+(_cs.usd<0?'عجز نقدي دولار':'سيولة نقدية — دولار')+'</div>'
-       +     '<div class="dv'+(_cs.usd<0?' neg':'')+'">'
-       +     (_cs.usd<0?'−':'')+'$'+money(Math.abs(_cs.usd))+'</div></div>'
-       +   '<div><div class="dk">سيولة نقدية — سوري</div>'
-       +     '<div class="dv">'+qty(_cs.syp)
-       +     '<span class="du">ل.س</span></div></div>'
-       + '</div>'
-       + '<div class="duo sm">'
-       +   '<div><div class="dk">شام كاش — دولار</div>'
-       +     '<div class="dv">$'+money(_sh.usd)+'</div></div>'
-       +   '<div><div class="dk">شام كاش — سوري</div>'
-       +     '<div class="dv">'+qty(_sh.syp)+'<span class="du">ل.س</span></div></div>'
-       + '</div>'
-       + '<div class="duo sm tot">'
-       +   '<div><div class="dk">السيولة الكلية — دولار</div>'
-       +     '<div class="dv'+(b.usd<0?' neg':'')+'">'
-       +     (b.usd<0?'−':'')+'$'+money(Math.abs(b.usd))+'</div></div>'
-       +   '<div><div class="dk">السيولة الكلية — سوري</div>'
-       +     '<div class="dv">'+qty(b.syp)+'<span class="du">ل.س</span></div></div>'
-       + '</div>'
-       + '<div class="sub">'
-       +   (b.syp>0
-          ? ('≈ '+usd(b.sypUsd)+' · الإجمالي بالدولار '+usd(b.cash))
-          : (b.syp<-0.5
-             ? ('رصيد الليرة بالسالب ≈ '+usd(b.sypUsd)
-                + ' — أنفقت ليرات أكثر مما صرّفت. سجّل عملية تصريف ليعود الرصيد إلى الصفر.')
-             : 'رصيد نقدي حالي — لا يتأثر بالفترة'))
+      /* النقد في الصندوق فقط، ومحفظة شام كاش تظهر في مطابقة السيولة */
+      var cs=b.csh||{usd:0,syp:0}, sy=cs.syp?(b.syp?b.sypUsd/b.syp:1/(Number(ST.rate)||13100))*cs.syp:0;
+      h+='<div class="duo">'
+       +   '<div><div class="dk">'+(cs.usd<0?'عجز نقدي — دولار':'السيولة — دولار')+'</div>'
+       +     '<div class="dv'+(cs.usd<0?' neg':'')+'">'+(cs.usd<0?'−':'')+'$'+money(Math.abs(cs.usd))+'</div></div>'
+       +   '<div><div class="dk">السيولة — سوري</div>'
+       +     '<div class="dv'+(cs.syp<-0.5?' neg':'')+'">'+qty(cs.syp)+' <span class="du">ل.س</span></div></div>'
        + '</div>';
+      if(cs.syp) sp.unshift('<div><div class="k">الإجمالي بالدولار</div><div class="v">'+usd(r2(cs.usd+sy))+'</div></div>');
     }
     if(sp.length) h+='<div class="split"'+(on.cash?'':' style="border-top:0;margin-top:0;padding-top:0"')
       +'>'+sp.join('')+'</div>';
     h+='</div>';
   }
-  /* البلاطات السريعة: أول أربعة من اختصارات المستخدم */
-  var K=keyList().slice(0,4);
-  if(K.length) h+='<div class="qk">'+K.map(function(t){
-    return '<button onclick="toolRun(\''+t.k+'\')"><i>'+svg(t.ic,1.8)+'</i><span>'+esc(t.n)+'</span></button>'; }).join('')+'</div>';
+  /* شريط الاختصارات: كل ما اختاره المستخدم */
+  h+='<div class="qk">'+keyList().map(function(t){
+    return '<button onclick="toolRun(\''+t.k+'\')"><i>'+svg(t.ic,1.8)+'</i><span>'+esc(t.n)+'</span></button>'; }).join('')
+    + '<button class="ed" onclick="go(\'keys\')"><i>'+svg('plus',2)+'</i><span>إضافة وترتيب</span></button></div>';
 
   h+=homeAlerts(f,b,on);
   h+=periodBar();

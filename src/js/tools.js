@@ -51,7 +51,7 @@ function tools(){
     ['cfgWeek','المصاريف الأسبوعية','cal',openPage('cfgWeek'),'كلفة أجار']
   ]);
   if(REV.rev) a('rep',1,[['rev','مراجعة التغييرات','task',function(){ revOpen(); }],['cash','مطابقة السيولة','wallet',function(){ ccOpen(); },'جرد']]);
-  a('set',1,[['look','الألوان والتصميم','drop',openPage('look'),'مظهر ثيم داكن فاتح'],['a:flip','أبيض / أسود','drop',flipDuo,'هوية تركواز داكن فاتح'],['keys','اختصاراتي','bolt',openPage('keys'),'دولاب'],['a:reload','تحديث البيانات','home',function(){ reload(); }],['a:play','عرض الافتتاحية','ai',function(){ splashShow(); }]]);
+  a('set',1,[['look','الألوان والتصميم','drop',openPage('look'),'مظهر ثيم داكن فاتح'],['a:flip','أبيض / أسود','drop',flipDuo,'هوية خلفية داكن فاتح'],['keys','اختصاراتي','bolt',openPage('keys'),'دولاب'],['a:reload','تحديث البيانات','home',function(){ reload(); }],['a:play','عرض الافتتاحية','ai',function(){ splashShow(); }]]);
   a('set',all,[['bk','النسخ الاحتياطية','cloud',openPage('bk')],['a:exportc','تصدير CSV','csv',function(){ openExport(); },'إكسل'],['cfg','الإعدادات','cfg',openPage('cfg')],['usr','الحسابات والصلاحيات','cust',openPage('usr'),'مستخدم']]);
   a('set',1,[['a:out','خروج','out',function(){ logout(); }]]);
   return L.filter(function(t){ return !PAGES[t.k]||(canSee(t.k)&&(t.k!=='usr'||canEdit())); });
@@ -74,7 +74,7 @@ function keyIds(){ return keyList().map(function(t){ return t.k; }); }
 function keyMove(i,d){ var L=keyIds(), j=i+d; if(j<0||j>=L.length) return; var x=L[i]; L[i]=L[j]; L[j]=x; keySave(L); renderBody(); }
 function keyTog(k){
   var L=keyIds(), i=L.indexOf(k);
-  if(i>=0) L.splice(i,1); else if(L.length>=30){ toast('الحد الأقصى ٣٠ اختصاراً'); return; } else L.push(k);
+  if(i>=0) L.splice(i,1); else L.push(k);
   keySave(L); renderBody();
 }
 function keyReset(){ keySave(TOOLDEF.slice()); renderBody(); toast('عادت الاختصارات الأصلية'); }

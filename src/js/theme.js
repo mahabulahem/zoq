@@ -2,7 +2,7 @@
 /* كل ثيم = أساس (فاتح/داكن) + لون رئيسي. ألوان المخططات ثابتة عن قصد —
    هي مفحوصة لعمى الألوان وتغييرها يكسر القراءة. */
 var THEMES = [
-  /* هوية ذوق: لونان فقط، تركواز على أبيض أو على أسود */
+  /* هوية ذوق: لونان فقط، أخضر عميق ورملي ذهبي، على صفحة بيضاء أو سوداء */
   {id:'zoq',      n:'هوية ذوق · حسب الجهاز',    base:'auto',  duo:1},
   {id:'zoq-w',    n:'هوية ذوق · خلفية بيضاء',   base:'light', duo:1},
   {id:'zoq-b',    n:'هوية ذوق · خلفية سوداء',   base:'dark',  duo:1},
@@ -31,17 +31,14 @@ var BASE = {
           red:'#e58279', grn:'#5fc47e', amb:'#d9a441',
           sh:'0 1px 2px rgba(0,0,0,.4)', sh2:'0 6px 20px rgba(0,0,0,.5)' }
 };
+/* لون الصفحة أبيض أو أسود. البطاقات والأشرطة خضراء دائماً، وألوان ما فوقها في css/duo.css */
+var ZQG='#054239', ZQT='#b9a779';
+var DUOB={ nav:ZQG, navInk:'#ffffff', gold:ZQT, goldInk:ZQG, card:ZQG, card2:'#0b5046', line:'#2f5f53', grid:'#2b5d52',
+           s1:ZQT, s2:'#6fb3a4', num:'#ffffff', numD:'#cfdcd8', a2bg:'#0f5a4f', a3bg:'#0f5a4f', accBg:'#0f5a4f',
+           sh:'0 1px 3px rgba(0,0,0,.18)', sh2:'0 8px 24px rgba(0,0,0,.28)' };
 var DUO = {
-  light:{ nav:'#00827b', navInk:'#ffffff', acc:'#00827b', gold:'#8debe3', goldInk:'#00332f',
-          bg:'#ffffff', card:'#ffffff', card2:'#effaf9', ink:'#005c57', mut:'#3d7d79', line:'#bfe4e1', grid:'#d9f0ee',
-          s1:'#00827b', s2:'#7ccbc5', red:'#b3261e', grn:'#00827b', amb:'#8a5a00',
-          num:'#00706a', numD:'#3d7d79', hdr:'#00827b', a2:'#00706a', a3:'#00706a', a2bg:'#e3f6f4', a3bg:'#e3f6f4', accBg:'#e3f6f4',
-          sh:'0 1px 3px rgba(0,90,85,.10)', sh2:'0 6px 20px rgba(0,90,85,.14)' },
-  dark: { nav:'#1fcfc2', navInk:'#00110f', acc:'#2fdccf', gold:'#d2fffb', goldInk:'#00110f',
-          bg:'#000000', card:'#071211', card2:'#0d1f1d', ink:'#3fe0d4', mut:'#4fada5', line:'#143a37', grid:'#0f2b29',
-          s1:'#2fdccf', s2:'#1c706a', red:'#ff8d85', grn:'#2fdccf', amb:'#e5b454',
-          num:'#3fe0d4', numD:'#4fada5', hdr:'#2fdccf', a2:'#3fe0d4', a3:'#3fe0d4', a2bg:'#0c2927', a3bg:'#0c2927', accBg:'#0c2927',
-          sh:'0 1px 2px rgba(0,0,0,.6)', sh2:'0 6px 20px rgba(0,0,0,.7)' }
+  light:Object.assign({},DUOB,{ bg:'#ffffff', ink:ZQG, mut:'#4a6c65', acc:ZQG, hdr:ZQT, a2:ZQG, a3:ZQG, red:'#b3261e', grn:'#146c2e', amb:'#8a5a00' }),
+  dark: Object.assign({},DUOB,{ bg:'#000000', ink:'#ffffff', mut:'#b9c7c3', acc:ZQT, hdr:ZQT, a2:ZQT, a3:ZQT, red:'#ffaca2', grn:'#a5e3bd', amb:'#f0c674' })
 };
 function themeById(id){
   for(var i=0;i<THEMES.length;i++) if(THEMES[i].id===id) return THEMES[i];
@@ -128,7 +125,7 @@ function applyTheme(id){
   if(D) for(k in D) r.setProperty('--'+k, D[k]);
   document.documentElement.setAttribute('data-duo', D?base:'');
   document.documentElement.setAttribute('data-base', base);
-  document.querySelector('meta[name=theme-color]').content=D?D.bg:t.nav;
+  document.querySelector('meta[name=theme-color]').content=t.duo?ZQG:t.nav;
   try{ localStorage.setItem('zoqTheme',t.id); }catch(e){}
   THEME=t.id;
 }

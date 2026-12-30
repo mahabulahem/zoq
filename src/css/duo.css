@@ -1,14 +1,32 @@
-/* ═══ هوية ذوق: لونان فقط. القطع المتجاورة تتبادل اللونين ═══ */
-[data-duo=light] :is(.sl,.dw).b .base,[data-duo=dark] :is(.sl,.dw).b .base{fill:var(--bg);stroke:var(--nav)}
-:is([data-duo=light],[data-duo=dark]) :is(.sl,.dw).b{color:var(--acc)}
-:is([data-duo=light],[data-duo=dark]) :is(.sl,.dw).b .knit{stroke:var(--acc)}
-:is([data-duo=light],[data-duo=dark]) .dw.free .base{fill-opacity:.8}
-[data-duo=dark] :is(.sl,.dw).y .knit{stroke:var(--navInk)}
-:is([data-duo=light],[data-duo=dark]) .sl:is(.on,.hit,:active,:focus-visible) .base,:is([data-duo=light],[data-duo=dark]) .dw:is(.hit,:active,:focus-visible) .base{fill:var(--gold)}
-:is([data-duo=light],[data-duo=dark]) .sl:is(.on,.hit,:active,:focus-visible),:is([data-duo=light],[data-duo=dark]) .dw:is(.hit,:active,:focus-visible){color:var(--goldInk)}
-:is([data-duo=light],[data-duo=dark]) :is(.hub>circle,.dhub .core){stroke:var(--nav)}
-:is([data-duo=light],[data-duo=dark]) :is(.dhub .spool,#toast svg){stroke:var(--acc)}
-:is([data-duo=light],[data-duo=dark]) .fk.b{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--nav)}
-:is([data-duo=light],[data-duo=dark]) .hero{background:var(--nav);color:var(--navInk)}
-[data-duo=dark] .hero .dv.neg{color:#8c0f08}
-[data-duo=dark] #sync.err{color:#7a0d06}
+/* ═══ هوية ذوق: أخضر #054239، المحتوى أبيض والعناوين #b9a779 ═══
+   @surfaces يستبدلها make.js بكل ما خلفيته var(--card)، فتأخذ أي بطاقة جديدة ألوانها وحدها */
+[data-duo]:not([data-duo=""]) :where(@surfaces){--ink:#fff;--mut:#c6d3cf;--acc:#b9a779;--nav:#b9a779;--navInk:#054239;--tl:#b9a779;--num:#fff;--numD:#cfdcd8;--hdr:#b9a779;
+  --a2:#dccda3;--a3:#dccda3;--red:#ffaca2;--grn:#a5e3bd;--amb:#f0c674;color-scheme:dark}
+:where([data-duo]:not([data-duo=""])) :where(@surfaces),:where([data-duo]:not([data-duo=""])) :is(button,input,select,textarea):where(@surfaces){color:var(--ink)}
+[data-duo]:not([data-duo=""]){
+  & #find{background:var(--card)}
+  & .hero{background:#054239;color:#fff;box-shadow:inset 0 0 0 1px #2f5f53,var(--sh2)}
+  & :is(#top h1,.hero .lab,.hero .dk,.hero .split .k,.kpi .l,.card h3,#modal h3,#modal label,.fld label,.fgr h3,.pkg,.slogo+*){color:#b9a779;opacity:1}
+  & .sec h2{color:#b9a779}
+  & .qk i{background:#b9a779;color:#054239}
+  & .sl.y .base,& .dw.y .base{fill:#054239}
+  & .sl.b .base,& .dw.b .base{fill:#03302a}
+  & :is(.sl,.dw) .base{stroke:#b9a779;stroke-opacity:.5}
+  & :is(.sl,.dw){color:#fff}
+  & :is(.sl:is(.on,.hit,:active,:focus-visible),.dw:is(.hit,:active,:focus-visible)) .base{fill:#b9a779}
+  & :is(.sl:is(.on,.hit,:active,:focus-visible),.dw:is(.hit,:active,:focus-visible)){color:#054239}
+  & .hub{color:#b9a779}
+  & .dhub .x{stroke:#fff}
+  & .fk{background:#0b5046;color:#fff;box-shadow:inset 0 0 0 1px #2f5f53}
+  & .fk.b{background:#03302a}
+  & .fk svg{color:#b9a779}
+  & #dtab i{background:#054239}
+}
+/* عناوين الأقسام على الصفحة البيضاء داخل شريط أخضر لتبقى مقروءة */
+[data-duo=light] main .sec{background:#054239;border-radius:13px;padding:8px 12px;--mut:#c6d3cf;--acc:#b9a779;--ink:#fff;color:#fff}
+[data-duo=light] main .sec a{color:#fff}
+[data-duo]:not([data-duo=""]){
+  & #bnav{background:#054239}
+  & .pk.on span{color:inherit!important}
+}
+[data-duo]:not([data-duo=""]) :is([style*="background:var(--card"],[style*="background: var(--card"]){color:var(--ink)}

@@ -6,6 +6,9 @@ const order=JSON.parse(rd('order.json')),onDisk=fs.readdirSync(p.join(S,'js')).m
 const lost=onDisk.filter(f=>!order.includes(f));if(lost.length)throw new Error('ليس في order.json: '+lost);
 let js=order.map(f=>rd('js/'+f+'.js')).join('\n').replace("'__VERSION__'",`'${V}'`);
 let css=fs.readdirSync(p.join(S,'css')).sort((a,b)=>(a==='base.css'?-1:b==='base.css'?1:a.localeCompare(b))).map(f=>rd('css/'+f)).join('\n');
+// كل محدّد خلفيته var(--card) أو var(--card2)، لألوان الهوية في duo.css
+const surf=new Set();css.replace(/\/\*[\s\S]*?\*\//g,'').replace(/([^{};]+)\{([^{}]*)\}/g,(m,s,b)=>{if(/background(-color)?:[^;]*var\(--card2?\)/.test(b)&&!/::|@/.test(s))s.split(/,(?![^(]*\))/).forEach(x=>{x=x.trim();if(!/:active|:hover|:focus|^body|^&|^\[data-duo/.test(x))surf.add(x)})});
+css=css.replace(/@surfaces(?=\))/g,[...surf,'[style*="background:var(--card"]','[style*="background: var(--card"]'].join(','));
 new Function(js);
 // ضغط المسافات فقط: أسماء الدوال تبقى كما هي لأن الأزرار تناديها بالاسم
 try{const e=require('esbuild'),o={minifyWhitespace:true,charset:'utf8',legalComments:'none'};js=e.transformSync(js,o).code;css=e.transformSync(css,{...o,loader:'css'}).code}catch(x){if(x.code!=='MODULE_NOT_FOUND')throw x;console.log('بلا ضغط (esbuild غير مثبّت)')}
