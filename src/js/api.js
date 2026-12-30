@@ -3,8 +3,16 @@
 (function(){
 'use strict';
 var C=window.ZQ_CONFIG, KEY='zoqSession', S=null, REFR=null;
-try{ S=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
-function keep(s){ S=s; try{ if(s) localStorage.setItem(KEY,JSON.stringify(s)); else localStorage.removeItem(KEY); }catch(e){} }
+/* القفل عند الفتح: الجلسة تعيش ما دامت النافذة مفتوحة فقط، فلا يبقى على الجهاز ما يفتح الدفتر.
+   من يوقف القفل على جهازه تُحفظ جلسته كالسابق. */
+var LOCKK='zoqLock', OLD=null;
+function lockOn(){ try{ return localStorage.getItem(LOCKK)!=='0'; }catch(e){ return true; } }
+function box(){ return lockOn()?sessionStorage:localStorage; }
+try{
+  S=JSON.parse(box().getItem(KEY)||'null');
+  if(lockOn()){ OLD=JSON.parse(localStorage.getItem(KEY)||'null'); localStorage.removeItem(KEY); }
+}catch(e){}
+function keep(s){ S=s; try{ if(s) box().setItem(KEY,JSON.stringify(s)); else { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } }catch(e){} }
 
 function http(path,body,tok,method){
   return fetch(C.url+path,{ method:method||'POST',
@@ -22,7 +30,7 @@ function session(j){ keep({ at:j.access_token, rt:j.refresh_token, exp:Date.now(
 function refresh(){
   if(REFR) return REFR;
   var go=function(){
-    try{ var o=JSON.parse(localStorage.getItem(KEY)||'null'); if(o&&S&&o.rt!==S.rt&&o.exp>Date.now()+30000){ S=o; return Promise.resolve(); } }catch(e){}
+    try{ var o=JSON.parse(box().getItem(KEY)||'null'); if(o&&S&&o.rt!==S.rt&&o.exp>Date.now()+30000){ S=o; return Promise.resolve(); } }catch(e){}
     return http('/auth/v1/token?grant_type=refresh_token',{ refresh_token:S.rt }).then(session,function(e){
       if(e.status>=400&&e.status<500){ keep(null); throw new Error('BADPIN'); } throw e; });
   };
@@ -132,7 +140,12 @@ window.saveSetting=function(key,value,msg){
   srv('mutate',['cfg','setting',{ key:key, value:value }],null,function(){ toast(msg); });
 };
 
+/* جلسة محفوظة من نسخة سابقة: تُنهى على الخادم أيضاً */
+if(OLD&&OLD.at) http('/auth/v1/logout?scope=local',{},OLD.at).catch(function(){});
+
 window.ZQ={
+  lockOn:lockOn,
+  setLock:function(on){ var s=S; try{ localStorage.setItem(LOCKK,on?'1':'0'); sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); }catch(e){} if(s) keep(s); },
   has:function(){ return !!S; }, email:function(){ return S?S.email:''; },
   login:function(mail,pw){ return http('/auth/v1/token?grant_type=password',{ email:mail, password:pw }).then(session); },
   /* نداءات مفاتيح المرور: ما عدا الدخول نفسه تحتاج جلسة */

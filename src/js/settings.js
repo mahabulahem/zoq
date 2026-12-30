@@ -9,7 +9,8 @@ function cfgSave(fn,n){ return '<button class="btn" onclick="'+fn+'()">'+(n||'ح
 function cfgMore(fn,n){ return '<button class="btn g" onclick="'+fn+'()">'+n+'</button>'; }
 var CFGS=[
   { k:'s-pass', g:'me', n:'بصمة الوجه أو الإصبع', ic:'faceid', own:1, w:'بصمة وجه إصبع دخول face id touch', draw:pkCard },
-  { k:'s-pw', g:'me', n:'كلمة المرور', ic:'lock', own:1, w:'رمز سر دخول', sub:function(){ return ST.email; }, draw:function(){
+  { k:'s-lock', g:'me', n:'طلب الدخول', ic:'lock', own:1, w:'قفل فتح بصمة', sub:function(){ return ZQ.lockOn()?'عند كل فتح':'مرة واحدة'; }, draw:lockCard },
+  { k:'s-pw', g:'me', n:'كلمة المرور', ic:'pin', own:1, w:'رمز سر دخول', sub:function(){ return ST.email; }, draw:function(){
     return cfgFld('كلمة المرور الحالية','<input id="cfgPw0" type="password" dir="ltr" autocomplete="current-password">')
       + cfgFld('كلمة المرور الجديدة','<input id="cfgPw1" type="password" dir="ltr" autocomplete="new-password">')
       + cfgFld('أعد كتابتها','<input id="cfgPw2" type="password" dir="ltr" autocomplete="new-password">')+cfgSave('savePw','تغيير كلمة المرور'); } },
@@ -53,12 +54,18 @@ function cfgOpen(k){
   /* على الكمبيوتر القائمة ظاهرة جنب القسم، فالانتقال بين الأقسام لا يطيل طريق الرجوع */
   go(k,desk()&&PAGES[VIEW]&&PAGES[VIEW].cfg&&PAGES[k].cfg);
 }
+/* صف واحد، تستعمله الإعدادات وصفحة «المزيد» */
+function cfgRow(k,n,ic,x,fn,cls){
+  var on=VIEW===k;
+  return '<button class="r cfgr'+(on?' on':'')+(cls?' '+cls:'')+'" data-c="'+k+'"'+(on?' aria-current="page"':'')+' onclick="'+fn+'"><span class="chip">'+svg(ic)+'</span><span class="t">'+esc(n)+'</span>'
+    + (x?'<bdi class="cfgx">'+esc(x)+'</bdi>':'')+'<i class="cfga" aria-hidden="true">›</i></button>';
+}
 function cfgList(){
   return CFGRP.map(function(g){
     var L=CFGS.filter(function(s){ return s.g===g[0]&&cfgCan(s); }); if(!L.length) return '';
     return '<section class="cfgg"><h2>'+g[1]+'</h2><div class="card">'+L.map(function(s){
       var x=s.sub?str(s.sub()):'';
-      return '<button class="r cfgr'+(VIEW===s.k?' on':'')+'" data-c="'+s.k+'"'+(VIEW===s.k?' aria-current="page"':'')+' onclick="cfgOpen(\''+s.k+'\')"><span class="chip">'+svg(s.ic)+'</span><span class="t">'+esc(s.n)+'</span>'+(x?'<bdi class="cfgx">'+esc(x)+'</bdi>':'')+'<i class="cfga" aria-hidden="true">›</i></button>'; }).join('')+'</div></section>';
+      return cfgRow(s.k,s.n,s.ic,x,"cfgOpen('"+s.k+"')"); }).join('')+'</div></section>';
   }).join('');
 }
 function scrCfg(){ return backBar()+'<div class="cfgall">'+cfgList()+'</div>'; }

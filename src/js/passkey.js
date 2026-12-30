@@ -26,7 +26,16 @@ function pkMsg(e){
 }
 
 /* ───── شاشة الدخول ───── */
-function pkLogin(){
+/* عند الفتح: يطلب البصمة وحده إن كانت مفعّلة على الجهاز. إن رفض المتصفح يبقى الزر */
+function pkAuto(){
+  if(!pkOk()||!pkMine()) return;
+  var n=0, t=setInterval(function(){
+    if(++n>120||ZQ.has()||$('login').style.display==='none') return clearInterval(t);
+    if($('splash').style.display!=='none'||document.visibilityState!=='visible'||!document.hasFocus()) return;
+    clearInterval(t); pkLogin(true);
+  },250);
+}
+function pkLogin(auto){
   var b=$('pkbtn'), known=pkMine(); if(b.disabled) return;
   b.disabled=true; $('pinErr').textContent='';
   ZQ.auth('/passkeys/authentication/options',{}).then(function(j){
@@ -39,7 +48,8 @@ function pkLogin(){
     });
   }).then(function(){ b.disabled=false; splashReplay(); openBook(false); },
   function(e){
-    b.disabled=false; if((e&&e.name==='NotAllowedError')||/^webauthn_(credential_not_found|verification_failed)$/.test(e&&e.code)) pkMine('');   /* المحاولة التالية تعرض كل المفاتيح المتاحة */
+    b.disabled=false; if(auto===true&&e&&e.name) return;
+    if((e&&e.name==='NotAllowedError')||/^webauthn_(credential_not_found|verification_failed)$/.test(e&&e.code)) pkMine('');   /* المحاولة التالية تعرض كل المفاتيح المتاحة */
     $('pinErr').textContent=pkMsg(e)||(known?'لم يكتمل التحقق. حاول مرة أخرى':'لم يكتمل التحقق. إذا لم تكن البصمة مفعّلة فادخل بكلمة المرور ثم فعّلها من الإعدادات');
   });
 }

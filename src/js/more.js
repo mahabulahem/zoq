@@ -89,6 +89,7 @@ function moreOrder(){
   }
   take(parts[0]||'', top);
   take(parts[1]||'', bot);
+  MOREG.forEach(function(g){ take(g[1].join(','),top); });
   MORET.forEach(function(x){ if(!seen[x[0]]) top.push(x[0]); });
   return { top:top, bot:bot };
 }
@@ -96,19 +97,6 @@ function moreSave(o){
   var val = o.top.join(',') + '|' + o.bot.join(',');
   ST.moreOrder = val;
   saveSetting('ترتيب المزيد', val, 'الترتيب طُبّق ولم يُحفظ');
-}
-
-function moreTiles(keys){
-  /* صفحات «المزيد» كقائمة: نفس الأيقونة وسطر المعلومات، أسرع بالقراءة من البلاطات */
-  var rows=keys.filter(canSee).map(function(k){
-    var d=moreDef(k); if(!d) return '';
-    var sub=moreSub(k);
-    return '<button onclick="go(\''+k+'\')">'
-      + '<i class="mli">'+svg(d[2],1.85)+'</i>'
-      + '<span class="tl-m"><b>'+esc(d[1])+'</b>'+(sub?('<i>'+esc(sub)+'</i>'):'')+'</span>'
-      + '<span class="tl-a">›</span></button>';
-  }).join('');
-  return '<div class="card"><div class="menu tools more">'+rows+'</div></div>';
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -712,54 +700,46 @@ function splSave(){
   toast('وُثّقت التسوية ✓');
 }
 
+/* مجموعات «المزيد». صفحة جديدة غير مذكورة هنا تظهر في «صفحات أخرى» */
+var MOREG=[
+  ['المال والأرباح',['sum','mcl','mov','fx','spl','zak']],
+  ['الشركاء والالتزامات',['ptr','obl','dbt','ast']],
+  ['الإنتاج والمستودع',['wh','pack','cost']],
+  ['الزبائن والمعمل',['merch','prof']],
+  ['المتابعة والمساعدة',['notes','aud','ai','tgin','sug']]
+];
+/* ترتيب المستخدم يبقى داخل كل مجموعة */
+function moreGroups(L){
+  var used={}, G=MOREG.map(function(g){ return [g[0],L.filter(function(k){ if(g[1].indexOf(k)<0) return false; used[k]=1; return true; })]; });
+  G.push(['صفحات أخرى',L.filter(function(k){ return !used[k]; })]);
+  return G.filter(function(g){ return g[1].length; });
+}
 function scrMore(){
-  var o=moreOrder();
-  var h='';
-  if(o.bot.length){
-    h += sec('الأكثر استخداماً', null, 'ترتيب', 'go(\'more1\')', 'sheet')
-       + moreTiles(o.top)
-       + sec('الأقل استخداماً', null, null, null, 'box')
-       + moreTiles(o.bot);
-  } else {
-    h += sec('الصفحات', null, 'ترتيب', 'go(\'more1\')', 'sheet')
-       + moreTiles(o.top);
-  }
-  /* الأدوات صارت قائمة — أوضح وأسرع من البلاطات */
-  var TOOLS=[
-    ['cfg','الإعدادات', 'الدخول والمظهر والحسابات والبيانات', "go('cfg')", !canSee('cfg')],
-    ['faceid','بصمة الوجه أو الإصبع','الدخول بلا كلمة مرور', "go('s-pass')", canSee('cfg')],
-    ['box','الألوان والتصميم', THEMES.length+' لون وأشكال نوافذ', "go('look')", 0],
-    ['cust','الحسابات والصلاحيات',
-      ((ST.users||[]).length? ((ST.users||[]).length+' حساب') : 'حساب واحد'),
-      "go('usr')", !canEdit()||noTools()],
-    ['cloud','النسخ الاحتياطية', bkSub(), "go('bk')", noTools()],
-    ['csv','تصدير CSV','13 جدول جاهزة للإكسل', "openExport()", noTools()],
-    ['home','تحديث البيانات','اجلب آخر نسخة من الخادم', "reload()", 0],
-    ['pri','سجل الأخطاء', ERRLOG.length?(ERRLOG.length+' خطأ'):'لا يوجد أخطاء',
-      "showErrs()", noTools()],
-    ['note','ربط بالتيليغرام',
-      (str(ST.tgBot)?('سجّل بالصوت عبر '+str(ST.tgBot)):'سجّل مصاريفك ودفعاتك بالصوت'),
-      "tgLinkMe()", !ST.tgOn],
-    ['out','خروج','اقفل الدفتر', "logout()", 0, 1]
+  var o=moreOrder(), G;
+  function grp(n,rows){ return rows?'<section class="cfgg"><h2>'+n+'</h2><div class="card">'+rows+'</div></section>':''; }
+  function page(k){ var d=moreDef(k); return canSee(k)?cfgRow(k,d[1],d[2],moreSub(k),"go('"+k+"')"):''; }
+  G=moreGroups(o.top).concat([['الأقل استخداماً',o.bot]]);
+  /* ما هو ظاهر داخل الإعدادات لا يتكرر هنا */
+  function inCfg(k){ return cfgCan(cfgDef(k))&&canSee('cfg'); }
+  var T=[
+    ['cfg','الإعدادات','cfg','',"go('cfg')",canSee('cfg')],
+    ['more1','ترتيب الصفحات','sheet','',"go('more1')",1],
+    ['s-pass','بصمة الوجه أو الإصبع','faceid','',"go('s-pass')",!inCfg('s-pass')],
+    ['s-lock','طلب الدخول','lock','',"go('s-lock')",!inCfg('s-lock')],
+    ['s-pw','كلمة المرور','pin','',"go('s-pw')",!inCfg('s-pw')],
+    ['look','الألوان والتصميم','drop','',"go('look')",!inCfg('look')],
+    ['usr','الحسابات والصلاحيات','cust',(ST.users||[]).length||'',"go('usr')",canEdit()&&!noTools()&&!inCfg('usr')],
+    ['bk','النسخ الاحتياطية','cloud',bkSub(),"go('bk')",!noTools()&&!inCfg('bk')],
+    ['a:exportc','تصدير CSV','csv','',"openExport()",!noTools()&&!inCfg('a:exportc')],
+    ['a:reload','تحديث البيانات','home','',"reload()",1],
+    ['a:errs','سجل الأخطاء','pri',ERRLOG.length?ERRLOG.length+' خطأ':'لا أخطاء',"showErrs()",!noTools()],
+    ['a:tg','ربط بالتيليغرام','note',str(ST.tgBot),"tgLinkMe()",ST.tgOn],
+    ['a:out','خروج','out','',"logout()",1,'dng']
   ];
-  h += sec('أدوات',null,null,null,'tools')
-    + '<div class="card"><div class="menu tools">'
-    + TOOLS.filter(function(t){ return !t[4]; }).map(function(t){
-        return '<button onclick="'+t[3]+'"'+(t[5]?' class="dng"':'')+'>'
-          + svg(t[0])
-          + '<span class="tl-m"><b>'+esc(t[1])+'</b>'
-          +   '<i>'+esc(t[2])+'</i></span>'
-          + '<span class="tl-a">›</span></button>';
-      }).join('')
-    + '</div></div>'
-    + '<div class="prange" style="margin-top:16px;text-align:center">'
-    + (ST.hasUsers
-       ? ('داخل باسم <b>'+esc(ST.me.name)+'</b> · صلاحية '+esc(myRole())+'<br>')
-       : '')
-    + 'دفتر المعمل<br>'
-    + '<span style="opacity:.75">نسخة الواجهة: <bdi dir="ltr">'+BUILD+'</bdi></span>'
-    + '</div>';
-  return h;
+  return '<div class="cfgall">'+G.map(function(g){ return grp(g[0],g[1].map(page).join('')); }).join('')
+    + grp('البرنامج',T.filter(function(t){ return t[5]; }).map(function(t){ return cfgRow(t[0],t[1],t[2],str(t[3]),t[4],t[6]); }).join(''))+'</div>'
+    + '<div class="prange" style="margin-top:16px;text-align:center">'+(ST.hasUsers?('داخل باسم <b>'+esc(ST.me.name)+'</b> · صلاحية '+esc(myRole())+'<br>'):'')
+    + 'دفتر المعمل<br><span style="opacity:.75">نسخة الواجهة: <bdi dir="ltr">'+BUILD+'</bdi></span></div>';
 }
 
 /* ═════════════════ شاشة الترتيب ═════════════════ */
@@ -771,10 +751,10 @@ function moreRow(k, grp, idx, len){
     +   '<div class="s">'+esc(moreSub(k)||'صفحة')+'</div></div>'
     + '<div class="x" style="display:flex;gap:5px;flex-shrink:0">'
     +   '<button class="bkb" '+(idx===0?'disabled style="opacity:.35"':'')
-    +     ' onclick="moreMove(\''+grp+'\','+idx+',-1)" aria-label="فوق">▲</button>'
+    +     ' onclick="moreMove(\''+grp+'\',\''+k+'\',-1)" aria-label="فوق">▲</button>'
     +   '<button class="bkb" '+(idx===len-1?'disabled style="opacity:.35"':'')
-    +     ' onclick="moreMove(\''+grp+'\','+idx+',1)" aria-label="تحت">▼</button>'
-    +   '<button class="bkb on" onclick="moreSwap(\''+grp+'\','+idx+')">'
+    +     ' onclick="moreMove(\''+grp+'\',\''+k+'\',1)" aria-label="تحت">▼</button>'
+    +   '<button class="bkb on" onclick="moreSwap(\''+grp+'\',\''+k+'\')">'
     +     (grp==='top'?'▼ للأقل':'▲ للأكثر')+'</button>'
     + '</div></div>';
 }
@@ -782,41 +762,29 @@ function moreRow(k, grp, idx, len){
 function scrMore1(){
   var o=moreOrder();
   return backBar()
-    + '<div class="card pad"><div style="font-size:13px;line-height:1.9;color:var(--mut)">'
-    +   'رتّب الصفحات كما يناسبك. ضع ما تستخدمه كثيراً في الأعلى، والنادر '
-    +   'انقله إلى «الأقل استخداماً». تبقى مجموعة الأدوات في مكانها في آخر الصفحة.'
-    + '</div></div>'
 
-    + sec('الأكثر استخداماً', o.top.length+' صفحة',null,null,'sheet')
-    + (o.top.length
-       ? ('<div class="card">'+o.top.map(function(k,i){ return moreRow(k,'top',i,o.top.length); }).join('')+'</div>')
-       : '<div class="empty">فارغة — أعد صفحة من الأسفل</div>')
+    + moreGroups(o.top).map(function(g){ return sec(g[0],null,null,null,'sheet')+'<div class="card">'+g[1].map(function(k,i){ return moreRow(k,'top',i,g[1].length); }).join('')+'</div>'; }).join('')
+    + (o.top.length?'':'<div class="empty">فارغة — أعد صفحة من الأسفل</div>')
 
     + sec('الأقل استخداماً', o.bot.length+' صفحة',null,null,'box')
     + (o.bot.length
        ? ('<div class="card">'+o.bot.map(function(k,i){ return moreRow(k,'bot',i,o.bot.length); }).join('')+'</div>')
        : '<div class="empty">فارغة — انقل صفحة من الأعلى</div>')
 
-    + sec('الإعدادات',null,null,null,'tools')
-    + '<div class="card pad"><div style="font-size:13px;line-height:1.9;color:var(--mut)">'
-    +   'الإعدادات والنسخ الاحتياطية والتصدير والخروج — هذه تبقى '
-    +   'في آخر صفحة «المزيد» دائماً ولا تُنقل.'
-    + '</div></div>'
-
     + '<div class="card pad"><button class="btn g" onclick="moreReset()">'
     +   'استعد الترتيب الأصلي</button></div>';
 }
 
-function moreMove(grp, idx, dir){
-  var o=moreOrder(), L=o[grp], to=idx+dir;
-  if(to<0 || to>=L.length) return;
-  var t=L[idx]; L[idx]=L[to]; L[to]=t;
+/* السهم يبدّل الصفحة مع جارتها في المجموعة نفسها */
+function moreMove(grp, k, dir){
+  var o=moreOrder(), L=o[grp], g=grp==='top'?moreGroups(L).filter(function(x){ return x[1].indexOf(k)>=0; })[0][1]:L, n=g[g.indexOf(k)+dir], a, b;
+  if(!n) return;
+  a=L.indexOf(k); b=L.indexOf(n); L[a]=n; L[b]=k;
   moreSave(o); renderBody();
 }
-function moreSwap(grp, idx){
-  var o=moreOrder();
-  var from=o[grp], to=(grp==='top')?o.bot:o.top;
-  to.push(from.splice(idx,1)[0]);
+function moreSwap(grp, k){
+  var o=moreOrder(), from=o[grp], to=(grp==='top')?o.bot:o.top;
+  to.push(from.splice(from.indexOf(k),1)[0]);
   moreSave(o); renderBody();
 }
 function moreReset(){

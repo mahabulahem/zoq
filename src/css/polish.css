@@ -86,3 +86,15 @@ main select:not([class]){min-height:44px;padding:8px 12px;border:1px solid var(-
 .bst:last-child{grid-row:1/3;align-self:center}
 @media(max-width:430px){.bseg:has(>:last-child:nth-child(3)) .bsg{padding-inline:6px;column-gap:6px}}
 #mail{letter-spacing:0;font-size:17px}
+.cfgr.dng .t,.cfgr.dng .chip{color:var(--red)}
+.lkc{display:block;width:100%;min-height:48px;text-align:start;font-weight:700}
+.lkc+.lkc{margin-top:8px}
+/* ═══ القفل: كل شيء مخفي ما عدا الدخول. من فعّل البصمة يراها أولاً ═══ */
+body.locked>:not(#login,#splash,#toast){visibility:hidden!important}
+body.locked #login{z-index:90}
+#login.haspk .lbox{display:flex;flex-direction:column;align-items:stretch}
+#login.haspk .lmark{align-self:center}
+#login.haspk :is(#mail,#pw,#lbtn){order:4}
+#login.haspk #pinErr{order:2}
+#login.haspk #pkbox{order:3;display:flex!important;flex-direction:column-reverse}
+#login.haspk #pkbtn{background:var(--acc);color:#161616;border-color:transparent}

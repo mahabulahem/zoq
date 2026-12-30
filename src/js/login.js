@@ -11,21 +11,25 @@ function loginBox(on,msg,err){
   ['mail','pw','lbtn'].forEach(function(i){ $(i).style.display=on?'block':'none'; });
   $('pkbox').style.display=on&&pkOk()?'block':'none';
   if(on&&!$('mail').value) $('mail').value=ZQ.email()||(function(){ try{ return localStorage.getItem('zoqMail')||''; }catch(e){ return ''; } })();
-  $('lmsg').textContent=msg||''; $('pinErr').textContent=err||'';
+  $('login').classList.toggle('haspk',!!(on&&pkOk()&&pkMine()));
+  $('lmsg').textContent=on&&pkOk()&&pkMine()?'ادخل ببصمة الوجه أو الإصبع':(msg||''); $('pinErr').textContent=err||'';
 }
 function doLogin(auto){
   var quiet=(auto===true), mail=str($('mail').value).trim(), pw=$('pw').value;
-  if(quiet&&!ZQ.has()){ splashReady(); loginBox(1,'سجّل الدخول ببريدك وكلمة المرور'); return; }
+  if(quiet&&!ZQ.has()){ splashReady(); loginBox(1,'سجّل الدخول ببريدك وكلمة المرور'); pkAuto(); return; }
   if(!quiet&&(!mail||!pw)){ $('pinErr').textContent='اكتب البريد وكلمة المرور'; return; }
   $('pinErr').textContent='';
   if(!quiet) splashReplay(); else busy(true);
   (quiet?Promise.resolve():ZQ.login(mail,pw)).then(function(){ openBook(quiet); },function(e){ loginFail(e,quiet); });
 }
 /* بعد قبول الدخول بأي طريقة: اقرأ الدفتر وافتحه */
+var WHO='';
 function openBook(quiet){
   PK=null;
   srv('getState',[], function(j){
     busy(false); LOGTRY=0; ST=JSON.parse(j); $('pw').value='';
+    if(WHO&&WHO!==ZQ.email()){ closeM(); VIEW='home'; NAVH=[]; }     /* حساب آخر فتح بعد القفل: لا يرى ما كان مفتوحاً */
+    WHO=ZQ.email(); document.body.classList.remove('locked');
     try{ localStorage.setItem('zoqMail',ZQ.email()); }catch(e){}
     applyTheme(ST.theme||'zoq');
     applySkin(str(ST.skin)||'أساسي');
@@ -47,6 +51,26 @@ function loginFail(e,quiet){
   else if(m==='BADPIN'){ t=quiet?'':'هذا الحساب غير مضاف إلى الدفتر أو موقوف'; ZQ.logout(); }
   else t=m;
   loginBox(1,'سجّل الدخول ببريدك وكلمة المرور',t);
+}
+/* ═══ القفل بعد الغياب ═══
+   العودة إلى البرنامج بعد خمس دقائق تُعدّ فتحاً جديداً. ما كان مفتوحاً يبقى مكانه مخفياً حتى الدخول. */
+var LOCKMS=5*60000, HIDAT=0;
+function lockNow(){
+  if(!ST||!ZQ.has()||!ZQ.lockOn()) return;
+  if(Q.length||SENDING){ setTimeout(lockNow,1500); return; }
+  ZQ.logout(); document.body.classList.add('locked');
+  var f=$('find'); if(f&&f.open) f.close();
+  loginBox(1,'سجّل الدخول ببريدك وكلمة المرور'); pkAuto();
+}
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='hidden'){ HIDAT=Date.now(); return; }
+  if(HIDAT&&Date.now()-HIDAT>=LOCKMS) lockNow();
+  HIDAT=0;
+});
+function lockCard(){
+  var on=ZQ.lockOn();
+  return [[1,'عند كل فتح'],[0,'مرة واحدة، ويبقى الدفتر مفتوحاً على هذا الجهاز']].map(function(o){
+    return '<button type="button" class="pk lkc'+(!!o[0]===on?' on':'')+'" aria-pressed="'+(!!o[0]===on)+'" onclick="ZQ.setLock('+o[0]+');render();toast(\'حُفظ ✓\')">'+o[1]+'</button>'; }).join('');
 }
 function savePw(){
   var a=$('cfgPw0').value, b=$('cfgPw1').value;
