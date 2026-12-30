@@ -34,6 +34,7 @@ var CFGS=[
   { k:'cfgWt', g:'acc', n:'أوزان الدزينة', ic:'sock' },
   { k:'bk', g:'data', n:'النسخ الاحتياطية', ic:'cloud', off:function(){ return ST.cfgLite; } },
   { k:'a:exportc', g:'data', n:'تصدير CSV', ic:'csv', off:noTools },
+  { k:'s-sync', g:'data', n:'ربط الدفتر القديم', ic:'sheet', own:1, off:function(){ return !(ST.me&&ST.me.owner); }, w:'مزامنة نقل تلقائي غوغل شيت', draw:syncCard },
   { k:'s-imp', g:'data', n:'نقل البيانات من الدفتر القديم', ic:'sheet', w:'استيراد إكسل xlsx', off:function(){ return str(ST.me&&ST.me.owner)!=='1'; }, draw:function(){
     return cfgFld('ملف xlsx','<input id="impFile" type="file" accept=".xlsx" onchange="impOpen(this)">'); } },
   { k:'s-ord', g:'link', n:'برنامج الطلبيات', ic:'share', w:'ربط شيت', sub:function(){ return ST.ordSsId?'مربوط':'غير مربوط'; }, draw:function(){
@@ -50,6 +51,7 @@ var CFGS=[
 function cfgDef(k){ return CFGS.filter(function(s){ return s.k===k; })[0]; }
 function cfgCan(s){ return !(s.off&&s.off())&&(s.own||((s.k.indexOf(':')>-1||canSee(s.k))&&canSee('cfg'))); }
 function cfgOpen(k){
+  SYN=null;
   if(k.indexOf(':')>-1) return toolRun(k);
   /* على الكمبيوتر القائمة ظاهرة جنب القسم، فالانتقال بين الأقسام لا يطيل طريق الرجوع */
   go(k,desk()&&PAGES[VIEW]&&PAGES[VIEW].cfg&&PAGES[k].cfg);
@@ -120,6 +122,21 @@ function saveCfg(){
   busy(true);
   srv('mutate',['cfg','settings',{ pairs:P }],function(){ busy(false); Object.assign(ST,set); render(); toast('حُفظ ✓'); },function(e){ busy(false); fail(e); });
 }
+
+/* ═══ ربط الدفتر القديم: برنامج غوغل يرسل ما تغيّر كل ليلة (zq_sync) ═══ */
+var SYN=null;
+function syncCard(){
+  if(!SYN) ZQ.syncInfo().then(function(r){ SYN=r; if(VIEW==='s-sync') renderBody(); },function(e){ fail(e); });
+  if(!SYN) return '<div class="empty">…</div>';
+  if(!SYN.on) return cfgFld('رمز الربط','<input id="synh" type="text" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false">')+cfgSave('syncOn','تفعيل');
+  var r=SYN.res||{}, L=[['add','جديد'],['upd','تعديل'],['del','حذف'],['ren','بيعة تغيّر رقمها']].filter(function(x){ return r[x[0]]; }).map(function(x){ return x[1]+': '+r[x[0]]; });
+  return '<div class="rows"><div class="r"><div class="m"><div class="s">آخر نقل</div><div class="t">'+(SYN.at?'<bdi dir="ltr">'+esc(SYN.at.slice(0,16))+'</bdi>':'لم يصل شيء بعد')+'</div></div></div>'
+    + (SYN.at?'<div class="r"><div class="m"><div class="s">النتيجة</div><div class="t">'+(r.err?'توقف: وصلت بيانات ناقصة':(L.join(' · ')||'لا تغيير'))+'</div></div></div>':'')+'</div>'
+    + '<button class="btn g" style="width:100%;margin-top:12px" onclick="syncOff()">إيقاف الربط</button>';
+}
+function syncPut(h,t){ busy(true); ZQ.syncSet(h).then(function(){ busy(false); SYN=null; renderBody(); toast(t); },function(e){ busy(false); fail(e); }); }
+function syncOn(){ var h=$('synh').value.trim().toLowerCase(); if(!/^[0-9a-f]{64}$/.test(h)) return toast('رمز الربط غير صحيح'); syncPut(h,'فُعّل الربط ✓'); }
+function syncOff(){ if(window.confirm('إيقاف نقل المدخلات من الدفتر القديم؟')) syncPut('','توقف الربط'); }
 
 /* ═══ نقل البيانات من ملف الدفتر القديم (xlsx) — للمدير فقط ═══
    الملف يُقرأ داخل المتصفح ويُرسل إلى الخادم مباشرة. تبويب المستخدمين والمفاتيح لا تُنقل. */
