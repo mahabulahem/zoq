@@ -716,7 +716,7 @@ function moreGroups(L){
 }
 function scrMore(){
   var o=moreOrder(), G;
-  function grp(n,rows){ return rows?'<section class="cfgg"><h2>'+n+'</h2><div class="card">'+rows+'</div></section>':''; }
+  function grp(n,rows,top){ return rows?'<section class="cfgg"><h2>'+n+'</h2>'+(top||'')+'<div class="card">'+rows+'</div></section>':''; }
   function page(k){ var d=moreDef(k); return canSee(k)?cfgRow(k,d[1],d[2],moreSub(k),"go('"+k+"')"):''; }
   G=moreGroups(o.top).concat([['الأقل استخداماً',o.bot]]);
   /* ما هو ظاهر داخل الإعدادات لا يتكرر هنا */
@@ -737,7 +737,8 @@ function scrMore(){
     ['a:out','خروج','out','',"logout()",1,'dng']
   ];
   return '<div class="cfgall">'+G.map(function(g){ return grp(g[0],g[1].map(page).join('')); }).join('')
-    + grp('البرنامج',T.filter(function(t){ return t[5]; }).map(function(t){ return cfgRow(t[0],t[1],t[2],str(t[3]),t[4],t[6]); }).join(''))+'</div>'
+    + grp('البرنامج',T.filter(function(t){ return t[5]; }).map(function(t){ return cfgRow(t[0],t[1],t[2],str(t[3]),t[4],t[6]); }).join(''),
+      '<div class="ezstrip"><span class="chip">'+svg('home')+'</span><b>الوضع السهل</b><button onclick="ezTog('+(ezOn()?0:1)+')">'+(ezOn()?'إيقاف':'تشغيل')+'</button></div>')+'</div>'
     + '<div class="prange" style="margin-top:16px;text-align:center">'+(ST.hasUsers?('داخل باسم <b>'+esc(ST.me.name)+'</b> · صلاحية '+esc(myRole())+'<br>'):'')
     + 'دفتر المعمل<br><span style="opacity:.75">نسخة الواجهة: <bdi dir="ltr">'+BUILD+'</bdi></span></div>';
 }

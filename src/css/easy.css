@@ -115,3 +115,20 @@ main:is(.zq-in,.zq-back,.zq-tab) :is(.ezg,.ezn,.ezrows,.ezpad)>:nth-child(n+6){a
 .eza{display:flex;gap:6px}.eza .bkb{min-width:44px;min-height:44px;margin:0}
 @media(max-width:480px){.eza{flex-basis:100%;justify-content:flex-end}}
 .ezgo{margin-bottom:12px}.ezgo .btn{width:100%;min-height:56px}.ezgo svg{width:21px;height:21px}
+/* شريط التشغيل في صفحة المزيد */
+.ezstrip{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;margin-bottom:8px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.ezstrip b{flex:1;font-size:15px}
+.ezstrip button{min-height:44px;padding:0 20px;border:0;border-radius:11px;background:var(--gold,var(--nav));color:var(--goldInk,var(--navInk));font-weight:700;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.ezstrip button:active{transform:scale(.96)}
+/* أدوات الوضع السهل */
+.late{color:var(--red)}
+.ezok{min-height:48px;padding:0 20px;border:0;border-radius:14px;background:var(--nav);color:var(--navInk);font-size:16px;font-weight:700;cursor:pointer}
+.eztip button[aria-pressed=true]{background:var(--nav);color:var(--navInk);border-color:var(--nav)}
+.ezcnt{display:grid;grid-template-columns:minmax(66px,auto) minmax(0,1fr) 50px 74px 50px;gap:8px;align-items:center;padding:7px 14px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.ezcnt>b{font-size:19px}.ezcnt small{font-size:13.5px;color:var(--mut);overflow-wrap:anywhere}
+.ezcnt button{height:50px;border:1px solid var(--line);border-radius:14px;background:none;color:inherit;font-size:25px;font-weight:700;cursor:pointer;touch-action:manipulation;transition:transform .12s cubic-bezier(.23,1,.32,1)}
+.ezcnt button:active{transform:scale(.94)}
+.ezcnt input{width:100%;height:50px;border:1px solid var(--line);border-radius:14px;background:var(--card2);color:inherit;text-align:center;font-size:20px;font-weight:700}
+.ezpad.four{grid-template-columns:repeat(4,1fr)}.ezpad .op{background:var(--nav);color:var(--navInk)}
+.ezk p{min-height:28px;overflow-wrap:anywhere}
+.eztip.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}

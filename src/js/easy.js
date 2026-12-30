@@ -2,12 +2,17 @@
    أزرار كبيرة، وسؤال واحد في كل شاشة، ومراجعة قبل الحفظ.
    المستخدم يحدّد من الإعدادات الأزرار والشريط السفلي وشريط الأرقام، ومحفوظة في حسابه:
    ST.prefs.ez = { on, h:[الأزرار], b:[الشريط السفلي], f:[الأرقام], n:{مفتاح:اسم}, s:[البارزة], c:أعمدة, z:حجم الخط } */
-var EZDEF={ h:['a:sal','a:pay','a:exp','a:syp','a:prod','a:pkOut','a:pkIn','e:due','e:win','e:list'], b:['e:home','e:list','e:cash','e:due','e:set'], f:['usd','syp','dues'], s:['a:sal'], n:{}, c:2, z:1 };
+var EZDEF={ h:['a:sal','a:pay','a:exp','a:syp','a:prod','a:pkOut','a:pkIn','e:due','e:win','e:day','e:list','e:tools'], b:['e:home','e:list','e:cash','e:due','e:set'], f:['usd','syp','dues'], s:['a:sal'], n:{}, c:2, z:1 };
 var EZZ=[['1','عادي'],['1.15','كبير'],['1.3','كبير جداً']];
 /* شاشة كل أداة سهلة، ليضيء زرها في الشريط */
 var EZV={ 'e:home':'home','e:list':'ezlist','e:cash':'ezcash','e:due':'ezdue','e:win':'ezwin','e:set':'ezset' };
 var EZ=null, EZTAB='h', EZM='', EZN0=30;
-function ezP(){ return Object.assign({},EZDEF,((ST&&ST.prefs)||{}).ez||{}); }
+/* v:2 = يعرف صفحة الأدوات. من حفظ أزراره قبلها يجدها في آخر القائمة، ويمكنه إزالتها */
+function ezP(){
+  var e=((ST&&ST.prefs)||{}).ez||{}, p=Object.assign({},EZDEF,e);
+  if(e.h&&!e.v&&e.h.indexOf('e:tools')<0) p.h=e.h.concat('e:tools');
+  return p;
+}
 function ezOn(){ return !!(ST&&ST.prefs&&ST.prefs.ez&&ST.prefs.ez.on); }
 function ezSave(p){ return prefSave({ ez:Object.assign({},(ST.prefs||{}).ez,p) }); }
 function ezTog(on){
@@ -28,6 +33,7 @@ function ezTools(){
   var L=[['e:home','الرئيسية','home',openPage('home')],['e:list','ما سجّلته','sheet',openPage('ezlist')],['e:cash','الصندوق','wallet',openPage('ezcash')]];
   if(canSee('cust')) L.push(['e:due','من عليه لنا','debt',openPage('ezdue')]);
   if(canSee('mcl')) L.push(['e:win','كم ربحنا','chart',openPage('ezwin')]);
+  L=L.concat(ezXs()); L.push(['e:tools','الأدوات','tools',openPage('eztools')]);
   L.push(['e:set','الإعدادات','cfg',openPage('ezset')]);
   return L.map(function(r){ return { g:'ez', k:r[0], n:r[1], ic:r[2], f:r[3] }; })
     .concat(tools().filter(function(t){ return ['ez','a:play','home','keys'].indexOf(t.k)<0; }));
@@ -99,7 +105,7 @@ function scrEzDue(){
   var L=ledger(null).filter(function(r){ return r.left>0.005; }).sort(function(a,b){ return b.left-a.left; }), T=0;
   L.forEach(function(r){ T+=r.left; }); EZDUE=L.map(function(r){ return r.name; });
   return '<div class="ezwin"><p>الباقي على الزبائن</p><strong>'+usd(r2(T))+'</strong></div><div class="ezrows">'
-    + L.map(function(r,i){ return '<button class="ezrow" onclick="openCust(EZDUE['+i+'])"><span>'+esc(r.name)+'</span><b>'+usd(r.left)+'</b></button>'; }).join('')
+    + L.map(function(r,i){ return '<div class="ezitem"><div><b>'+esc(r.name)+'</b></div><strong>'+usd(r.left)+'</strong><p><button onclick="openCust(EZDUE['+i+'])">'+svg('sheet')+'الكشف</button><button onclick="ezRemind('+i+')">'+svg('whats')+'تذكير</button></p></div>'; }).join('')
     + (L.length?'':emp('cust','لا يوجد باقٍ على أحد',''))+'</div>';
 }
 var EZDUE=[];
@@ -125,7 +131,7 @@ function scrEzSet(){
 
 /* ═══ تخصيص الأزرار والشرايط ═══ */
 var EZW={ h:'الأزرار الكبيرة', b:'الشريط السفلي', f:'شريط الأرقام' };
-function ezPut(w,L){ var o={}; o[w]=L; if(ezSave(o)===false) return; if(w==='b') buildNav(); render(); }
+function ezPut(w,L){ var o={}; o[w]=L; if(w==='h') o.v=2; if(ezSave(o)===false) return; if(w==='b') buildNav(); render(); }
 function ezMove(w,i,d){ var L=ezItems(w).map(function(t){ return t.k; }), j=i+d; if(j<0||j>=L.length) return; var x=L[i]; L[i]=L[j]; L[j]=x; ezPut(w,L); }
 function ezHas(w,k){ var L=ezItems(w).map(function(t){ return t.k; }), i=L.indexOf(k); if(i<0) L.push(k); else L.splice(i,1); ezPut(w,L); }
 function ezName(k,v){
@@ -167,11 +173,13 @@ function ezCats(){
 }
 function ezItemsAll(){ var s={}; return ezNames(pbItems)().concat(sockTypes()).filter(function(c){ return c&&!s[c]&&(s[c]=1); }); }
 function ezLast(list,f){ var b=null; (ST[list]||[]).forEach(function(x){ if(f(x)&&(!b||str(x.date)>=str(b.date))) b=x; }); return b; }
+/* أسطر البيعة، والبيعة ذات النوع الواحد سطر واحد */
+function ezSaleL(s){ var L=saleLines(s); return L.length?L:[{ item:str(s.item), doz:s.dozens, price:s.price }]; }
 function ezPrice(){
   var it=EZ.L[EZ.li].item, c=EZ.v.customer, out=[];
   [function(x){ return x.customer===c; },function(){ return true; }].forEach(function(ok){
-    var x=ezLast('sales',function(s){ return ok(s)&&saleLines(s).some(function(l){ return l.item===it&&Number(l.price)>0; }); });
-    if(x){ var p=Number(saleLines(x).filter(function(l){ return l.item===it&&Number(l.price)>0; })[0].price); if(out.indexOf(p)<0) out.push(p); }
+    var x=ezLast('sales',function(s){ return ok(s)&&ezSaleL(s).some(function(l){ return l.item===it&&Number(l.price)>0; }); });
+    if(x){ var p=Number(ezSaleL(x).filter(function(l){ return l.item===it&&Number(l.price)>0; })[0].price); if(out.indexOf(p)<0) out.push(p); }
   });
   return out;
 }
@@ -245,9 +253,10 @@ var EZF={
 function ezLeft(n){ var r=n&&ledger(null).filter(function(x){ return sameName(x.name,n); })[0]; return r&&r.left>0.005?'باقي عليه '+usd(r.left):''; }
 function ezTot(){ var t=0; EZ.L.forEach(function(l){ t+=(l.dozens||0)*(l.price||0); }); return r2(t); }
 
-function ezStart(t){
+function ezStart(t,pre,L){
   if(!canAdd()){ toast('حسابك للمشاهدة فقط'); return; }
-  EZ={ t:t, v:Object.assign({ date:today() },EZF[t].pre), L:[{}], li:0, h:[], k:'', s:'' };
+  EZ={ t:t, v:Object.assign({ date:today() },EZF[t].pre,pre), L:L&&L.length?L:[{}], li:0, h:[], k:'', s:'' };
+  if(pre) ezSteps().forEach(function(s){ if(s.set&&pre[s.k]!==undefined) s.set(EZ.v,pre[s.k]); });
   EZ.k=ezFirst(); ezFill(); if(VIEW==='ezf'){ IOSV=''; render(); window.scrollTo(0,0); } else go('ezf');
 }
 function ezSteps(){ return EZF[EZ.t].st.filter(function(s){ return !s.on||s.on(EZ.v); }); }
