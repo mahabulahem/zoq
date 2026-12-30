@@ -35,6 +35,7 @@ function canSee(v){
   /* سجل التغييرات للحساب الإداري فقط — مهما كانت الصفحات المسموحة */
   if(v==='aud') return myRole()==='كامل';
   if(v==='cfg' && noCfg()) return false;
+  if(PAGES[v]&&PAGES[v].cfg) return !!cfgDef(v).own||canSee('cfg');
   if(noTools() && (v==='bk'||v==='usr')) return false;
   if(v==='look') return true;          /* اللون مسموح لكل حساب */
   if(!pageGated(v)) return true;       /* صفحة ما لها قفل — مفتوحة للكل */

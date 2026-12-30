@@ -115,4 +115,3 @@ main:is(.zq-in,.zq-back,.zq-tab) :is(.ezg,.ezn,.ezrows,.ezpad)>:nth-child(n+6){a
 .eza{display:flex;gap:6px}.eza .bkb{min-width:44px;min-height:44px;margin:0}
 @media(max-width:480px){.eza{flex-basis:100%;justify-content:flex-end}}
 .ezgo{margin-bottom:12px}.ezgo .btn{width:100%;min-height:56px}.ezgo svg{width:21px;height:21px}
-.ezstrip{margin-bottom:12px}

@@ -9,6 +9,7 @@ var LOGTRY=0;
 function loginBox(on,msg,err){
   $('login').style.display=on?'flex':'none';
   ['mail','pw','lbtn'].forEach(function(i){ $(i).style.display=on?'block':'none'; });
+  $('pkbox').style.display=on&&pkOk()?'block':'none';
   if(on&&!$('mail').value) $('mail').value=ZQ.email()||(function(){ try{ return localStorage.getItem('zoqMail')||''; }catch(e){ return ''; } })();
   $('lmsg').textContent=msg||''; $('pinErr').textContent=err||'';
 }
@@ -18,20 +19,23 @@ function doLogin(auto){
   if(!quiet&&(!mail||!pw)){ $('pinErr').textContent='اكتب البريد وكلمة المرور'; return; }
   $('pinErr').textContent='';
   if(!quiet) splashReplay(); else busy(true);
-  (quiet?Promise.resolve():ZQ.login(mail,pw)).then(function(){
-    srv('getState',[], function(j){
-      busy(false); LOGTRY=0; ST=JSON.parse(j); $('pw').value='';
-      try{ localStorage.setItem('zoqMail',ZQ.email()); }catch(e){}
-      applyTheme(ST.theme||'zoq');
-      applySkin(str(ST.skin)||'أساسي');
-      loadMixDef(); CT.mix=mixFromDef();
-      ST.yarnInv=ST.yarnInv||[];
-      loginBox(0); $('app').style.display='block';
-      buildNav(); render();
-      revFetch();
-      splashReady();
-    }, function(e){ loginFail(e,quiet); });
-  },function(e){ loginFail(e,quiet); });
+  (quiet?Promise.resolve():ZQ.login(mail,pw)).then(function(){ openBook(quiet); },function(e){ loginFail(e,quiet); });
+}
+/* بعد قبول الدخول بأي طريقة: اقرأ الدفتر وافتحه */
+function openBook(quiet){
+  PK=null;
+  srv('getState',[], function(j){
+    busy(false); LOGTRY=0; ST=JSON.parse(j); $('pw').value='';
+    try{ localStorage.setItem('zoqMail',ZQ.email()); }catch(e){}
+    applyTheme(ST.theme||'zoq');
+    applySkin(str(ST.skin)||'أساسي');
+    loadMixDef(); CT.mix=mixFromDef();
+    ST.yarnInv=ST.yarnInv||[];
+    loginBox(0); $('app').style.display='block';
+    buildNav(); render();
+    revFetch();
+    splashReady();
+  }, function(e){ loginFail(e,quiet); });
 }
 function loginFail(e,quiet){
   var m=(e&&e.message)?e.message:String(e);

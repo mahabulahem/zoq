@@ -120,6 +120,7 @@ function scrEzSet(){
     + '<div class="ezg c1">'+ezBtn({ n:'تعديل الأزرار والشرايط', ic:'edit' },'star',"go('ezcfg')")
     + ezBtn({ n:'الألوان', ic:'drop' },'',"go('look')")
     + (t.t?ezBtn({ n:'اتصال بـ '+(t.n||t.t), ic:'phone' },'','ezCall()'):'')+'</div>'
+    + '<div class="ezrows"><h2>بصمة الوجه أو الإصبع</h2></div><div class="ezform">'+pkCard()+'</div>'
     + '<div class="ezrows"><h2>من يساعدك؟</h2></div><div class="ezform"><label>الاسم<input id="ezhn" value="'+esc(t.n||'')+'"></label><label>رقم الهاتف<input id="ezht" type="tel" dir="ltr" value="'+esc(t.t||'')+'"></label>'
     + '<button class="btn" onclick="ezTel()">حفظ</button></div>'
     + '<div class="ezg c1">'+ezBtn({ n:'الوضع المتطور', ic:'out' },'','ezTog(0)')+ezBtn({ n:'خروج من الحساب', ic:'out' },'no','logout()')+'</div>';

@@ -135,6 +135,12 @@ window.saveSetting=function(key,value,msg){
 window.ZQ={
   has:function(){ return !!S; }, email:function(){ return S?S.email:''; },
   login:function(mail,pw){ return http('/auth/v1/token?grant_type=password',{ email:mail, password:pw }).then(session); },
+  /* نداءات مفاتيح المرور: ما عدا الدخول نفسه تحتاج جلسة */
+  auth:function(path,body,method,signed){
+    var go=function(t){ return http('/auth/v1'+path,body,t,method); };
+    return (signed||(method&&method!=='POST'))?token().then(go):go();
+  },
+  enter:session,
   logout:function(){ var t=S&&S.at; keep(null); if(t) http('/auth/v1/logout?scope=local',{},t).catch(function(){}); },
   password:function(cur,pw){ return http('/auth/v1/token?grant_type=password',{ email:S.email, password:cur }).then(function(j){ session(j); return http('/auth/v1/user',{ password:pw },S.at,'PUT'); }); },
   importAll:function(d){ return rpc('zq_import',{ d:d }); },

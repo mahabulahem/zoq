@@ -1,7 +1,7 @@
 /* ═════════════════ أدوات البرنامج واختصارات المستخدم ═════════════════
    قائمة واحدة لكل ما يمكن فتحه، يقرأ منها الدولاب والبحث وبلاطات الرئيسية والشريط الجانبي.
    أداة جديدة = سطر جديد هنا فقط. الحقول: المفتاح، الاسم، الأيقونة، ما يحدث، كلمات إضافية للبحث */
-var TOOLG={ add:'إضافة', main:'الأقسام', page:'الصفحات', rep:'الأرقام والتقارير', set:'الإعدادات والأدوات' };
+var TOOLG={ add:'إضافة', main:'الأقسام', page:'الصفحات', rep:'الأرقام والتقارير', set:'الإعدادات والأدوات', cfg:'أقسام الإعدادات' };
 var TOOLDEF=['a:sal','a:pay','a:exp','a:syp','a:yarn','a:prod','sum','a:pkOut','a:fx'];
 function openNew(key,pre){ return function(){ openM(key,null,pre); }; }
 function openPage(v,seg){ return function(){ if(seg) SEG[v]=seg; go(v); }; }
@@ -53,6 +53,7 @@ function tools(){
   if(REV.rev) a('rep',1,[['rev','مراجعة التغييرات','task',function(){ revOpen(); }],['cash','مطابقة السيولة','wallet',function(){ ccOpen(); },'جرد']]);
   a('set',1,[['ez','الوضع السهل','bolt',openPage('ezcfg'),'بسيط أزرار كبيرة كبار'],['look','الألوان والتصميم','drop',openPage('look'),'مظهر ثيم داكن فاتح'],['a:flip','أبيض / أسود','drop',flipDuo,'هوية خلفية داكن فاتح'],['keys','اختصاراتي','bolt',openPage('keys'),'دولاب'],['a:reload','تحديث البيانات','home',function(){ reload(); }],['a:play','عرض الافتتاحية','ai',function(){ splashShow(); }]]);
   a('set',all,[['bk','النسخ الاحتياطية','cloud',openPage('bk')],['a:exportc','تصدير CSV','csv',function(){ openExport(); },'إكسل'],['cfg','الإعدادات','cfg',openPage('cfg')],['usr','الحسابات والصلاحيات','cust',openPage('usr'),'مستخدم']]);
+  a('cfg',1,CFGS.filter(function(s){ return s.draw&&cfgCan(s); }).map(function(s){ return [s.k,s.n,s.ic,openPage(s.k),s.w]; }));
   a('set',1,[['a:out','خروج','out',function(){ logout(); }]]);
   return L.filter(function(t){ return !PAGES[t.k]||(canSee(t.k)&&(t.k!=='usr'||canEdit())); });
 }

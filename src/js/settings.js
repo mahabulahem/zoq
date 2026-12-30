@@ -1,112 +1,72 @@
-/* ═════════════════ الإعدادات ═════════════════ */
-function scrCfg(){
-  var sw=themeCards();
-  return backBar()
-   + '<div class="card ezstrip"><button class="r" onclick="go(\'ezcfg\')"><div class="chip">'+svg('bolt')+'</div><div class="m"><div class="t">الوضع السهل</div></div><div class="x">'+(ezOn()?'يعمل':'متوقف')+'</div></button></div>'
-   + sec('لون الواجهة', THEMES.length+' خيار',null,null,'cfg')
-   + '<div class="card pad"><div class="ths">'+sw+'</div></div>'
-   + sec('شكل النوافذ', esc(str(ST.skin)||'أساسي'),null,null,'box')
-   + '<div class="card pad">'
-   + SKINS.map(function(k){
-       var on=(str(ST.skin)||'أساسي')===k[0];
-       return '<button type="button" class="pk'+(on?' on':'')+'" '
-         + 'style="display:block;width:100%;text-align:right;margin-bottom:8px" '
-         + 'onclick="pickSkin(\''+k[0]+'\')">'
-         + '<span style="font-weight:750">'+esc(k[0])+'</span>'
-         + '<span style="display:block;font-size:11.5px;color:var(--mut);margin-top:2px">'
-         + esc(k[1])+'</span></button>'; }).join('')
-   + '</div>'
-   + sec('عام',null,null,null,'cfg')
-   + '<div class="card pad">'
-   + '<div class="fld"><label>سعر الدولار (ل.س)</label>'
-   + '<input id="cfgRate" type="text" inputmode="decimal" autocomplete="off" value="'
-   + esc(ST.rate)+'" oninput="prev(this)"><div class="prev"></div></div>'
-   + '<div class="fld"><label>نسب الشركاء — السابقة</label>'
-   + '<input id="cfgShrOld" type="text" value="'+esc(str(ST.shrOld))+'">'
-   + '<div class="fhint">اكتبها هكذا: <bdi>الشريك الأول:50 · الشريك الثاني:50</bdi></div></div>'
-   + '<div class="fld"><label>نسب الشركاء — الحالية</label>'
-   + '<input id="cfgShrNew" type="text" value="'+esc(str(ST.shrNew))+'">'
-   + '<div class="fhint">مثال: <bdi>الأول:33.34 · الثاني:33.33 · الثالث:33.33</bdi></div></div>'
-   + '<div class="fld"><label>بداية النسب الجديدة</label>'
-   + '<input id="cfgShrFrom" type="date" value="'+esc(shrFrom())+'">'
-   + '</div>'
-   + '</div>'
-   + sec('تحمّل كلفة التأسيس','منفصل عن الأرباح',null,null,'box')
-   + '<div class="card pad">'
-   + '<div class="fld"><label>نسب تحمّل التأسيس الأول</label>'
-   + '<input id="cfgCapF" type="text" value="'+esc(str(ST.capFirst))+'">'
-   + '<div class="fhint">مكنات وتجهيزات المرحلة الأولى. مثال: '
-   + '<bdi>الشريك الأول:50 · الشريك الثاني:50</bdi></div></div>'
-   + '<div class="fld"><label>نسب تحمّل التوسعة</label>'
-   + '<input id="cfgCapE" type="text" value="'+esc(str(ST.capExp))+'">'
-   + '<div class="fhint">المكنات الجديدة. مثال: '
-   + '<bdi>الأول:33.34 · الثاني:33.33 · الثالث:33.33</bdi></div></div>'
-   + '<div class="fld"><label>بداية التوسعة</label>'
-   + '<input id="cfgExpFrom" type="date" value="'+esc(expFrom())+'">'
-   + '</div>'
-   + '<button class="btn" onclick="saveCfg()">حفظ الإعدادات</button></div>'
-   + sec('ربط برنامج الطلبيات', ST.ordSsId?'مربوط':'غير مربوط',null,null,'link')
-    + '<div class="card pad">'
-    + '<div style="font-size:13px;line-height:1.9;color:var(--mut);margin-bottom:12px">'
-    + 'اكتب معرّف جدول الطلبيات (الحروف بين /d/ و /edit في الرابط) لتتمكن من استيراد البيعات من برنامج الطلبيات مباشرة.</div>'
-    + '<div class="fld"><label>معرّف شيت الطلبيات</label>'
-    + '<input id="cfgOrdSs" type="text" value="'+esc(str(ST.ordSsId))+'" placeholder="Spreadsheet ID"></div>'
-    + '<button class="btn" onclick="saveOrdSs()">حفظ المعرّف</button></div>'
-    + (sec('كلمة المرور',esc(str(ST.email)),null,null,'obl')
-   + '<div class="card pad">'
-   + '<div class="fld"><label>كلمة المرور الحالية</label><input id="cfgPw0" type="password" dir="ltr" autocomplete="current-password"></div>'
-   + '<div class="fld"><label>كلمة المرور الجديدة</label><input id="cfgPw1" type="password" dir="ltr" autocomplete="new-password"></div>'
-   + '<div class="fld"><label>أعد كتابتها</label><input id="cfgPw2" type="password" dir="ltr" autocomplete="new-password"></div>'
-   + '<button class="btn" onclick="savePw()">تغيير كلمة المرور</button></div>'
-   + (str(ST.me&&ST.me.owner)==='1'?(sec('نقل البيانات من الدفتر القديم',null,null,null,'sheet')
-   + '<div class="card pad"><div class="fld" style="margin:0"><label>ملف xlsx</label><input id="impFile" type="file" accept=".xlsx" onchange="impOpen(this)"></div></div>'):''))
-   + (ST.cfgLite?'':(''
-   + sec('النسخ الاحتياطية',null,null,null,'cloud')
-   + '<div class="card pad">'
-   + '<div style="font-size:13px;line-height:1.9;color:var(--mut);margin-bottom:12px">'
-   +   'تُحفظ نسخة كاملة من دفترك كل ليلة، ويمكنك الرجوع إلى أي يوم منها.'
-   + '</div>'
-   + '<button class="btn g" style="width:100%" onclick="go(\'bk\')">افتح النسخ الاحتياطية</button></div>'
-   + sec('المساعد الذكي', ST.aiOn?'مفعّل':'ليس مفعّل',null,null,'ai')
-   + '<div class="card pad">'
-   + '<div class="fld"><label>مفتاح OpenAI</label>'
-   + '<input id="cfgAiKey" type="text" dir="ltr" autocomplete="off" placeholder="'
-   +   (ST.aiOn?'محفوظ — الصق مفتاح جديد إذا تريد تبديله':'sk-…')+'"></div>'
-   + '<button class="btn" onclick="aiSaveKey()">حفظ وتجربة</button>'
-   + (ST.aiOn?('<button class="btn g" style="width:100%;margin-top:9px" onclick="aiRepick()">'
-       + 'حاول الاتصال وابحث عن نموذج يعمل</button>'):'')
-   + '<button class="btn g" style="width:100%;margin-top:9px" onclick="netCheck()">'
-   +   'افحص إذن الوصول إلى الإنترنت</button>'
-   + (ST.aiOn?('<button class="btn g" style="width:100%;margin-top:9px" onclick="aiDropKey()">'
-       + 'إيقاف المساعد وإزالة المفتاح</button>'):'')
-   + (ST.aiOn&&ST.aiModel
-       ?('<div class="fhint">الموديل المستعمل: <bdi dir="ltr">'+esc(ST.aiModel)+'</bdi></div>')
-       :'')
-   + '<div class="fhint">المفتاح من <bdi dir="ltr">platform.openai.com/api-keys</bdi>'
-   +   ' — يُحفظ في الخادم ولا يظهر على جهازك.</div></div>'
-   + sec('بوت تيليغرام — التسجيل بالصوت', ST.tgOn?(str(ST.tgBot)||'مفعّل'):'ليس مفعّل',null,null,'note')
-   + '<div class="card pad">'
-   + '<div style="font-size:13px;line-height:1.9;color:var(--mut);margin-bottom:12px">'
-   +   'أرسل رسالة صوتية إلى البوت، فيحوّلها إلى بند مقترح يظهر في صفحة «مدخلات تيليغرام» للمراجعة.'
-   + '</div>'
-   + '<div class="fld"><label>توكن البوت من BotFather</label>'
-   + '<input id="cfgTgTok" type="text" dir="ltr" autocomplete="off" placeholder="'
-   +   (ST.tgOn?'محفوظ — الصق توكن جديد إذا تريد تبديله':'123456789:AA…')+'"></div>'
-   + '<button class="btn" onclick="tgSaveToken()">حفظ وربط البوت</button>'
-   + (ST.tgOn?('<button class="btn g" style="width:100%;margin-top:9px" onclick="tgRelayOpen()">'
-       + (str(ST.tgRelay)?'الوسيط السريع — مفعّل ✓':'إعداد الوسيط السريع')+'</button>'):'')
-   + (ST.tgOn?('<button class="btn g" style="width:100%;margin-top:9px" onclick="tgMakeCode()">'
-       + 'أنشئ رمز ربط لمحادثة</button>'
-       + '<button class="btn g" style="width:100%;margin-top:9px" onclick="tgHookRun()">'
-       + 'أعد الربط</button>'
-       + '<button class="btn g" style="width:100%;margin-top:9px" onclick="tgDropBot()">'
-       + 'إيقاف البوت وإزالة التوكن</button>'):'')
-   + '<div class="fhint">يُحفظ التوكن في الخادم ولا يظهر على جهازك. '
-   +   'بعد الربط افتح البوت بتيليغرام وأرسل رمز دخولك مرة واحدة.</div></div>'))
-   + sec('التصنيفات المسجّلة', ST.cats.length+' تصنيف',null,null,'box')
-   + '<div class="card pad" style="color:var(--mut);font-size:13px;line-height:1.9">'
-   + (ST.cats.length?ST.cats.map(esc).join(' · '):'لا يوجد تصنيفات')+'</div>';
+/* ═════════════════ الإعدادات ═════════════════
+   مجموعات فيها صفوف، وكل صف يفتح قسمه وحده. قسم جديد = سطر جديد هنا فقط.
+   صف له draw يصير صفحة باسم مفتاحه، وصف بلا draw يفتح صفحة موجودة.
+   own: يخص حساب المستخدم نفسه، فيبقى متاحاً ولو كانت الإعدادات محجوبة عنه. */
+var CFGRP=[['me','الدخول والأمان'],['ui','المظهر'],['acc','حسابات المعمل'],['data','البيانات'],['link','الربط والمساعد']];
+function cfgFld(l,inp){ return '<div class="fld"><label>'+l+'</label>'+inp+'</div>'; }
+function cfgTxt(id,v,ph){ return '<input id="'+id+'" type="text" value="'+esc(str(v))+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'>'; }
+function cfgSave(fn,n){ return '<button class="btn" onclick="'+fn+'()">'+(n||'حفظ')+'</button>'; }
+function cfgMore(fn,n){ return '<button class="btn g" onclick="'+fn+'()">'+n+'</button>'; }
+var CFGS=[
+  { k:'s-pass', g:'me', n:'بصمة الوجه أو الإصبع', ic:'faceid', own:1, w:'بصمة وجه إصبع دخول face id touch', draw:pkCard },
+  { k:'s-pw', g:'me', n:'كلمة المرور', ic:'lock', own:1, w:'رمز سر دخول', sub:function(){ return ST.email; }, draw:function(){
+    return cfgFld('كلمة المرور الحالية','<input id="cfgPw0" type="password" dir="ltr" autocomplete="current-password">')
+      + cfgFld('كلمة المرور الجديدة','<input id="cfgPw1" type="password" dir="ltr" autocomplete="new-password">')
+      + cfgFld('أعد كتابتها','<input id="cfgPw2" type="password" dir="ltr" autocomplete="new-password">')+cfgSave('savePw','تغيير كلمة المرور'); } },
+  { k:'usr', g:'me', n:'الحسابات والصلاحيات', ic:'cust', off:function(){ return !canEdit(); }, sub:function(){ return (ST.users||[]).length||''; } },
+  { k:'look', g:'ui', n:'الألوان والتصميم', ic:'drop', sub:function(){ var t=THEMES.filter(function(x){ return x.id===THEME; })[0]; return t?t.n:''; } },
+  { k:'ezcfg', g:'ui', n:'الوضع السهل', ic:'bolt', sub:function(){ return ezOn()?'يعمل':'متوقف'; } },
+  { k:'s-rate', g:'acc', n:'سعر الدولار', ic:'syp', w:'ليرة صرف', sub:function(){ return qty(ST.rate); }, draw:function(){
+    return cfgFld('سعر الدولار (ل.س)','<input id="cfgRate" type="text" inputmode="decimal" autocomplete="off" value="'+esc(ST.rate)+'" oninput="prev(this)"><div class="prev"></div>')+cfgSave('saveCfg'); } },
+  { k:'s-shr', g:'acc', n:'نسب الشركاء', ic:'scale', w:'حصص أرباح شريك', draw:function(){
+    return cfgFld('النسب السابقة',cfgTxt('cfgShrOld',ST.shrOld,'الشريك الأول:50 · الشريك الثاني:50'))
+      + cfgFld('النسب الحالية',cfgTxt('cfgShrNew',ST.shrNew,'الأول:33.34 · الثاني:33.33 · الثالث:33.33'))
+      + cfgFld('بداية النسب الجديدة','<input id="cfgShrFrom" type="date" value="'+esc(shrFrom())+'">')+cfgSave('saveCfg'); } },
+  { k:'s-cap', g:'acc', n:'تحمّل كلفة التأسيس', ic:'cap', w:'توسعة شركاء مكنات', draw:function(){
+    return cfgFld('نسب تحمّل التأسيس الأول',cfgTxt('cfgCapF',ST.capFirst,'الشريك الأول:50 · الشريك الثاني:50'))
+      + cfgFld('نسب تحمّل التوسعة',cfgTxt('cfgCapE',ST.capExp,'الأول:33.34 · الثاني:33.33 · الثالث:33.33'))
+      + cfgFld('بداية التوسعة','<input id="cfgExpFrom" type="date" value="'+esc(expFrom())+'">')+cfgSave('saveCfg'); } },
+  { k:'s-cats', g:'acc', n:'التصنيفات المسجّلة', ic:'box', w:'تصنيف مصاريف', sub:function(){ return ST.cats.length||''; }, draw:function(){
+    return '<div class="cfgcat">'+(ST.cats.length?ST.cats.map(function(c){ return '<span>'+esc(c)+'</span>'; }).join(''):'لا يوجد تصنيفات')+'</div>'; } },
+  { k:'cfgWeek', g:'acc', n:'المصاريف الأسبوعية', ic:'cal' },
+  { k:'cfgYarn', g:'acc', n:'أسعار الخيوط', ic:'thread' },
+  { k:'cfgWt', g:'acc', n:'أوزان الدزينة', ic:'sock' },
+  { k:'bk', g:'data', n:'النسخ الاحتياطية', ic:'cloud', off:function(){ return ST.cfgLite; } },
+  { k:'a:exportc', g:'data', n:'تصدير CSV', ic:'csv', off:noTools },
+  { k:'s-imp', g:'data', n:'نقل البيانات من الدفتر القديم', ic:'sheet', w:'استيراد إكسل xlsx', off:function(){ return str(ST.me&&ST.me.owner)!=='1'; }, draw:function(){
+    return cfgFld('ملف xlsx','<input id="impFile" type="file" accept=".xlsx" onchange="impOpen(this)">'); } },
+  { k:'s-ord', g:'link', n:'برنامج الطلبيات', ic:'share', w:'ربط شيت', sub:function(){ return ST.ordSsId?'مربوط':'غير مربوط'; }, draw:function(){
+    return cfgFld('معرّف شيت الطلبيات','<input id="cfgOrdSs" type="text" dir="ltr" value="'+esc(str(ST.ordSsId))+'" placeholder="Spreadsheet ID">')+cfgSave('saveOrdSs'); } },
+  { k:'s-ai', g:'link', n:'المساعد الذكي', ic:'ai', w:'openai مفتاح', off:function(){ return ST.cfgLite; }, sub:function(){ return ST.aiOn?'مفعّل':'غير مفعّل'; }, draw:function(){
+    return cfgFld('مفتاح OpenAI','<input id="cfgAiKey" type="text" dir="ltr" autocomplete="off" placeholder="'+(ST.aiOn?'محفوظ':'sk-…')+'">')
+      + (ST.aiOn&&ST.aiModel?cfgFld('النموذج المستعمل','<bdi dir="ltr">'+esc(ST.aiModel)+'</bdi>'):'')
+      + cfgSave('aiSaveKey','حفظ وتجربة')+(ST.aiOn?cfgMore('aiRepick','ابحث عن نموذج يعمل'):'')+cfgMore('netCheck','افحص الاتصال')+(ST.aiOn?cfgMore('aiDropKey','إيقاف المساعد وإزالة المفتاح'):''); } },
+  { k:'s-tg', g:'link', n:'بوت تيليغرام', ic:'send', w:'صوت توكن', off:function(){ return ST.cfgLite; }, sub:function(){ return ST.tgOn?(str(ST.tgBot)||'مفعّل'):'غير مفعّل'; }, draw:function(){
+    return cfgFld('توكن البوت من BotFather','<input id="cfgTgTok" type="text" dir="ltr" autocomplete="off" placeholder="'+(ST.tgOn?'محفوظ':'123456789:AA…')+'">')
+      + cfgSave('tgSaveToken','حفظ وربط البوت')
+      + (ST.tgOn?cfgMore('tgRelayOpen',str(ST.tgRelay)?'الوسيط السريع — مفعّل':'إعداد الوسيط السريع')+cfgMore('tgMakeCode','أنشئ رمز ربط لمحادثة')+cfgMore('tgHookRun','أعد الربط')+cfgMore('tgDropBot','إيقاف البوت وإزالة التوكن'):''); } }
+];
+function cfgDef(k){ return CFGS.filter(function(s){ return s.k===k; })[0]; }
+function cfgCan(s){ return !(s.off&&s.off())&&(s.own||((s.k.indexOf(':')>-1||canSee(s.k))&&canSee('cfg'))); }
+function cfgOpen(k){
+  if(k.indexOf(':')>-1) return toolRun(k);
+  /* على الكمبيوتر القائمة ظاهرة جنب القسم، فالانتقال بين الأقسام لا يطيل طريق الرجوع */
+  go(k,desk()&&PAGES[VIEW]&&PAGES[VIEW].cfg&&PAGES[k].cfg);
 }
+function cfgList(){
+  return CFGRP.map(function(g){
+    var L=CFGS.filter(function(s){ return s.g===g[0]&&cfgCan(s); }); if(!L.length) return '';
+    return '<section class="cfgg"><h2>'+g[1]+'</h2><div class="card">'+L.map(function(s){
+      var x=s.sub?str(s.sub()):'';
+      return '<button class="r cfgr'+(VIEW===s.k?' on':'')+'" data-c="'+s.k+'"'+(VIEW===s.k?' aria-current="page"':'')+' onclick="cfgOpen(\''+s.k+'\')"><span class="chip">'+svg(s.ic)+'</span><span class="t">'+esc(s.n)+'</span>'+(x?'<bdi class="cfgx">'+esc(x)+'</bdi>':'')+'<i class="cfga" aria-hidden="true">›</i></button>'; }).join('')+'</div></section>';
+  }).join('');
+}
+function scrCfg(){ return backBar()+'<div class="cfgall">'+cfgList()+'</div>'; }
+function scrCfgS(k){
+  var s=cfgDef(k), b=sec(s.n,null,null,null,s.ic)+'<div class="card pad cfgp">'+s.draw()+'</div>';
+  return backBar()+(desk()?'<div class="cfgw"><nav class="cfgall" aria-label="الإعدادات">'+cfgList()+'</nav><div>'+b+'</div></div>':b);
+}
+CFGS.forEach(function(s){ if(s.draw) PAGES[s.k]={ draw:function(){ return scrCfgS(s.k); }, title:s.n, nav:'more', cfg:1 }; });
 function scrLook(){
   var sw=themeCards();
   return backBar()
@@ -139,29 +99,21 @@ function pickTheme(id){
   renderBody();
   srv('mutate',['cfg', 'setting', {key:(str(ST&&ST.themeKey)||'الثيم'),value:id}], function(){ if(ST) ST.theme=id; }, function(){ toast('اللون طُبّق ولم يُحفظ'); });
 }
+/* يحفظ خانات القسم المفتوح فقط. نسبة فارغة تعني: ابقَ على القديمة */
 function saveCfg(){
-  var rate=parseNum($('cfgRate').value);
-  if(rate==null||rate<=0){ toast('سعر الدولار غير صالح'); return; }
-  var so=str(($('cfgShrOld')||{}).value).trim() || str(ST.shrOld);
-  var sn=str(($('cfgShrNew')||{}).value).trim() || str(ST.shrNew);
-  var sf=str(($('cfgShrFrom')||{}).value).trim();
-  var cf=str(($('cfgCapF')||{}).value).trim() || str(ST.capFirst);
-  var ce=str(($('cfgCapE')||{}).value).trim() || str(ST.capExp);
-  var ef=str(($('cfgExpFrom')||{}).value).trim();
+  var P={}, set={}, bad=0;
+  [['cfgRate','سعر الدولار','rate'],['cfgShrOld','نسب الشركاء السابقة','shrOld',1],['cfgShrNew','نسب الشركاء الحالية','shrNew',1],['cfgShrFrom','بداية النسب الجديدة','shrFrom'],
+   ['cfgCapF','نسب تحمّل التأسيس الأول','capFirst',1],['cfgCapE','نسب تحمّل التوسعة','capExp',1],['cfgExpFrom','بداية التوسعة','expFrom']].forEach(function(x){
+    var el=$(x[0]); if(!el) return;
+    var v=str(el.value).trim();
+    if(x[2]==='rate'){ v=parseNum(v); if(v==null||v<=0) bad=1; } else if(x[3]) v=v||str(ST[x[2]]);
+    P[x[1]]=v; set[x[2]]=v;
+  });
+  if(bad){ toast('سعر الدولار غير صالح'); return; }
   busy(true);
-  srv('mutate',['cfg', 'settings', { pairs:{
-      'سعر الدولار':rate,
-      'نسب الشركاء السابقة':so, 'نسب الشركاء الحالية':sn,
-      'بداية النسب الجديدة':sf,
-      'نسب تحمّل التأسيس الأول':cf, 'نسب تحمّل التوسعة':ce,
-      'بداية التوسعة':ef } }], function(){
-      busy(false); ST.rate=rate;
-      ST.shrOld=so; ST.shrNew=sn; ST.shrFrom=sf;
-      ST.capFirst=cf; ST.capExp=ce; ST.expFrom=ef;
-      render(); toast('حُفظ'); }, function(e){ busy(false); fail(e); });
+  srv('mutate',['cfg','settings',{ pairs:P }],function(){ busy(false); Object.assign(ST,set); render(); toast('حُفظ ✓'); },function(e){ busy(false); fail(e); });
 }
 
-/* تغيير الرمز — الخانة لا تظهر إلا والقفل مفعّل */
 /* ═══ نقل البيانات من ملف الدفتر القديم (xlsx) — للمدير فقط ═══
    الملف يُقرأ داخل المتصفح ويُرسل إلى الخادم مباشرة. تبويب المستخدمين والمفاتيح لا تُنقل. */
 var IMPF=null;
