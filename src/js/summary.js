@@ -1,7 +1,7 @@
 /* ═════════════════ الملخص التفصيلي ═════════════════ */
 function scrSum(){
   var R=periodRange(PERIOD), f=flows(R), b=balances();
-  var h=backBar()+periodBar('كل رقم قابل للضغط — يُظهر لك العمليات التي كوّنته');
+  var h=backBar()+periodBar();
   h+=sec('حركة الفترة',null,null,null,'chart')+'<div class="grid">'
    + kpiT('cap','الوارد لرأس المال',usd(f.cap),null,'cap')
    + kpiT('pay','المقبوض من الزبائن',usd(f.pay),null,'cust')

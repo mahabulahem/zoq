@@ -350,14 +350,14 @@ function scrMcl(){
 
   /* اختيار الشهر */
   h+='<div class="card pad" style="display:flex;align-items:center;gap:8px">'
-   + '<button class="bkb" onclick="mclGo(-1)">‹ السابق</button>'
-   + '<select style="flex:1;text-align:center" onchange="mclPick(this.value)">'
+   + '<button class="bkb" style="flex:none;padding-inline:12px" onclick="mclGo(-1)">‹ السابق</button>'
+   + '<select style="flex:1;min-width:0;text-align:center" onchange="mclPick(this.value)">'
    +   months.map(function(k){
          return '<option value="'+esc(k)+'"'+(k===m?' selected':'')+'>'+esc(ymLab(k))
            + (isFirstM(k)?' — التأسيس':'')+'</option>';
        }).join('')
    + '</select>'
-   + '<button class="bkb" onclick="mclGo(1)">التالي ›</button>'
+   + '<button class="bkb" style="flex:none;padding-inline:12px" onclick="mclGo(1)">التالي ›</button>'
    + '</div>';
 
   /* أساس الحساب */
@@ -465,7 +465,7 @@ function scrMcl(){
    + mclLine('<b>صافي ربح الشهر</b>', '$'+money(o.profit), o.profit>=0?'pos':'neg')
    + '</div>'
    + (o.founding?('<div class="fhint" style="margin-top:8px">مصاريف تأسيسية في هذا الشهر: $'
-       +money(o.founding)+' — لا تدخل بالربح (المادة ٧/٥ بالعقد)</div>'):'')
+       +money(o.founding)+' — لا تدخل بالربح (المادة 7/5 بالعقد)</div>'):'')
    + '</div>';
 
   /* ═══ كلفة الإنتاج ═══ */
@@ -510,18 +510,16 @@ function scrMcl(){
    + '</div></div>';
 
   /* ═══ التقرير ═══ */
-  h+= sec('التقرير الشهري','ملحق (٣) بعقد الشراكة',null,null,'pdf')
+  h+= sec('التقرير الشهري','ملحق (3) بعقد الشراكة',null,null,'pdf')
    + '<div class="card pad"><button class="btn" style="display:flex;align-items:center;'
    + 'justify-content:center;gap:8px" onclick="openMrep(\'' + esc(m) + '\')">'
    + svg('pdf',2.1)+'<span>اعرض تقرير '+esc(ymLab(m))+' واطبعه PDF</span></button>'
-   + '<div class="fhint">بنفس بنود النموذج المرفق بالعقد، جاهز للشركاء.</div></div>';
+   + '</div>';
 
   /* ═══ الجرد والإقفال ═══ */
   var est=mclEstEnd(m);
   h+= sec('جرد آخر الشهر','اكتبه يدوياً لتصبح الأرقام دقيقة',null,null,'save')
    + '<div class="card pad">'
-   + '<div class="fhint" style="margin:0 0 12px">البرنامج  يقدّر الجرد تلقائياً من المستودع '
-   + 'والإنتاج، فيظهر الربح دائماً. لكن الجرد الفعلي أدق — اكتبه عندما تعدّه.</div>'
 
    + '<div class="fld"><label>مخزون الخيط آخر '+esc(ymLab(m))+' ($)</label>'
    +   '<input id="mclEnd" type="text" inputmode="decimal" autocomplete="off" value="'
@@ -539,7 +537,7 @@ function scrMcl(){
    +   '<div class="chps"><button type="button" class="chp" '
    +     'onclick="mclUseSug(\'mclGEnd\','+est.goods+')">من الإنتاج ناقص المبيعات: $'
    +     money(est.goods)+' ('+qty(est.qty)+' دزينة)</button></div>'
-   +   '<div class="fhint">التقدير = كل ما أنتجته ناقص ما بعته، بكلفة الدزينة.</div></div>';
+   +   '</div>';
 
   if(first){
     h+='<div class="mclg">مخزون التأسيس — بالشهر الأول فقط</div>'

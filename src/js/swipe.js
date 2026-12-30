@@ -393,6 +393,6 @@ function scrAud(){
       + '</div><div class="swr" data-w="'+W+'">'+inner+'</div></div>';
   }).join('')+'</div></div>';
   if(AUD.rows.length>=400)
-    h+='<div class="fhint" style="padding:6px 4px"> نعرض آخر ٤٠٠ تغيير — ضيّق المدة لعرض الأقدم.</div>';
+    h+='<div class="fhint" style="padding:6px 4px"> نعرض آخر 400 تغيير — ضيّق المدة لعرض الأقدم.</div>';
   return h;
 }

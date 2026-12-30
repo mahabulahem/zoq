@@ -156,7 +156,7 @@ function scrMrep(){
        }).join('')
    + '</select></div>'
    + '<div class="fhint noprint" style="margin:-6px 0 14px">بشاشة الطباعة اختر '
-   + '<b>«حفظ كـ PDF»</b>. هذا التقرير هو ملحق (٣) بعقد الشراكة.</div>';
+   + '<b>«حفظ كـ PDF»</b>. هذا التقرير هو ملحق (3) بعقد الشراكة.</div>';
 
   function row(lab, val, o2){
     o2=o2||{};
@@ -174,7 +174,7 @@ function scrMrep(){
    +   '<div><div class="invn">'+esc(FACT.name)+'</div>'
    +   '<div class="invs">'+esc(FACT.slogan)+'</div></div></div>'
    +   '<div class="invh-l"><div class="invt">التقرير الشهري</div>'
-   +   '<div class="invno">ملحق (٣) بعقد الشراكة</div>'
+   +   '<div class="invno">ملحق (3) بعقد الشراكة</div>'
    +   '<div class="invd">'+esc(arDate(today()))+'</div></div></div>'
    + '<div class="invsec"><div class="invlbl">عن شهر</div>'
    +   '<div class="invcust">'+esc(ymLab(m))+'</div>'
@@ -212,7 +212,7 @@ function scrMrep(){
 
   if(o.founding)
     h+='<div class="invnote">مصاريف تأسيسية في هذا الشهر: '+usdP(o.founding)
-      +' — لا تدخل في حساب ربح الشهر وفق المادة (٧/٥) من العقد.</div>';
+      +' — لا تدخل في حساب ربح الشهر وفق المادة (7/5) من العقد.</div>';
   if(o.profit==null)
     h+='<div class="invnote">لحساب الربح يجب أن يُسجَّل جرد الخيط في آخر هذا الشهر وآخر الشهر '
       +'والذي قبله من صفحة «ربح الشهر».</div>';

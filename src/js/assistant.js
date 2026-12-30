@@ -52,7 +52,7 @@ function scrAi(){
       : '')
    + '<div class="prange" style="margin-top:14px;text-align:center;line-height:1.9">'
    + 'يقرأ المساعد أرقامك من الدفتر ويجيب عنها.<br>'
-   + 'ويمكنك أن تقول له «سجّل دفعة من معاذ ٢٠٠ دولار» فيجهّز لك زراً يفتح النافذة معبّأة.<br>'
+   + 'ويمكنك أن تقول له «سجّل دفعة من معاذ 200 دولار» فيجهّز لك زراً يفتح النافذة معبّأة.<br>'
    + 'دقّق دائماً في أي رقم قبل أن تعتمد عليه في قرار.</div>';
 }
 function scrAiSetup(){
@@ -63,9 +63,9 @@ function scrAiSetup(){
    + 'يجيبك عن أرقامك · يحلّل وينبّهك · يساعدك في التسعير · '
    + 'يحسب لك الكلف · يفرز لك المصاريف حسب نوعها · يرتّب لك مهامك.'
    + '<div style="color:var(--ink);font-weight:700;margin:14px 0 8px">كيف تفعّله؟</div>'
-   + '١. افتح <bdi dir="ltr">platform.openai.com/api-keys</bdi> وسجّل دخول بحسابك.<br>'
-   + '٢. اضغط <b>Create new secret key</b> وانسخ المفتاح فوراً — لن يظهر لك مرة أخرى.<br>'
-   + '٣. انسخ المفتاح والصقه في الأسفل.'
+   + '1. افتح <bdi dir="ltr">platform.openai.com/api-keys</bdi> وسجّل دخول بحسابك.<br>'
+   + '2. اضغط <b>Create new secret key</b> وانسخ المفتاح فوراً — لن يظهر لك مرة أخرى.<br>'
+   + '3. انسخ المفتاح والصقه في الأسفل.'
    + '<div class="fld" style="margin-top:14px"><label>مفتاح OpenAI</label>'
    + '<input id="aiKey" type="text" dir="ltr" autocomplete="off" placeholder="sk-…"></div>'
    + '<button class="btn" onclick="aiSaveKey()">حفظ وتجربة</button>'

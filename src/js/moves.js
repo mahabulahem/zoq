@@ -11,10 +11,10 @@ function scrMov(){
   h+='<div class="grid">'
    + kpi('عدد الحركات', L.length,null,null,'sheet')
    + kpi('داخل', usd(r2(inn)),'pos',null,'in')
-   + kpi('يظهر', usd(r2(outn)),'neg',null,'out')
+   + kpi('خارج', usd(r2(outn)),'neg',null,'out')
    + kpi('الصافي', usd(r2(inn-outn)), (inn-outn)>=0?'pos':'neg',null,'cash')
    + '</div>';
-  h+=sec('الحركات', L.length+' حركة · اضغط على أي منها لتعديلها أو حذفها',null,null,'sheet');
+  h+=sec('الحركات', L.length+' حركة',null,null,'sheet');
   if(!L.length) return h+'<div class="card"><div class="empty">'
     +(QUERY?'لا يوجد حركات مطابقة':'لا توجد حركات في هذه الفترة')+'</div></div>';
   return h+'<div class="card"><div class="rows">'+L.map(rowHtml).join('')+'</div></div>';
@@ -214,9 +214,6 @@ function scrExp(){
      + (OP.length>15?('<div class="r"><div class="m"><div class="s">'
          + '…و'+(OP.length-15)+' دفعة — كلها بصفحة الالتزامات</div></div></div>'):'')
      + '</div></div>'
-     + '<div class="fhint" style="padding:6px 4px">هذه الدفعات <b>تُنقص السيولة</b> '
-     + 'ولا <b>تُنقص ربح الشهر</b> — لأنها تسديد دَين لا مصروف تشغيلي، '
-     + 'وكلفة الأصل احتُسبت عند شرائه.</div>'
      + '<div class="cta" style="margin-top:4px"><button class="btn g" onclick="go(\'obl\')">'
      + 'صفحة الالتزامات</button></div>';
   }
@@ -344,7 +341,7 @@ function scrExcat(){
            + esc(c[0])+'</button>'; }).join('')+'</div>'
      + '</div>';
   }).join('')+'</div></div>';
-  if(L.length>150) h+='<div class="fhint" style="padding:6px 4px"> نعرض ١٥٠ — صنّفها واحفظ ليظهر لك الباقي.</div>';
+  if(L.length>150) h+='<div class="fhint" style="padding:6px 4px"> نعرض 150 — صنّفها واحفظ ليظهر لك الباقي.</div>';
   return h;
 }
 
@@ -370,7 +367,6 @@ function scrExpk(){
         + 'احفظ '+chosen+' تصنيف</button>'
         + '<button class="btn g" style="width:100%;margin-top:8px" onclick="expkClear()">'
         + 'تراجع عن الاختيارات</button>') : '')
-    + '<div class="fhint">اضغط بجانب كل مصروف. لن يُحفظ شيء حتى تضغط «احفظ».</div>'
     + '</div>';
 
   if(chosen) h += '<div class="seg" style="margin-top:12px">'

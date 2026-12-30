@@ -36,7 +36,7 @@ function scrProf(){
    + '</div></div>';
   if(!url){
     h+='<div class="card pad" style="margin-top:14px;color:var(--red);font-size:13.5px">'
-     + 'لم أجد رابط التطبيق. أنشئ نشراً جديداً (Deploy ← New version) وسيظهر الرابط.</div>';
+     + 'البطاقة العامة غير مفعّلة بعد.</div>';
     return h;
   }
   h+= sec('الرابط الذي تشاركه','يُفتح دون رمز دخول',null,null,'share')
@@ -47,13 +47,10 @@ function scrProf(){
    +   '<button class="btn g" onclick="profCopy()">'+svg('csv')+'نسخ</button>'
    +   '<button class="btn g" onclick="profOpen()">'+svg('out')+'فتح</button>'
    + '</div>'
-   + '<div class="fhint">أرسله إلى الزبون أو المورّد، أو ضع الرمز أدناه على كرتونة البضاعة.</div>'
    + '</div>';
   h+= sec('رمز الـQR',null,null,null,'sheet')
    + '<div class="card pad" style="text-align:center">'
    + qrSvgOf()
-   + '<div class="fhint" style="text-align:center;margin-top:10px">'
-   +   'أي كاميرا هاتف تقرؤه وتفتح البطاقة</div>'
    + '<button class="btn g" style="width:100%;margin-top:10px" onclick="profQr()">'
    +   'تحميل الرمز</button>'
    + '</div>';
@@ -136,7 +133,6 @@ function openProfEdit(){
           + '<input id="pf_'+f[0]+'" type="text"'
           + (f[0]==='map'?' dir="ltr"':'')
           + ' value="'+esc(P[f[0]]||'')+'"></div>'; }).join('')
-    + '<div class="fhint">ما تغيّره هنا يظهر في البطاقة العامة فوراً.</div>'
     + '<div class="mact"><button class="btn g" onclick="closeM()">إلغاء</button>'
     + '<button class="btn" onclick="saveProf()">حفظ</button></div>';
   $('mask').style.display='flex';

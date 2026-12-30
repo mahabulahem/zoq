@@ -39,7 +39,6 @@ function homeSet(on){
 }
 function openHomeEdit(){
   $('modal').innerHTML='<h3>تعديل الرئيسية</h3>'
-    + '<div class="prange" style="margin:-10px 0 15px">ماذا تريد أن تضبط؟</div>'
     + '<div class="menu" style="border:1px solid var(--line);border-radius:13px;overflow:hidden">'
     + '<button onclick="closeM();openHomePick()">'+svg('chart')
     +   '<span>الأرقام والبطاقات</span></button>'
@@ -55,7 +54,6 @@ function openHomeEdit(){
 function openHomePick(){
   var on=homeOn();
   $('modal').innerHTML='<h3>ماذا تريد أن يظهر في الرئيسية؟</h3>'
-    + '<div class="prange" style="margin:-10px 0 14px">اضغط على ما تريد إزالته أو إعادته</div>'
     + '<div class="picks two">'+HOMEB.map(function(x){
         return '<button class="pk'+(on[x[0]]?' on':'')+'" data-hb="'+x[0]+'"'
           + ' onclick="tglHome(this)">'+svg(x[2])+'<span>'+esc(x[1])+'</span>'
@@ -229,7 +227,7 @@ function scrHome(){
   }
   if(on.chartM){
     var mc=chartMonthly();
-    if(mc) h+=sec('الوارد والمصاريف','آخر ٦ أشهر — كل الفترات',null,null,'chart')
+    if(mc) h+=sec('الوارد والمصاريف','آخر 6 أشهر — كل الفترات',null,null,'chart')
             + '<div class="card pad">'+mc+'</div>';
   }
   if(on.chartC)

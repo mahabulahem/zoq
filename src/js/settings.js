@@ -2,6 +2,7 @@
 function scrCfg(){
   var sw=themeCards();
   return backBar()
+   + '<div class="card ezstrip"><button class="r" onclick="go(\'ezcfg\')"><div class="chip">'+svg('bolt')+'</div><div class="m"><div class="t">الوضع السهل</div></div><div class="x">'+(ezOn()?'يعمل':'متوقف')+'</div></button></div>'
    + sec('لون الواجهة', THEMES.length+' خيار',null,null,'cfg')
    + '<div class="card pad"><div class="ths">'+sw+'</div></div>'
    + sec('شكل النوافذ', esc(str(ST.skin)||'أساسي'),null,null,'box')
@@ -14,17 +15,12 @@ function scrCfg(){
          + '<span style="font-weight:750">'+esc(k[0])+'</span>'
          + '<span style="display:block;font-size:11.5px;color:var(--mut);margin-top:2px">'
          + esc(k[1])+'</span></button>'; }).join('')
-   + '<div class="fhint">يغيّر شكل البطاقات والقوائم بكل البرنامج. '
-   + 'جرّبها واختر ما يريح عينك.</div></div>'
+   + '</div>'
    + sec('عام',null,null,null,'cfg')
    + '<div class="card pad">'
    + '<div class="fld"><label>سعر الدولار (ل.س)</label>'
    + '<input id="cfgRate" type="text" inputmode="decimal" autocomplete="off" value="'
    + esc(ST.rate)+'" oninput="prev(this)"><div class="prev"></div></div>'
-   + '<div class="fhint" style="margin:-4px 0 12px">تواريخ البداية (رصيد الليرة '
-   + '<b>'+esc(dmy(fxFrom()))+'</b> · خصم المستودع <b>'+esc(dmy(whFrom()))+'</b> · '
-   + 'خصم الأقساط <b>'+esc(dmy(opayFrom()))+'</b>) صارت ثابتة بالبرنامج — '
-   + 'لم تعد فيها خانات تُمسح تلقائياً.</div>'
    + '<div class="fld"><label>نسب الشركاء — السابقة</label>'
    + '<input id="cfgShrOld" type="text" value="'+esc(str(ST.shrOld))+'">'
    + '<div class="fhint">اكتبها هكذا: <bdi>الشريك الأول:50 · الشريك الثاني:50</bdi></div></div>'
@@ -33,13 +29,10 @@ function scrCfg(){
    + '<div class="fhint">مثال: <bdi>الأول:33.34 · الثاني:33.33 · الثالث:33.33</bdi></div></div>'
    + '<div class="fld"><label>بداية النسب الجديدة</label>'
    + '<input id="cfgShrFrom" type="date" value="'+esc(shrFrom())+'">'
-   + '<div class="fhint">الأرباح قبل هذا التاريخ تتوزّع بالنسب السابقة، ومن هذا التاريخ '
-   + 'فصاعداً بالنسب الحالية. اتركه فارغاً إذا النسب لا تغيّرت أبداً.</div></div>'
+   + '</div>'
    + '</div>'
    + sec('تحمّل كلفة التأسيس','منفصل عن الأرباح',null,null,'box')
    + '<div class="card pad">'
-   + '<div class="fhint" style="margin-bottom:12px">هذه النسب تحدّد <b>من يتحمّل '
-   + 'كلفة المكنات والتجهيزات</b> — ما لها علاقة تقاسم الأرباح أبداً.</div>'
    + '<div class="fld"><label>نسب تحمّل التأسيس الأول</label>'
    + '<input id="cfgCapF" type="text" value="'+esc(str(ST.capFirst))+'">'
    + '<div class="fhint">مكنات وتجهيزات المرحلة الأولى. مثال: '
@@ -50,8 +43,7 @@ function scrCfg(){
    + '<bdi>الأول:33.34 · الثاني:33.33 · الثالث:33.33</bdi></div></div>'
    + '<div class="fld"><label>بداية التوسعة</label>'
    + '<input id="cfgExpFrom" type="date" value="'+esc(expFrom())+'">'
-   + '<div class="fhint">المصاريف التأسيسية من هذا التاريخ تُحتسب توسعة تلقائياً. '
-   + 'وأي مصروف تريد تصحيحه يدوياً يكون من صفحة الشركاء ← <b>فرز</b>.</div></div>'
+   + '</div>'
    + '<button class="btn" onclick="saveCfg()">حفظ الإعدادات</button></div>'
    + sec('ربط برنامج الطلبيات', ST.ordSsId?'مربوط':'غير مربوط',null,null,'link')
     + '<div class="card pad">'

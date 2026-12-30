@@ -32,13 +32,13 @@ var BASE = {
           sh:'0 1px 2px rgba(0,0,0,.4)', sh2:'0 6px 20px rgba(0,0,0,.5)' }
 };
 /* لون الصفحة أبيض أو أسود. البطاقات والأشرطة خضراء دائماً، وألوان ما فوقها في css/duo.css */
-var ZQG='#054239', ZQT='#b9a779';
-var DUOB={ nav:ZQG, navInk:'#ffffff', gold:ZQT, goldInk:ZQG, card:ZQG, card2:'#0b5046', line:'#2f5f53', grid:'#2b5d52',
-           s1:ZQT, s2:'#6fb3a4', num:'#ffffff', numD:'#cfdcd8', a2bg:'#0f5a4f', a3bg:'#0f5a4f', accBg:'#0f5a4f',
+var ZQG='#002623', ZQT='#988561';
+var DUOB={ nav:ZQG, navInk:'#ffffff', gold:ZQT, goldInk:ZQG, card:ZQG, card2:'#011c1a', line:'#1f4a45', grid:'#1d4540',
+           s1:ZQT, s2:'#6fb3a4', num:'#ffffff', numD:'#cfdcd8', a2bg:'#011c1a', a3bg:'#011c1a', accBg:'#011c1a',
            sh:'0 1px 3px rgba(0,0,0,.18)', sh2:'0 8px 24px rgba(0,0,0,.28)' };
 var DUO = {
-  light:Object.assign({},DUOB,{ bg:'#ffffff', ink:ZQG, mut:'#4a6c65', acc:ZQG, hdr:ZQT, a2:ZQG, a3:ZQG, red:'#b3261e', grn:'#146c2e', amb:'#8a5a00' }),
-  dark: Object.assign({},DUOB,{ bg:'#000000', ink:'#ffffff', mut:'#b9c7c3', acc:ZQT, hdr:ZQT, a2:ZQT, a3:ZQT, red:'#ffaca2', grn:'#a5e3bd', amb:'#f0c674' })
+  light:Object.assign({},DUOB,{ bg:'#ffffff', ink:ZQG, mut:'#3f5a57', acc:ZQG, hdr:ZQT, a2:ZQG, a3:ZQG, red:'#4a151e', grn:'#146c2e', amb:'#8a5a00' }),
+  dark: Object.assign({},DUOB,{ bg:'#161616', ink:'#ffffff', mut:'#b9c7c3', acc:ZQT, hdr:ZQT, a2:'#c9b896', a3:'#c9b896', red:'#e8a0ab', grn:'#a5e3bd', amb:'#f0c674' })
 };
 function themeById(id){
   for(var i=0;i<THEMES.length;i++) if(THEMES[i].id===id) return THEMES[i];

@@ -1,5 +1,6 @@
 /* ═════════════════ التنقّل ═════════════════ */
 function buildNav(){
+  if(ezOn()){ $('bnav').innerHTML=ezNav(); $('side').innerHTML=''; return; }
   /* الهاتف: شريط سفلي. الكمبيوتر: شريط جانبي فيه كل الصفحات */
   $('bnav').innerHTML = NAV.filter(function(v){ return v[0]!=='add'||canAdd(); }).map(function(v){
     var add=v[0]==='add';
@@ -90,6 +91,7 @@ function navSet(v,id){
   }
 }
 function navBack(){
+  if(ezBack()) return;
   NAVDIR=-1;
   if(VIEW==='rev' && revAsk('home')) return;
   if(!NAVH.length){ go('home',1); return; }
@@ -145,6 +147,7 @@ function setCust(k,v){
   renderBody();
 }
 function render(){
+  ezBody();
   var ns=$('bnav').getElementsByTagName('button');
   var pg=PAGES[VIEW]||{}, top=pg.nav||VIEW;
   for(var i=0;i<ns.length;i++) ns[i].classList.toggle('on',ns[i].getAttribute('data-v')===top);
@@ -201,6 +204,18 @@ function renderBody(){
       + '</div>';
   }
 }
+/* كل خانة بلا اسم تأخذ اسم عنوانها، ليقرأه قارئ الشاشة */
+function labelize(){
+  document.querySelectorAll('#app :is(input,select,textarea):not([aria-label],[type=hidden]),#modal :is(input,select,textarea):not([aria-label],[type=hidden])').forEach(function(e){
+    var w=e.closest('.fld,.r,label,.yif,.ratebar,.search,.pbar'), l=w&&w.querySelector('label,.t,.rb-t');
+    var t=str(l&&l!==e?l.textContent:'').trim()||str(e.placeholder).trim()||(e.closest('.pbar')?'المدة':'');
+    if(t) e.setAttribute('aria-label',t);
+  });
+}
+(function(){
+  var t=0; new MutationObserver(function(){ if(!t) t=setTimeout(function(){ t=0; labelize(); },120); }).observe(document.body,{ childList:true, subtree:true });
+  document.addEventListener('keydown',function(e){ var a=e.target; if((e.key==='Enter'||e.key===' ')&&a.matches&&a.matches('a[role=button]')){ e.preventDefault(); a.click(); } });
+})();
 /* يجمع كل عنوان مع ما تحته في مربع واحد، ويرتّب المربعات بعمودين */
 function cols(m){
   var first=m.querySelector(':scope > .sec'); if(!first) return;

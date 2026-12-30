@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <title>دفتر المعمل</title>
-<meta name="theme-color" content="#054239">
+<meta name="theme-color" content="#002623">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -39,6 +39,14 @@
   <div id="top">
     <h1 id="ttl">دفتر المعمل</h1>
     <span id="sync"></span>
+    <button class="tbtn" id="ezhome" onclick="NAVDIR=-1;NAVH=[];go('home',1)" aria-label="الرئيسية" style="display:none">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>
+    </button>
+    <button class="tbtn" id="ezset" onclick="go('ezset')" aria-label="الإعدادات" style="display:none">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.1" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+    </button>
     <button class="tbtn" id="sbtn" onclick="toggleSearch()" aria-label="بحث">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
            stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>

@@ -594,7 +594,7 @@ function scrSplit(){
   if(Math.abs(o.pctSum-100)>0.5)
     h+='<div class="card pad" style="border:1px solid var(--amb);color:var(--amb);'
       +'font-size:13px;line-height:1.8">مجموع النسب '+(Math.round(o.pctSum*100)/100)
-      +'٪ وليس ١٠٠٪ — صحّحها من الإعدادات قبل توثيق التسوية.</div>';
+      +'٪ وليس 100٪ — صحّحها من الإعدادات قبل توثيق التسوية.</div>';
 
   h+=sec('حصة كل شريك', shrTxt(o.shares),null,null,'cust') + splCard(o);
 
@@ -689,7 +689,7 @@ function splPay(id){
 function splSave(){
   var o=splCalc();
   if(!o.rows.length){ toast('لا يوجد شركاء بالنسب'); return; }
-  if(Math.abs(o.pctSum-100)>0.5){ toast('مجموع النسب ليس ١٠٠٪'); return; }
+  if(Math.abs(o.pctSum-100)>0.5){ toast('مجموع النسب ليس 100٪'); return; }
   if(!window.confirm('توثيق تسوية أرباح\n\n'
     + 'الفترة: '+dmy(o.f)+' — '+dmy(o.t)+'\n'
     + 'ربح الفترة: '+usd(o.profit)+'\n\n'
@@ -732,7 +732,7 @@ function scrMore(){
       ((ST.users||[]).length? ((ST.users||[]).length+' حساب') : 'حساب واحد'),
       "go('usr')", !canEdit()||noTools()],
     ['cloud','النسخ الاحتياطية', bkSub(), "go('bk')", noTools()],
-    ['csv','تصدير CSV','١٣ جدول جاهزة للإكسل', "openExport()", noTools()],
+    ['csv','تصدير CSV','13 جدول جاهزة للإكسل', "openExport()", noTools()],
     ['home','تحديث البيانات','اجلب آخر نسخة من الخادم', "reload()", 0],
     ['pri','سجل الأخطاء', ERRLOG.length?(ERRLOG.length+' خطأ'):'لا يوجد أخطاء',
       "showErrs()", noTools()],

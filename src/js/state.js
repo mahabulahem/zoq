@@ -36,12 +36,19 @@ var NAV = [
 /* كل صفحة: الدالة التي ترسمها، عنوانها، القسم الذي تتبع له في الشريط، وهل يظهر زر الإضافة */
 var PAGES = {
   keys:{ draw:function(){ return scrKeys(); }, title:'اختصاراتي', nav:'more' },
+  ezf:{ draw:function(){ return scrEzf(); }, title:'إضافة' },
+  ezlist:{ draw:function(){ return scrEzList(); }, title:'ما سجّلته' },
+  ezcash:{ draw:function(){ return scrEzCash(); }, title:'الصندوق' },
+  ezdue:{ draw:function(){ return scrEzDue(); }, title:'من عليه لنا' },
+  ezwin:{ draw:function(){ return scrEzWin(); }, title:'كم ربحنا' },
+  ezset:{ draw:function(){ return scrEzSet(); }, title:'الإعدادات' },
+  ezcfg:{ draw:function(){ return scrEzCfg(); }, title:'أزرار الوضع السهل' },
   quick:{ draw:function(){ return scrQuick(); }, title:'اكتب سطر', nav:'more' },
   cat1:{ draw:function(){ return scrCat1(); }, title:'حركة تصنيف', nav:'exp' },
   yinv1:{ draw:function(){ return scrYinv1(); }, title:'فاتورة شراء خيط', nav:'more' },
   ai:{ draw:function(){ return scrAi(); }, title:'المساعد الذكي', nav:'more' },
   prof:{ draw:function(){ return scrProf(); }, title:'بروفايل المعمل', nav:'more' },
-  home:{ draw:function(){ return scrHome(); }, title:'دفتر المعمل' },
+  home:{ draw:function(){ return ezOn()?ezHome():scrHome(); }, title:'دفتر المعمل' },
   exp:{ draw:function(){ return scrExp(); }, title:'المصاريف' },
   sal:{ draw:function(){ return scrSal(); }, title:'المبيعات' },
   cust:{ draw:function(){ return scrCust(); }, title:'الزبائن' },
@@ -97,8 +104,8 @@ var PAGES = {
   xtbl:{ draw:function(){ return scrXtbl(); }, title:'تصدير جدول', nav:'more' }
 };
 var PERIODS = [
-  ['cur','الشهر الحالي'], ['prev','الشهر الماضي'], ['m3','آخر ٣ أشهر'],
-  ['m6','آخر ٦ أشهر'], ['y1','آخر سنة (١٢ شهر)'], ['all','من بداية التأسيس'],
+  ['cur','الشهر الحالي'], ['prev','الشهر الماضي'], ['m3','آخر 3 أشهر'],
+  ['m6','آخر 6 أشهر'], ['y1','آخر سنة (12 شهر)'], ['all','من بداية التأسيس'],
   ['cust','مدة أحدّدها يدوياً…']
 ];
 /* المدة اليدوية — تنحفظ بالجهاز حتى لا تضيع عندما تنقّل بين الصفحات */

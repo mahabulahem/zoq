@@ -464,6 +464,27 @@ function sgPaint(){
   });
 }
 function dayPick(b,back){ var d=new Date(); d.setDate(d.getDate()-back); b.parentNode.querySelector('input').value=ymd(d); }
+/* يضيف سجلاً جديداً محلياً وفي طابور الحفظ، ومعه الدفعة المقبوضة مع البيعة إن وُجدت.
+   تستعمله النوافذ والوضع السهل. يرجّع المعرّف المؤقت، ثم يُستدعى pump() بعد الرسم */
+function addRec(key,rec){
+  function push(k,r){
+    var id=localAdd(k,r), w=JSON.parse(JSON.stringify(r));
+    if(isTmp(w.id)) delete w.id;
+    Q.push({key:k,act:'add',rec:w,tmpId:id}); return id;
+  }
+  var adv=0;
+  if(key==='sal'){ adv=Number(rec.advance)||0; delete rec.advance; }
+  var tmp=push(key,rec);
+  undoPush({act:'add',key:key,id:tmp,lab:'إضافة '+undoLab(key,rec)});
+  if(isGhost()) GHOSTN++;
+  if(key==='exp'&&rec.cat&&ST.cats.indexOf(rec.cat)<0) ST.cats.push(rec.cat);
+  if(adv>0){
+    var pay={ date:rec.date, customer:rec.customer, saleId:tmp, amount:adv, method:null, note:'دفعة مع البيعة' };
+    undoPush({act:'add',key:'pay',id:push('pay',pay),lab:'إضافة '+undoLab('pay',pay)});
+  }
+  setSync();
+  return { id:tmp, adv:adv };
+}
 function submitM(ev,key,id){
   ev.preventDefault();
   var F=FORMS[key], key0=key, raw={}, rec={}, els=$('frm').querySelectorAll('[data-k]');
@@ -584,27 +605,8 @@ function submitM(ev,key,id){
     if(key==='exp'&&rec.cat&&ST.cats.indexOf(rec.cat)<0) ST.cats.push(rec.cat);
     render(); enqueue(key,'update',rec); toast('حُفظ التعديل ✓');
   } else {
-    /* الدفعة المقبوضة مع البيعة ليس عمود بصفحة المبيعات — منشيلها ومنعملها دفعة تلقائياً */
-    var adv=null;
-    if(key==='sal'){ adv=rec.advance; delete rec.advance; }
-    var tmp=localAdd(key,rec);
-    undoPush({act:'add',key:key,id:tmp,lab:'إضافة '+undoLab(key,rec)});
-    if(isGhost()) GHOSTN++;
-    if(key==='exp'&&rec.cat&&ST.cats.indexOf(rec.cat)<0) ST.cats.push(rec.cat);
-    var wire=JSON.parse(JSON.stringify(rec));
-    if(isTmp(wire.id)) delete wire.id;
-    Q.push({key:key,act:'add',rec:wire,tmpId:tmp}); setSync();
-    var extra='';
-    if(key==='sal' && adv!=null && Number(adv)>0){
-      var pay={ date:rec.date, customer:rec.customer, saleId:tmp,
-                amount:Number(adv), method:null, note:'دفعة مع البيعة' };
-      var pt=localAdd('pay',pay);
-      var pw=JSON.parse(JSON.stringify(pay));
-      if(isTmp(pw.id)) delete pw.id;
-      Q.push({key:'pay',act:'add',rec:pw,tmpId:pt}); setSync();
-      extra=' · قُبض '+usd(Number(adv));
-    }
-    render(); toast('أُضيف ✓'+extra); tgDone(); flashRow(tmp);
+    var N=addRec(key,rec);
+    render(); toast('أُضيف ✓'+(N.adv?' · قُبض '+usd(N.adv):'')); tgDone(); flashRow(N.id);
     pump();
   }
 }

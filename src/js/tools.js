@@ -51,7 +51,7 @@ function tools(){
     ['cfgWeek','المصاريف الأسبوعية','cal',openPage('cfgWeek'),'كلفة أجار']
   ]);
   if(REV.rev) a('rep',1,[['rev','مراجعة التغييرات','task',function(){ revOpen(); }],['cash','مطابقة السيولة','wallet',function(){ ccOpen(); },'جرد']]);
-  a('set',1,[['look','الألوان والتصميم','drop',openPage('look'),'مظهر ثيم داكن فاتح'],['a:flip','أبيض / أسود','drop',flipDuo,'هوية خلفية داكن فاتح'],['keys','اختصاراتي','bolt',openPage('keys'),'دولاب'],['a:reload','تحديث البيانات','home',function(){ reload(); }],['a:play','عرض الافتتاحية','ai',function(){ splashShow(); }]]);
+  a('set',1,[['ez','الوضع السهل','bolt',openPage('ezcfg'),'بسيط أزرار كبيرة كبار'],['look','الألوان والتصميم','drop',openPage('look'),'مظهر ثيم داكن فاتح'],['a:flip','أبيض / أسود','drop',flipDuo,'هوية خلفية داكن فاتح'],['keys','اختصاراتي','bolt',openPage('keys'),'دولاب'],['a:reload','تحديث البيانات','home',function(){ reload(); }],['a:play','عرض الافتتاحية','ai',function(){ splashShow(); }]]);
   a('set',all,[['bk','النسخ الاحتياطية','cloud',openPage('bk')],['a:exportc','تصدير CSV','csv',function(){ openExport(); },'إكسل'],['cfg','الإعدادات','cfg',openPage('cfg')],['usr','الحسابات والصلاحيات','cust',openPage('usr'),'مستخدم']]);
   a('set',1,[['a:out','خروج','out',function(){ logout(); }]]);
   return L.filter(function(t){ return !PAGES[t.k]||(canSee(t.k)&&(t.k!=='usr'||canEdit())); });
@@ -66,8 +66,13 @@ function keyList(){
   return (Array.isArray(p.q)?p.q:TOOLDEF).map(function(k){ return m[k]; }).filter(Boolean);
 }
 function keySave(L){
-  ST.prefs=Object.assign({},ST.prefs,{ q:L });
-  clearTimeout(KEYT);
+  return prefSave({ q:L });
+}
+/* إعدادات الحساب الشخصية: تُحفظ بعد نصف ثانية من آخر تعديل. الخادم يقبل حتى 4000 حرف */
+function prefSave(o){
+  var p=Object.assign({},ST.prefs,o);
+  if(JSON.stringify(p).length>3900){ toast('القائمة أصبحت طويلة جداً — أزل شيئاً أولاً'); return false; }
+  ST.prefs=p; clearTimeout(KEYT);
   KEYT=setTimeout(function(){ srv('prefs',[ST.prefs],null,function(e){ fail(e); }); },500);
 }
 function keyIds(){ return keyList().map(function(t){ return t.k; }); }

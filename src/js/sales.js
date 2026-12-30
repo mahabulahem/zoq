@@ -403,6 +403,7 @@ function scrOne(key){
   return backBar() + periodBar() + baseBar() + searchBar('ابحث…',false) + listBlock(key);
 }
 function backBar(){
+  if(NAVH.length) return '';                      /* زر الرجوع في الشريط العلوي يكفي */
   return '<button class="btn g" style="flex:0;padding:8px 14px;margin-bottom:12px;font-size:13.5px"'
     + ' onclick="navBack()">‹ رجوع</button>';
 }

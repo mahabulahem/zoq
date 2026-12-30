@@ -46,7 +46,7 @@ function loginFail(e,quiet){
 }
 function savePw(){
   var a=$('cfgPw0').value, b=$('cfgPw1').value;
-  if(b.length<10){ toast('كلمة المرور الجديدة: ١٠ أحرف على الأقل'); return; }
+  if(b.length<10){ toast('كلمة المرور الجديدة: 10 أحرف على الأقل'); return; }
   if(b!==$('cfgPw2').value){ toast('كلمتا المرور غير متطابقتين'); return; }
   busy(true);
   ZQ.password(a,b).then(function(){ busy(false); render(); toast('تغيّرت كلمة المرور ✓'); },

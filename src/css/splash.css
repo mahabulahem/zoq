@@ -1,7 +1,7 @@
 /* ═══ شاشة الافتتاح: أسطوانة ماكينة الجوارب ═══ */
 @property --iris{syntax:'<length>';inherits:false;initial-value:0px}
 #splash{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
-  --g:#b9a779;--w:185,167,121;--e:cubic-bezier(.23,1,.32,1);--s:cubic-bezier(.3,1.5,.5,1);color:#fff;background:#054239}
+  --g:#988561;--w:152,133,97;--e:cubic-bezier(.23,1,.32,1);--s:cubic-bezier(.3,1.5,.5,1);color:#fff;background:#002623}
 .spGlow{position:absolute;width:560px;height:560px;border-radius:50%;opacity:0;pointer-events:none;
   background:radial-gradient(circle,rgba(var(--w),.2),transparent 62%);animation:spIn 1.2s ease 1s forwards}
 .spBox{position:relative;width:min(78vw,330px);aspect-ratio:1}

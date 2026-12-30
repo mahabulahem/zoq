@@ -92,8 +92,6 @@ function openExport(){
     + '<div class="picks">'+EXPORTS.map(function(e){
         return '<button onclick="doExport(\'' +e[0]+ '\')">'+svg('csv')
           + '<span>'+esc(e[1])+'</span></button>'; }).join('')+'</div>'
-    + '<div class="fhint" style="margin-top:10px">يُنزَّل ملف تفتحه في إكسل. '
-    + 'إذا لم ينجح التنزيل، يظهر لك النص لنسخه.</div>'
     + '<div class="mact"><button class="btn g" onclick="closeM()">إلغاء</button></div>';
   $('mask').style.display='flex';
 }

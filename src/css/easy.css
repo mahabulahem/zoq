@@ -1,0 +1,118 @@
+/* ═══ الوضع السهل ═══ */
+body.ez #app{padding-right:0}
+body.ez #side,body.ez #dtab,body.ez #sbtn,body.ez #xbtn,body.ez #sync:not(.err),body.ez:has(#ezhome[style*=grid]) :is(#ezset,#top>.tbtn:last-child){display:none!important}
+body.ez #top>*{max-width:100%}
+body.ez #top h1{font-size:20px;color:inherit}
+body.ez .tbtn{width:50px;height:50px;border-radius:16px}
+body.ez .tbtn svg{width:23px;height:23px}
+body.ez main,body.ez main[data-p]{max-width:680px;padding:16px 14px calc(120px + var(--sabn));zoom:var(--ezz,1)}
+body.ez main:not([data-p^=ez],[data-p=home]){zoom:calc(var(--ezz,1)*1.1)}
+body.ez #modal{zoom:calc(var(--ezz,1)*1.06);max-height:calc(92dvh/var(--ezz,1)/1.06)}
+/* الشريط السفلي: أي عدد من الأزرار، ويُسحب جانبياً إذا زادت */
+body.ez #bnav{display:flex!important;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;max-width:680px;margin-inline:auto;justify-content:safe center}
+body.ez #bnav:empty{display:none!important}
+body.ez #bnav button{flex:1 0 66px;padding-inline:1px;min-height:62px;touch-action:pan-x;font-size:12.5px;line-height:1.25}
+body.ez #bnav svg{width:26px;height:26px;flex:none}
+body.ez #bnav span{max-width:100%;overflow-wrap:anywhere}
+main[data-p^=ez]>*+*,body.ez main[data-p=home]>*+*{margin-top:12px}
+/* شريط الأرقام */
+.ezn{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:8px}
+@media(max-width:480px){.ezn{grid-template-columns:1fr 1fr}.ezn>:last-child:nth-child(odd){grid-column:1/-1}}
+.ezn button{display:grid;gap:1px;padding:11px 14px;border:0;border-radius:16px;background:var(--card);text-align:start;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.ezn small{font-size:13.5px;color:var(--mut)}
+.ezn b{font-size:clamp(15px,4.7vw,20px);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* الأزرار الكبيرة */
+.ezg{display:grid;gap:10px}
+.ezg.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ezb{display:flex;align-items:center;gap:14px;width:100%;min-height:78px;padding:12px 16px;border:1px solid var(--line);border-radius:20px;background:var(--card);text-align:start;cursor:pointer;touch-action:manipulation;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.ezb:active,.ezn button:active,.ezrow:active,.ezpad button:active,.ezseg button:active,.eztip button:active,.ezmon button:active{transform:scale(.96)}
+.ezb i{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;background:var(--nav);color:var(--navInk)}
+.ezb svg{width:26px;height:26px}
+.ezb span{display:grid;gap:2px;min-width:0;flex:1}
+.ezb b{font-size:19px;line-height:1.35;overflow-wrap:anywhere}
+.ezb small{font-size:15px;color:var(--mut);line-height:1.4}
+.ezg.c2 .ezb:has(i){flex-direction:column;justify-content:center;gap:9px;min-height:124px;text-align:center}
+.ezg.c2 .ezb:has(i) span{flex:none}
+.ezg.c2>.ezb.new{grid-column:1/-1;min-height:78px;flex-direction:row;text-align:start}
+.ezb.mid{text-align:center;min-height:66px}.ezb.mid span{justify-items:center}
+.ezb.star{background:var(--nav);color:var(--navInk);border-color:var(--nav)}
+.ezb.star i{background:var(--navInk);color:var(--nav)}
+.ezb.star small{color:inherit}
+.ezb.no{color:var(--red)}.ezb.no i{background:none;color:inherit}
+/* الأسئلة */
+.ezq h1{font-size:27px;line-height:1.35;margin:4px 2px;outline:0}
+.ezq p{margin:0 2px;font-size:16.5px;color:var(--mut)}
+.ezq.mid{text-align:center}
+.ezamt{padding:9px 12px;border-radius:20px;background:var(--card);text-align:center;font-size:40px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ezamt i{font-style:normal;font-size:20px;color:var(--mut)}
+.ezamt.nil bdi{opacity:.6}
+.ezamt.hop{animation:ezHop .16s cubic-bezier(.23,1,.32,1)}
+#ezerr{color:var(--red);font-size:17px;font-weight:700;text-align:center}
+#ezerr:empty{display:none}
+#ezerr.shake{animation:ezShake .34s ease}
+.ezpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ezpad button{height:clamp(50px,8.200dvh,74px);border:1px solid var(--line);border-radius:18px;background:var(--card);font-size:28px;font-weight:700;cursor:pointer;touch-action:manipulation;transition:transform .12s cubic-bezier(.23,1,.32,1)}
+.ezpad button:active{background:var(--nav);color:var(--navInk)}
+.eztip{display:flex;flex-wrap:wrap;gap:8px}
+.eztip button{flex:1;min-height:52px;padding:0 16px;border:1.5px solid var(--acc);border-radius:16px;background:none;color:var(--ink);font-size:18px;font-weight:700;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.ezin{width:100%;min-height:62px;padding:12px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);font-size:20px}
+.ezin::placeholder{color:var(--mut);opacity:1}
+/* المراجعة والقوائم */
+.ezrows{display:grid;gap:8px}
+.ezrows h2{display:flex;align-items:center;justify-content:space-between;margin:10px 4px 0;font-size:16.5px;min-height:0}
+.ezrows h2:empty{display:none}
+.ezx{display:flex;align-items:center;gap:6px;min-height:46px;border:0;background:none;color:var(--red);font-size:16px;font-weight:700;cursor:pointer}.ezx svg{width:19px;height:19px}
+.ezrow{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-align:start;font-size:18px;cursor:pointer;overflow:hidden;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.ezrow span{flex:1;min-width:0;display:grid;overflow-wrap:anywhere}
+.ezrow small{font-size:14.5px;color:var(--mut)}
+.ezrow b{font-size:19px}
+.ezrow em{font-style:normal;font-size:16px;font-weight:700;color:var(--acc)}
+.ezrow input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.ezrow:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.ezitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.ezitem span{display:block;font-size:14.5px;color:var(--mut)}
+.ezitem b{font-size:18px;overflow-wrap:anywhere}
+.ezitem strong{font-size:19px;font-variant-numeric:tabular-nums}.ezitem .in{color:var(--grn)}.ezitem .out{color:var(--red)}
+.ezitem p{grid-column:1/-1;display:flex;gap:8px;margin:4px 0 0}
+.ezitem p button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px solid var(--line);border-radius:14px;background:none;color:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.ezitem p svg{width:18px;height:18px}
+.ezsum{padding:6px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.ezsum div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;font-size:17px}
+.ezsum div+div{border-top:1px solid var(--line)}
+.ezsum b{font-size:20px;font-variant-numeric:tabular-nums}
+.ezmon{display:flex;gap:10px}
+.ezmon button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 8px;border:1px solid var(--line);border-radius:16px;background:var(--card);font-size:16px;font-weight:700;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.ezmon button:disabled{opacity:.4}.ezmon svg{width:20px;height:20px;flex:none}
+.ezwin{display:grid;gap:2px;padding:18px 20px;border-radius:22px;background:var(--card)}
+.ezwin h2{margin:0;font-size:17px;font-weight:600}.ezwin p{margin:0;font-size:19px;font-weight:700;color:var(--mut)}
+.ezwin strong{font-size:min(40px,10.5vw);line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ezwin.bad strong{color:var(--red)}
+.ezseg{display:flex;gap:8px}
+.ezseg button{flex:1;min-height:58px;border:1px solid var(--line);border-radius:16px;background:var(--card);font-size:17px;font-weight:700;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.ezseg button[aria-pressed=true]{background:var(--nav);color:var(--navInk)}
+.ezform{display:grid;gap:10px;padding:16px;border-radius:20px;background:var(--card)}
+.ezform label{display:grid;gap:5px;font-size:16px;font-weight:650}
+.ezform input{width:100%;min-height:54px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card2);color:var(--ink);font-size:18px}
+/* علامة الحفظ */
+.eztick{display:grid;place-items:center;padding:14px 0 2px}
+.eztick svg{width:128px;height:128px;fill:none;stroke:var(--grn);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;animation:ezPop .5s cubic-bezier(.3,1.5,.5,1) both}
+.eztick circle{stroke-dasharray:132;stroke-dashoffset:132;animation:spDraw .55s ease .1s forwards}
+.eztick path{stroke-dasharray:36;stroke-dashoffset:36;animation:spDraw .3s ease .55s forwards}
+/* دخول متتابع للأزرار */
+main.zq-in :is(.ezg,.ezn,.ezrows,.ezpad)>*,main.zq-back :is(.ezg,.ezn,.ezrows,.ezpad)>*,main.zq-tab :is(.ezg,.ezn,.ezrows,.ezpad)>*{animation:ezUp .36s cubic-bezier(.23,1,.32,1) both}
+main:is(.zq-in,.zq-back,.zq-tab) :is(.ezg,.ezn,.ezrows,.ezpad)>:nth-child(2){animation-delay:.03s}
+main:is(.zq-in,.zq-back,.zq-tab) :is(.ezg,.ezn,.ezrows,.ezpad)>:nth-child(3){animation-delay:.06s}
+main:is(.zq-in,.zq-back,.zq-tab) :is(.ezg,.ezn,.ezrows,.ezpad)>:nth-child(4){animation-delay:.09s}
+main:is(.zq-in,.zq-back,.zq-tab) :is(.ezg,.ezn,.ezrows,.ezpad)>:nth-child(5){animation-delay:.12s}
+main:is(.zq-in,.zq-back,.zq-tab) :is(.ezg,.ezn,.ezrows,.ezpad)>:nth-child(n+6){animation-delay:.15s}
+@keyframes ezUp{from{opacity:0;transform:translateY(16px) scale(.96)}}
+@keyframes ezPop{from{opacity:0;transform:scale(.6)}}
+@keyframes ezHop{50%{transform:scale(1.04)}}
+@keyframes ezShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+/* التخصيص */
+.ezed .r{flex-wrap:wrap;padding:9px 12px}
+.ezed input{flex:1;min-width:150px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);font-size:16px;font-weight:650}
+.eza{display:flex;gap:6px}.eza .bkb{min-width:44px;min-height:44px;margin:0}
+@media(max-width:480px){.eza{flex-basis:100%;justify-content:flex-end}}
+.ezgo{margin-bottom:12px}.ezgo .btn{width:100%;min-height:56px}.ezgo svg{width:21px;height:21px}
+.ezstrip{margin-bottom:12px}

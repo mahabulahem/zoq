@@ -7,7 +7,7 @@ function splashDraw(el){
   var N=32, s='', i, a, r, c, k, row='';
   for(i=0;i<N;i++) s+='<g transform="rotate('+(i*360/N).toFixed(2)+')"><g class="nd" style="--i:'+i+'"><path d="M0 -106V-133"/><path d="M0 -133q0 -6 4 -6t4 6v3"/></g></g>';
   for(r=0;r<3;r++) for(c=0;c<9;c++){ k=r*9+(r%2?8-c:c); row+='<path style="--k:'+k+'" transform="translate('+(c*22)+' '+(r*15)+')" d="M2 2Q7 2.500 11 16Q15 2.500 20 2"/>'; }
-  el.innerHTML='<div class="spGlow"></div><div class="spBox"><svg class="spCyl" viewBox="-170 -170 340 340"><defs><linearGradient id="spG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dccda3"/><stop offset=".5" stop-color="#b9a779"/><stop offset="1" stop-color="#94834f"/></linearGradient></defs>'
+  el.innerHTML='<div class="spGlow"></div><div class="spBox"><svg class="spCyl" viewBox="-170 -170 340 340"><defs><linearGradient id="spG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9b896"/><stop offset=".5" stop-color="#988561"/><stop offset="1" stop-color="#6f6044"/></linearGradient></defs>'
     + '<g class="turn"><circle class="rim" r="102"/><circle class="rim b" r="147"/>'+s+'</g>'
     + '<path class="yarn" pathLength="100" d="M420 -330C250 -250 210 -60 118 0A118 118 0 1 1 117.900 -4"/><circle class="yarn two" pathLength="100" r="112" transform="rotate(-90)"/></svg>'
     + '<div class="spMark"><img alt="" src="'+LOGO+'"></div></div>'

@@ -112,7 +112,7 @@ var API={
   mtcSet:function(t){ return js(rpc('zq_match',{ txt:t })); },
   cashChkAdd:function(j){ return js(rpc('zq_cash',{ a:'add', r:JSON.parse(j) })); },
   cashChkDel:function(id){ return js(rpc('zq_cash',{ a:'del', r:{ id:id } })); },
-  bkList:function(){ return rpc('zq_backups').then(function(l){ return JSON.stringify({ keep:30, hour:'٣', auto:1,
+  bkList:function(){ return rpc('zq_backups').then(function(l){ return JSON.stringify({ keep:30, hour:'3', auto:1,
     items:l.map(function(x){ return { id:x.id, when:x.when, name:'دفتر — '+x.when+' — '+x.tag }; }) }); }); },
   bkNow:function(){ return js(rpc('zq_backup_now')); },
   bkDiff:function(id){ return diff(id); },

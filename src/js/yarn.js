@@ -224,8 +224,6 @@ function openYinv(){
     +   '" oninput="YI.discNote=this.value"></div>'
     + '<div class="brk" id="yiSum" style="border:1px solid var(--line);border-radius:12px;'
     +   'overflow:hidden">'+yiSumHtml(C)+'</div>'
-    + '<div class="fhint">يُسجَّل: وارد في المستودع لكل لون + ذمّة للمورّد بالصافي '
-    +   '+ الفاتورة في صفحة «فواتير الخيط». ويوزَّع الخصم على الألوان بالتناسب.</div>'
     + '<div class="mact"><button class="btn g" onclick="yiCancel()">إلغاء</button>'
     + '<button class="btn" onclick="doYinv()">تسجيل الفاتورة</button></div>';
   $('mask').style.display='flex';
@@ -436,7 +434,7 @@ function yiPaidBox(){
    + '</div>'
    + '<button type="button" class="btn g" style="width:100%;margin-top:8px" '
    +   'onclick="yiAddPay()">سجّل دفعة على هذه الفاتورة</button>'
-   + '<div class="fhint">الدفعات تُسجَّل كسجلات مستقلة — عدّلها أو احذفها من صفحة المورّد.</div></div>';
+   + '</div>';
 }
 function yiAddPay(){
   var id=str(YI.edit), mr='';
@@ -524,9 +522,7 @@ function yinvBlock(){
       +   (old ? ' · سُجّلت مصروف وقتها'
              : (b?(' · دفعت '+usd(b.paid)+' من '+usd(b.tot)):''))+'</div></div>'
       + '<div class="a out">−$'+money(x.total)+'</div></button>'; }).join('')
-   + '</div></div>'
-   + '<div class="fhint" style="padding:6px 4px">اضغط على الفاتورة لعرض تفاصيلها '
-   + 'والسداد عليها. وكل دفعاتك للموردين مجموعة في صفحة <b>الزبائن ← دفعات الموردين</b>.</div>';
+   + '</div></div>';
   return h;
 }
 /* ── التسجيل ── */
@@ -881,7 +877,6 @@ function openBuyYarn(){
     +   '<div class="l"><div class="k">متوسط سعر الكيلو بعدها</div>'
     +   '<div class="v" id="ybAvg">—</div></div>'
     + '</div>'
-    + '<div class="fhint">يُسجَّل: وارد في المستودع + مصروف بالدولار بتصنيف «خيوط»</div>'
     + '<div class="mact"><button class="btn g" onclick="closeM()">إلغاء</button>'
     + '<button class="btn" onclick="doBuyYarn()">تسجيل الشراء</button></div>';
   $('mask').style.display='flex';

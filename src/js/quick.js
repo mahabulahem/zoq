@@ -12,7 +12,7 @@ var QK_ICON = { sal:['sal','tl'], pay:['cash','in'], exp:['wallet','out'], syp:[
   note:['note','tl'], task:['task','tl'], prod:['machine','tl'] };
 function scrQuick(){
   var h='<div class="qkbox">'
-   + '<textarea id="qkT" rows="3" placeholder="اكتب الحركة بسطر… مثلاً: بيعة أبو علي ١٠ دزينة سعر ١٢"'
+   + '<textarea id="qkT" rows="3" placeholder="اكتب الحركة بسطر… مثلاً: بيعة أبو علي 10 دزينة سعر 12"'
    + ' oninput="QK.text=this.value">'+esc(QK.text)+'</textarea>'
    + '<div class="qkrow">'
    + '<button class="btn" onclick="qkRun()">'+svg('bolt')+'افهمها</button>'

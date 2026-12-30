@@ -9,7 +9,7 @@ function periodBar(note){
   var sel='<select onchange="setPeriod(this.value)" aria-label="الفترة">'+PERIODS.map(function(p){
     return '<option value="'+p[0]+'"'+(p[0]===PERIOD?' selected':'')+'>'+esc(p[1])+'</option>';
   }).join('')+'</select>';
-  var txt=R?('من '+dmy(R.from)+' لـ '+dmy(R.to)):'كل السجلات من أول يوم';
+  var txt=R?('من '+dmy(R.from)+' لـ '+dmy(R.to)):'';
   var h='<div class="pbar"><i class="pi">'+svg('cal',1.9)+'</i>'+sel+'</div>';
   if(PERIOD==='cust'){
     h+='<div class="cust2">'
@@ -21,8 +21,8 @@ function periodBar(note){
     if(!CUST.from && !CUST.to)
       return h+'<div class="prange">حدّد التاريخين لعرض النتائج</div>';
   }
-  return h+'<div class="prange">'+esc(txt)
-    +(note?' · '+esc(note):'')+'</div>';
+  txt=[txt,note].filter(Boolean).map(esc).join(' · ');
+  return h+(txt?'<div class="prange">'+txt+'</div>':'<div class="pgap"></div>');
 }
 function kpi(l,v,cls,hint,ic){
   return '<div class="kpi '+(cls||'')+'">'
@@ -33,7 +33,7 @@ function kpi(l,v,cls,hint,ic){
 function sec(t,sub,link,fn,ic){
   return '<div class="sec">'+(ic?('<i class="si">'+svg(ic,2)+'</i>'):'')
     +'<h2>'+esc(t)+'</h2>'+(sub?'<span>'+esc(sub)+'</span>':'')
-    +(link?'<a onclick="'+fn+'">'+esc(link)+'</a>':'')+'</div>';
+    +(link?'<a role="button" tabindex="0" onclick="'+fn+'">'+esc(link)+'</a>':'')+'</div>';
 }
 /* ═══ سعر الدولار ═══
    يتحدّد من هنا، وبينحفظ بالإعدادات، وبينقترح تلقائياً بكل مصروف سوري.
@@ -57,7 +57,7 @@ function rateBar(){
    + '<div class="rb-m"><div class="rb-t">سعر الدولار</div>'
    +   '<div class="rb-s">'+(f?('آخر تصريف '+qty(f.rate)+' بـ'+dmy(f.date))
         :'لا يوجد تصريف مسجّل')+'</div></div>'
-   + '<input type="text" inputmode="decimal" id="rateIn" value="'+esc(cur)+'" '
+   + '<input type="text" inputmode="decimal" id="rateIn" aria-label="سعر الدولار" value="'+esc(cur)+'" '
    +   'onchange="setRate(this.value)">'
    + '</div>';
 }

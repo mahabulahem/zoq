@@ -317,7 +317,7 @@ function scrPh1(){
        + '<div class="x"><div class="a">'+usd(x.v)+'</div></div></button>';
     }).join('')+'</div>';
   if(LS.length>250) h+='<div class="fhint" style="padding:6px 4px">'
-   + ' نعرض ٢٥٠ من '+LS.length+'</div>';
+   + ' نعرض 250 من '+LS.length+'</div>';
   return h;
 }
 
@@ -374,10 +374,7 @@ function scrCapk(){
           + '<button type="button" class="bkb'+(cur==='توسعة'?' on':'')+'" '
           +   'onclick="oblCapSet(\''+esc(o.id)+'\',\'توسعة\')">توسعة</button>'
           + '</div></div></div>';
-       }).join('')+'</div>'
-     + '<div class="fhint" style="padding:6px 4px">عندما تعلّم التزام إنه اشترى أصل '
-     + '(مثلاً مكنات بالتقسيط)، <b>الأقساط المدفوعة عليه</b> تُحتسب كلفة تأسيس '
-     + 'وبتظهر بصفحة الأصول وبحساب تحمّل الشركاء.</div>';
+       }).join('')+'</div>';
   }
   if(!G.list.length) return h+'<div class="card"><div class="empty">'
    + 'لا يوجد مصاريف تأسيسية مسجّلة</div></div>';
@@ -397,7 +394,7 @@ function scrCapk(){
        + '</div></div></div>';
      }).join('')+'</div>';
   if(G.list.length>200) h+='<div class="fhint" style="padding:6px 4px">'
-   + ' نعرض ٢٠٠ — احفظ ليظهر لك الباقي.</div>';
+   + ' نعرض 200 — احفظ ليظهر لك الباقي.</div>';
   return h;
 }
 
@@ -452,10 +449,7 @@ function scrPtr(){
            + '<div class="s">'+(r.bal<-0.005?'عليه':(r.bal>0.005?'له':'متعادل'))
            +   '</div></div></div>';
         }).join('')
-      + '</div></div>'
-      + '<div class="fhint" style="padding:6px 4px">«له» يعني دفع أكثر من حصّته '
-      + 'من كلفة التأسيس، والباقون مدينون له. «عليه» يعني أنه لم يدفع حصّته كاملة بعد. '
-      + 'هذا الحساب <b>لا علاقة له بتقاسم الأرباح</b> — الأرباح تتقسم بنسبها تلقائياً.</div>';
+      + '</div></div>';
     /* أي دفعة رأس مال راحت على المكنات؟ — بضغطة */
     var CP=(ST.capital||[]).slice()
       .sort(function(a,b){ return str(b.date).localeCompare(str(a.date)); });
@@ -477,10 +471,7 @@ function scrPtr(){
                    +   (on?'✓ للتأسيس':'اجعلها للتأسيس')+'</button></div>')
                 : '')
              + '</div></div>';
-          }).join('')+'</div>'
-        + '<div class="fhint" style="padding:6px 4px">الدفعة المعلّمة «للتأسيس» '
-        + 'تُحتسب على كلفة المكنات. وغير المعلّمة تُحتسب رأس مال تشغيلي '
-        + '(خيط وأجور) وما تدخل بحساب التحمّل.</div>';
+          }).join('')+'</div>';
     }
     var TX=(ST.ptrTx||[]).slice()
       .sort(function(a,b){ return str(b.date).localeCompare(str(a.date)); });

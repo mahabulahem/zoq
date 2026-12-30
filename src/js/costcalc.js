@@ -29,9 +29,9 @@ var CFGG = {
     ['سعر الخيط فواتح','priceLight','$/كغ',0.05,0,100,2],
     ['سعر الخيط رمادي','priceGrey','$/كغ',0.05,0,100,2],
     ['سعر السباندكس','priceSpandex','$/كغ',0.05,0,100,2],
-    ['نسبة السباندكس من الوزن','spandexPct','٠٫٤ = ٤٠٪',0.01,0,1,2],
+    ['نسبة السباندكس من الوزن','spandexPct','0.4 = 40٪',0.01,0,1,2],
     ['سعر البوليستر','pricePoly','$/كغ',0.05,0,100,2],
-    ['نسبة البوليستر من الوزن','polyPct','٠٫١ = ١٠٪ · صفر إن لم تستخدمه',0.01,0,1,2] ]},
+    ['نسبة البوليستر من الوزن','polyPct','0.1 = 10٪ · صفر إن لم تستخدمه',0.01,0,1,2] ]},
   wt:   { t:'أوزان الدزينة', ic:'scale', f:[
     ['رجالي قصير','wMenS','غرام',10,0,5000,0],
     ['رجالي طويل','wMenL','غرام',10,0,5000,0],
@@ -180,10 +180,10 @@ function scrCost(){
   var bad=(C.n!==12);
   var h='';
   h+= sec('نوع الجورب',null,null,null,'cost') + seg1 + seg2
-    + sec('توزيع الألوان','الدزينة ١٢ فردة',null,null,'drop')
+    + sec('توزيع الألوان','الدزينة 12 فردة',null,null,'drop')
     + '<div class="card"><div class="pad"><div class="cmix">'+cells+'</div></div>'
     + '<div class="crem'+(bad?' bad':'')+'"><span>مجموع الفردات</span>'
-    + '<span><b>'+C.n+'</b> من ١٢'
+    + '<span><b>'+C.n+'</b> من 12'
     + (bad?(' — '+(C.n>12?'زيادة ':'ناقص ')+Math.abs(12-C.n)):'')+'</span></div>'
     + '<div class="cdef"><span>الافتراضي الآن: <bdi dir="ltr">'+esc(MIX_DEF.join(' · '))+'</bdi></span>'
     + '<button type="button" onclick="cSetDef()">اجعل هذا التوزيع هو الافتراضي</button></div>'
@@ -192,7 +192,7 @@ function scrCost(){
     + '<div class="tiles">'
     + tile('cal','المصاريف الأسبوعية','go(\'cfgWeek\')',
         money(cfgN('rent')+cfgN('labor')+cfgN('supplies')+cfgN('power'))+' $ بالأسبوع')
-    + tile('thread','أسعار الخيوط','go(\'cfgYarn\')','٦ ألوان + سباندكس وبوليستر')
+    + tile('thread','أسعار الخيوط','go(\'cfgYarn\')','6 ألوان + سباندكس وبوليستر')
     + tile('scale','أوزان الدزينة','goWt()','وزن نوعك المختار','big')
     + tile('box','حاسبة الطلبية','go(\'ord\')','طلبية فيها أنواع وألوان مختلفة')
     + '</div>';
@@ -449,7 +449,7 @@ function scrOrder(){
 
   if(T.badMix) h+='<div class="card pad" style="border-right:3px solid var(--amb)">'
     + '<div style="font-size:12.5px;color:var(--mut)">'+T.badMix
-    + ' بند توزيع ألوانه ليس ١٢ فردة — افتح البند وصحّحه.</div></div>';
+    + ' بند توزيع ألوانه ليس 12 فردة — افتح البند وصحّحه.</div></div>';
   if(T.noPrice) h+='<div class="fhint" style="padding:2px 4px 8px">'
     + T.noPrice+' بند بلا سعر بيع — الربح محسوب على الباقي فقط.</div>';
 
@@ -490,7 +490,7 @@ function scrOrder(){
         ? ('<div>'+seg1+seg2
            + '<div class="cmix sm">'+cells+'</div>'
            + '<div class="crem'+(c.n!==12?' bad':'')+'"><span>مجموع الفردات</span>'
-           + '<span><b>'+c.n+'</b> من ١٢'
+           + '<span><b>'+c.n+'</b> من 12'
            + (c.n!==12?(' — '+(c.n>12?'زيادة ':'ناقص ')+Math.abs(12-c.n)):'')+'</span></div>'
            + '<div class="chps" style="margin:8px 0 0">'+quick+'</div>'
            + '<div class="fhint">وزن الدزينة '+c.C.W.toFixed(0)+' غ · '
@@ -527,11 +527,10 @@ function scrOrder(){
     + '<div class="tiles">'
     + tile('cal','المصاريف الأسبوعية','go(\'cfgWeek\')',
         money(cfgN('rent')+cfgN('labor')+cfgN('supplies')+cfgN('power'))+' $ بالأسبوع')
-    + tile('thread','أسعار الخيوط','go(\'cfgYarn\')','٦ ألوان + سباندكس وبوليستر')
-    + tile('scale','أوزان الدزينة','go(\'cfgWt\')','٨ أوزان','big')
+    + tile('thread','أسعار الخيوط','go(\'cfgYarn\')','6 ألوان + سباندكس وبوليستر')
+    + tile('scale','أوزان الدزينة','go(\'cfgWt\')','8 أوزان','big')
     + '</div>';
-  h+='<div class="fhint" style="padding:6px 4px">كلفة كل بند تُحتسب بنفس معادلة '
-   + 'الحاسبة — الخيط بألوانه، والسباندكس والبوليستر، والمصاريف الثابتة، والامبلاج.</div>';
+  h+='';
   return h;
 }
 
@@ -588,7 +587,7 @@ function askSaveCost(){
   var old=CT.edit?findRec('cst',CT.edit):null;
   $('modal').innerHTML='<h3>'+(old?'تعديل الكلفة':'حفظ الكلفة')+'</h3>'
     + '<div class="fld"><label>اسم الكلفة *</label><input id="csName" type="text" value="'
-    +   esc(old?old.name:'')+'" placeholder="مثلاً: رجالي أسود ١٢"></div>'
+    +   esc(old?old.name:'')+'" placeholder="مثلاً: رجالي أسود 12"></div>'
     + '<div class="fld"><label>ملاحظة</label><input id="csNote" type="text" value="'
     +   esc(old&&old.note?old.note:'')+'"></div>'
     + '<div class="brk" style="border:1px solid var(--line);border-radius:12px;overflow:hidden">'

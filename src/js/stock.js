@@ -730,8 +730,6 @@ function openProd(){
     + '<div class="brk" style="border:1px solid var(--line);border-radius:12px;overflow:hidden">'
     +   '<div class="l tot"><div class="k">مجموع الدفعة</div>'
     +   '<div class="v" id="pbTot">'+qty(tot)+' دزينة</div></div></div>'
-    + '<div class="fhint">ما له رقم يُسجَّل، والفارغ يُتجاهل. '
-    +   'تؤخذ كلفة الدزينة ووزنها من حاسبة الكلفة تلقائياً.</div>'
     + '<div class="mact"><button class="btn g" onclick="closeM()">إلغاء</button>'
     + '<button class="btn" onclick="doProd()">تسجيل الدفعة</button></div>';
   $('mask').style.display='flex';

@@ -1,32 +1,38 @@
-/* ═══ هوية ذوق: أخضر #054239، المحتوى أبيض والعناوين #b9a779 ═══
+/* ═══ هوية ذوق: أخضر #002623، المحتوى أبيض والعناوين #988561 ═══
    @surfaces يستبدلها make.js بكل ما خلفيته var(--card)، فتأخذ أي بطاقة جديدة ألوانها وحدها */
-[data-duo]:not([data-duo=""]) :where(@surfaces){--ink:#fff;--mut:#c6d3cf;--acc:#b9a779;--nav:#b9a779;--navInk:#054239;--tl:#b9a779;--num:#fff;--numD:#cfdcd8;--hdr:#b9a779;
-  --a2:#dccda3;--a3:#dccda3;--red:#ffaca2;--grn:#a5e3bd;--amb:#f0c674;color-scheme:dark}
+[data-duo]:not([data-duo=""]) :where(@surfaces){--ink:#fff;--mut:#c6d3cf;--acc:#988561;--nav:#988561;--navInk:#002623;--tl:#988561;--num:#fff;--numD:#cfdcd8;--hdr:#988561;
+  --a2:#c9b896;--a3:#c9b896;--red:#e8a0ab;--grn:#a5e3bd;--amb:#f0c674;color-scheme:dark}
 :where([data-duo]:not([data-duo=""])) :where(@surfaces),:where([data-duo]:not([data-duo=""])) :is(button,input,select,textarea):where(@surfaces){color:var(--ink)}
 [data-duo]:not([data-duo=""]){
   & #find{background:var(--card)}
-  & .hero{background:#054239;color:#fff;box-shadow:inset 0 0 0 1px #2f5f53,var(--sh2)}
-  & :is(#top h1,.hero .lab,.hero .dk,.hero .split .k,.kpi .l,.card h3,#modal h3,#modal label,.fld label,.fgr h3,.pkg,.slogo+*){color:#b9a779;opacity:1}
-  & .sec h2{color:#b9a779}
-  & .qk i{background:#b9a779;color:#054239}
-  & .sl.y .base,& .dw.y .base{fill:#054239}
-  & .sl.b .base,& .dw.b .base{fill:#03302a}
-  & :is(.sl,.dw) .base{stroke:#b9a779;stroke-opacity:.5}
+  & .hero{background:#002623;color:#fff;box-shadow:inset 0 0 0 1px #1f4a45,var(--sh2)}
+  & :is(#top h1,.hero .lab,.hero .dk,.hero .split .k,.kpi .l,.card h3,#modal h3,#modal label,.fld label,.fgr h3,.pkg,.slogo+*){color:#988561;opacity:1}
+  & .sec h2{color:#988561}
+  & .qk i{background:#988561;color:#002623}
+  & .sl.y .base,& .dw.y .base{fill:#002623}
+  & .sl.b .base,& .dw.b .base{fill:#011a18}
+  & :is(.sl,.dw) .base{stroke:#988561;stroke-opacity:.5}
   & :is(.sl,.dw){color:#fff}
-  & :is(.sl:is(.on,.hit,:active,:focus-visible),.dw:is(.hit,:active,:focus-visible)) .base{fill:#b9a779}
-  & :is(.sl:is(.on,.hit,:active,:focus-visible),.dw:is(.hit,:active,:focus-visible)){color:#054239}
-  & .hub{color:#b9a779}
+  & :is(.sl:is(.on,.hit,:active,:focus-visible),.dw:is(.hit,:active,:focus-visible)) .base{fill:#988561}
+  & :is(.sl:is(.on,.hit,:active,:focus-visible),.dw:is(.hit,:active,:focus-visible)){color:#002623}
+  & .hub{color:#988561}
   & .dhub .x{stroke:#fff}
-  & .fk{background:#0b5046;color:#fff;box-shadow:inset 0 0 0 1px #2f5f53}
-  & .fk.b{background:#03302a}
-  & .fk svg{color:#b9a779}
-  & #dtab i{background:#054239}
+  & .fk{background:#0a3a36;color:#fff;box-shadow:inset 0 0 0 1px #1f4a45}
+  & .fk.b{background:#011a18}
+  & .fk svg{color:#988561}
+  & #dtab i{background:#002623}
 }
 /* عناوين الأقسام على الصفحة البيضاء داخل شريط أخضر لتبقى مقروءة */
-[data-duo=light] main .sec{background:#054239;border-radius:13px;padding:8px 12px;--mut:#c6d3cf;--acc:#b9a779;--ink:#fff;color:#fff}
+[data-duo=light] main .sec{background:#002623;border-radius:13px;padding:8px 12px;--mut:#c6d3cf;--acc:#988561;--ink:#fff;color:#fff}
 [data-duo=light] main .sec a{color:#fff}
 [data-duo]:not([data-duo=""]){
-  & #bnav{background:#054239}
+  & #bnav{background:#002623}
   & .pk.on span{color:inherit!important}
 }
 [data-duo]:not([data-duo=""]) :is([style*="background:var(--card"],[style*="background: var(--card"]){color:var(--ink)}
+
+/* الأحمر #4a151e: نصّ على الأبيض، وعلى الأخضر خلفية بخط أبيض ليُقرأ */
+[data-duo]:not([data-duo=""]) :is(.r .a.out,.kpi.neg .v,.ezitem .out,.mtag.out,.al-v.bad,.al-v.hot,.chip.bad,.chip.hot,.tbtn.undo b){background:#4a151e;color:#fff;box-shadow:inset 0 0 0 1px #7d3240}
+[data-duo]:not([data-duo=""]) :is(.r .a.out,.ezitem .out,.al-v.bad,.al-v.hot){padding:2px 9px;border-radius:9px}
+[data-duo]:not([data-duo=""]) .kpi.neg .v{width:fit-content;padding:0 9px;margin-inline-start:-3px;border-radius:9px}
+[data-duo]:not([data-duo=""]) .ezb.no{background:#4a151e;color:#fff;border-color:#7d3240}

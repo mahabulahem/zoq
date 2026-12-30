@@ -241,11 +241,7 @@ function scrPack(){
     var openQ=0; open.forEach(function(b){ openQ+=b.left; });
     h+=sec('دفعات عند الورشات', open.length+' دفعة · '+qty(r2(openQ))+' دزينة',
            null,null,'truck')
-     + '<div class="card"><div class="rows">'+open.map(pkBatchRow).join('')+'</div></div>'
-     + '<div class="fhint" style="padding:2px 4px 0">اضغط <b>تم التسليم</b> لإغلاق دفعة '
-     + 'اضغط <b>استلمت الكل</b> عندما تعود إليك الدفعة كاملة — يُسجَّل استلام بالباقي، '
-     + 'ويُخصم من رصيدك، ويؤخذ السعر والنوع من دفعة التسليم. '
-     + 'و<b>استلام جزئي</b> إذا عاد جزء فقط.</div>';
+     + '<div class="card"><div class="rows">'+open.map(pkBatchRow).join('')+'</div></div>';
   }
   h+=sec('الورشات', S.length+' ورشة',null,null,'merch');
   if(!S.length) return h+'<div class="card"><div class="empty">'

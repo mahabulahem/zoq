@@ -70,7 +70,7 @@ function navTap(v){
   var from=null;
   function at(e){ var x=document.elementFromPoint(e.clientX,e.clientY); return x&&x.closest('#fan .sl'); }
   function mark(x){ if(FAN) FAN.el.querySelectorAll('.sl').forEach(function(g){ g.classList.toggle('on',g===x); }); }
-  document.addEventListener('pointerdown',function(e){ var b=e.target.closest&&e.target.closest('#bnav button:not([data-v="home"])'); from=(b&&e.isPrimary&&!e.button)?{ b:b, x:e.clientX, y:e.clientY }:null; });
+  document.addEventListener('pointerdown',function(e){ if(ezOn()) return; var b=e.target.closest&&e.target.closest('#bnav button:not([data-v="home"])'); from=(b&&e.isPrimary&&!e.button)?{ b:b, x:e.clientX, y:e.clientY }:null; });
   document.addEventListener('pointermove',function(e){
     if(!from) return;
     if(!from.on){ if(Math.hypot(e.clientX-from.x,e.clientY-from.y)<14) return; from.on=1; if(!FAN) navTap(from.b.getAttribute('data-v')); }

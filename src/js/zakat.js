@@ -15,8 +15,8 @@
 var ZK = null;      /* اللقطة التي  يشتغل عليها الآن */
 
 var ZK_METALS = {
-  'فضة': { g:595,  lab:'٥٩٥ غرام فضة' },
-  'ذهب': { g:85,   lab:'٨٥ غرام ذهب' }
+  'فضة': { g:595,  lab:'595 غرام فضة' },
+  'ذهب': { g:85,   lab:'85 غرام ذهب' }
 };
 
 function zkRate(cal){ return cal==='شمسية' ? 2.577 : 2.5; }
@@ -171,7 +171,7 @@ function scrZak(){
    +   '</div>'
    +   '<div class="fhint">نصاب الفضة أقل، وأكثر المؤسسات تنصح به في زكاة المال '
    +   'لأنه أنفع للفقير. الذهب رأي معتبر أيضاً.</div></div>'
-   + zkNum('grams','غرامات النصاب','الفضة ٥٩٥غ · الذهب ٨٥غ (وعند الحنفية ٦١٢.٣٦ و٨٧.٤٨)')
+   + zkNum('grams','غرامات النصاب','الفضة 595غ · الذهب 85غ (وعند الحنفية 612.36 و87.48)')
    + zkNum('price','سعر غرام '+esc(ZK.metal)+' اليوم ($)','سعر السوق يوم الحساب')
    + '<div class="fld"><label>السنة</label>'
    +   '<div class="seg" style="margin:0">'
@@ -179,8 +179,8 @@ function scrZak(){
          return '<button class="'+(ZK.cal===x?'on':'')+'" onclick="zkSetS(\'cal\',\''+x+'\')">'
            + esc(x)+' '+zkRate(x)+'٪</button>'; }).join('')
    +   '</div>'
-   +   '<div class="fhint">القمرية هي الأصل ونسبتها ٢.٥٪. إذا كنت تقفل حساباتك '
-   +   'بالميلادي فالسنة أطول ١١ يوم، والنسبة تصبح ٢.٥٧٧٪ (معيار AAOIFI).</div></div>'
+   +   '<div class="fhint">القمرية هي الأصل ونسبتها 2.5٪. إذا كنت تقفل حساباتك '
+   +   'بالميلادي فالسنة أطول 11 يوم، والنسبة تصبح 2.577٪ (معيار AAOIFI).</div></div>'
    + '<div class="fld"><label>نصاب الشركاء</label>'
    +   '<div class="seg" style="margin:0">'
    +   ['على المعمل ككل','كل شريك تلقائياً'].map(function(x){
@@ -260,8 +260,7 @@ function scrZak(){
    + '<div class="fld"><label>ملاحظة</label>'
    +   '<input type="text" value="'+esc(ZK.note)+'" oninput="ZK.note=this.value"></div>'
    + '<button class="btn" onclick="zkSave()">احفظ حساب الزكاة</button>'
-   + '<div class="fhint">يُحفظ في «سجل الزكاة» مع كل الأرقام والإعدادات '
-   + 'التي استخدمتها — لتتمكن من الرجوع إليه في السنة القادمة.</div></div>';
+   + '</div>';
 
   /* السجل */
   var Z=(ST.zakats||[]).slice().sort(function(a,b){ return str(b.date)>str(a.date)?1:-1; });
