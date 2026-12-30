@@ -333,7 +333,7 @@ function recent(R,limit){
     out.push({d:x.date,key:'sal',ic:saleIcon(x.item), t:x.customer||'بيعة',
       s:saleLabel(x), amt:c.dv, dir:0, rec:x}); });
   (ST.fx||[]).forEach(function(x){ var o2=fxOut(x);
-    out.push({d:x.date,key:'fx',ic:'scale',
+    out.push({d:x.date,key:'fx',ic:'fx',
       t:(o2?'تصريف دولار ← سوري':'تصريف سوري ← دولار'),
       s:qty(fxSyp(x))+' ل.س · سعر '+qty(x.rate), amt:Number(x.usd)||0, dir:o2?-1:1, rec:x}); });
   (ST.oblPays||[]).forEach(function(x){ var ob=oblById(x.oblId);

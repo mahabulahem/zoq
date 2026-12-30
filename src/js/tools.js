@@ -19,7 +19,7 @@ function tools(){
     ['a:prod','إنتاج','machine',function(){ openProd(); },'دزينات'],
     ['a:pkOut','تسليم للورشة','truck',openNew('pack',{dir:'تسليم للورشة'}),'امبلاج'],
     ['a:pkIn','استلام من الورشة','box',openNew('pack',{dir:'استلام من الورشة'}),'امبلاج'],
-    ['a:fx','تصريف عملة','scale',openNew('fx'),'دولار سوري'],
+    ['a:fx','تصريف عملة','fx',openNew('fx'),'دولار سوري'],
     ['a:wtr','تعبئة شام كاش','cash',openNew('wtr'),'محفظة'],
     ['a:cap','دفعة رأس مال','cap',openNew('cap'),'شريك'],
     ['a:opay','دفعة قسط','obl',openNew('opay'),'التزام'],

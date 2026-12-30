@@ -96,9 +96,6 @@ main{padding:16px 8px calc(84px + var(--sabn));max-width:100%;margin:0 auto;
   font-weight:650;color:var(--mut)}
 .cust2 input{flex:1;border:0;background:transparent;color:var(--ink);font:600 13px/1 inherit;
   padding:2px 0;min-width:0}
-.pbar{display:flex;gap:8px;align-items:center;margin-bottom:14px}
-.pbar select{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:15px;
-  background:var(--card);font-size:14px;font-weight:650;box-shadow:var(--sh)}
 .prange{color:var(--mut);font-size:12px;margin:-8px 2px 14px}
 .hero{background:linear-gradient(150deg,
     color-mix(in srgb,var(--nav) 92%,#ffffff) 0%, var(--nav) 62%);

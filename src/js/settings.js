@@ -10,7 +10,7 @@ function cfgMore(fn,n){ return '<button class="btn g" onclick="'+fn+'()">'+n+'</
 var CFGS=[
   { k:'s-pass', g:'me', n:'بصمة الوجه أو الإصبع', ic:'faceid', own:1, w:'بصمة وجه إصبع دخول face id touch', draw:pkCard },
   { k:'s-lock', g:'me', n:'طلب الدخول', ic:'lock', own:1, w:'قفل فتح بصمة', sub:function(){ return ZQ.lockOn()?'عند كل فتح':'مرة واحدة'; }, draw:lockCard },
-  { k:'s-pw', g:'me', n:'كلمة المرور', ic:'pin', own:1, w:'رمز سر دخول', sub:function(){ return ST.email; }, draw:function(){
+  { k:'s-pw', g:'me', n:'كلمة المرور', ic:'key', own:1, w:'رمز سر دخول', sub:function(){ return ST.email; }, draw:function(){
     return cfgFld('كلمة المرور الحالية','<input id="cfgPw0" type="password" dir="ltr" autocomplete="current-password">')
       + cfgFld('كلمة المرور الجديدة','<input id="cfgPw1" type="password" dir="ltr" autocomplete="new-password">')
       + cfgFld('أعد كتابتها','<input id="cfgPw2" type="password" dir="ltr" autocomplete="new-password">')+cfgSave('savePw','تغيير كلمة المرور'); } },
@@ -19,7 +19,7 @@ var CFGS=[
   { k:'ezcfg', g:'ui', n:'الوضع السهل', ic:'bolt', sub:function(){ return ezOn()?'يعمل':'متوقف'; } },
   { k:'s-rate', g:'acc', n:'سعر الدولار', ic:'syp', w:'ليرة صرف', sub:function(){ return qty(ST.rate); }, draw:function(){
     return cfgFld('سعر الدولار (ل.س)','<input id="cfgRate" type="text" inputmode="decimal" autocomplete="off" value="'+esc(ST.rate)+'" oninput="prev(this)"><div class="prev"></div>')+cfgSave('saveCfg'); } },
-  { k:'s-shr', g:'acc', n:'نسب الشركاء', ic:'scale', w:'حصص أرباح شريك', draw:function(){
+  { k:'s-shr', g:'acc', n:'نسب الشركاء', ic:'split', w:'حصص أرباح شريك', draw:function(){
     return cfgFld('النسب السابقة',cfgTxt('cfgShrOld',ST.shrOld,'الشريك الأول:50 · الشريك الثاني:50'))
       + cfgFld('النسب الحالية',cfgTxt('cfgShrNew',ST.shrNew,'الأول:33.34 · الثاني:33.33 · الثالث:33.33'))
       + cfgFld('بداية النسب الجديدة','<input id="cfgShrFrom" type="date" value="'+esc(shrFrom())+'">')+cfgSave('saveCfg'); } },

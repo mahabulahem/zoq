@@ -7,13 +7,9 @@ function scrMov(){
   var inn=0,outn=0;
   L.forEach(function(o){ if(o.amt==null) return;
     if(o.dir>0) inn+=o.amt; else if(o.dir<0) outn+=o.amt; });
-  var h=periodBar()+baseBar()+searchBar('ابحث بالبيان أو الاسم أو التاريخ…',false);
-  h+='<div class="grid">'
-   + kpi('عدد الحركات', L.length,null,null,'sheet')
-   + kpi('داخل', usd(r2(inn)),'pos',null,'in')
-   + kpi('خارج', usd(r2(outn)),'neg',null,'out')
-   + kpi('الصافي', usd(r2(inn-outn)), (inn-outn)>=0?'pos':'neg',null,'cash')
-   + '</div>';
+  var h=ghead({ top:periodBar(), l:'الصافي', v:usd(r2(inn-outn)), s:L.length+' حركة', f:[
+      ['داخل', usd(r2(inn)), '', 'pos'], ['خارج', usd(r2(outn)), '', 'neg']] })
+   + baseBar()+searchBar('ابحث بالبيان أو الاسم أو التاريخ…',false);
   h+=sec('الحركات', L.length+' حركة',null,null,'sheet');
   if(!L.length) return h+'<div class="card"><div class="empty">'
     +(QUERY?'لا يوجد حركات مطابقة':'لا توجد حركات في هذه الفترة')+'</div></div>';
@@ -153,37 +149,33 @@ function expGrp(v){ EXPG=v; EXPO={}; renderBody(); }
 function expTog(c){ EXPO[c]=!EXPO[c]; renderBody(); }
 function scrExp(){
   var sub=SEG.exp||'exp';
-  var h='<div class="seg">'
+  var seg='<div class="seg">'
     + '<button class="'+(sub==='exp'?'on':'')+'" onclick="setSeg(\'exp\',\'exp\')">'
     +   svg('cash',2)+'بالدولار</button>'
     + '<button class="'+(sub==='syp'?'on':'')+'" onclick="setSeg(\'exp\',\'syp\')">'
     +   svg('syp',2)+'بالسوري</button>'
-    + '</div>' + periodBar() + baseBar();
-  if(sub!=='exp') return h + rateBar() + searchBar('ابحث عن بيان…',false) + listBlock(sub);
+    + '</div>' + periodBar();
+  if(sub!=='exp') return ghead({ top:seg }) + baseBar() + rateBar() + searchBar('ابحث عن بيان…',false) + listBlock(sub);
+  /* أهم رقم بالصفحة: ما ينقّص الربح فعلاً */
+  var R2=periodRange(PERIOD), B=expBuckets(R2);
+  var h=ghead({ top:seg, l:'مصاريف جارية', v:usd(B.run), s:B.runN+' حركة', f:[
+    ['مصاريف تأسيسية', usd(B.cap)], ['مسحوبات الشركاء', usd(B.draw)]] });
   h+='<div class="seg">'
    + '<button class="'+(EXPG?'':'on')+'" onclick="expGrp(0)">'+svg('sheet',2)+'كل السجلات</button>'
    + '<button class="'+(EXPG?'on':'')+'" onclick="expGrp(1)">'+svg('chart',2)+'حسب التصنيف</button>'
    + '</div>';
   var un=expUnset().length;
-  h+='<div class="cta" style="margin-bottom:12px">'
-   + '<button class="btn g" onclick="go(\'excat\')">'+svg('edit')
-   + 'مراجعة التصنيفات</button></div>';
   if(un) h+= '<button class="card pad" onclick="go(\'expk\')" style="display:block;width:100%;'
     + 'text-align:right;border:1px solid var(--amb);cursor:pointer;margin-bottom:12px">'
     + '<div style="font-weight:750;font-size:14px;margin-bottom:3px">'
     +   un+' مصروف ما زال غير مصنَّف</div>'
     + '<div style="font-size:12.5px;color:var(--mut);line-height:1.8">'
     +   'صنّفها تأسيسية أو جارية ليظهر ربح الشهر صحيحاً · اضغط هنا</div></button>';
-  /* المجاميع الثلاثة — أهم رقم بالصفحة: ما ينقّص الربح فعلاً وشو لأ */
-  var R2=periodRange(PERIOD), B=expBuckets(R2);
-  h+='<div class="grid" style="margin-bottom:12px">'
-   + kpi('جارية — تُنقص الربح', usd(B.run), B.run>0.005?'neg':'', B.runN+' حركة','exp')
-   + kpi('تأسيسية — أصول', usd(B.cap), null, B.capN+' حركة','box')
-   + kpi('مسحوبات الشركاء', usd(B.draw), B.draw>0.005?'amb':'', B.drawN+' حركة','cust')
-   + '</div>';
+  var x=baseBar()
+   + '<button class="btn g" style="width:100%;margin-bottom:12px" onclick="go(\'excat\')">'+svg('edit')+'مراجعة التصنيفات</button>'+rateBar();
   if(B.draw>0.005){
     var by=[]; for(var _k in B.by) by.push(_k+' '+usd(B.by[_k]));
-    h+='<div class="fhint" style="padding:0 4px 10px">المسحوبات: '+esc(by.join(' · '))
+    x+='<div class="fhint" style="padding:0 4px 10px">المسحوبات: '+esc(by.join(' · '))
      + ' — هي على حساب أرباحهم وليست مصروفاً للمعمل، فلا تُنقص الربح. '
      + '<b>تقاسم الأرباح</b> بصفحة المزيد.</div>';
   }
@@ -217,7 +209,7 @@ function scrExp(){
      + '<div class="cta" style="margin-top:4px"><button class="btn g" onclick="go(\'obl\')">'
      + 'صفحة الالتزامات</button></div>';
   }
-  h+= rateBar();
+  h+=fold('exp','التفاصيل','',x);
   h+= searchBar('ابحث عن بيان أو تصنيف…',!EXPG);
   return h + (EXPG?expGroups():listBlock('exp'));
 }

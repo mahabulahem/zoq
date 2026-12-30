@@ -69,10 +69,14 @@ function ezNav(){
 /* ═══ الشاشات ═══ */
 function ezBtn(t,cls,fn){ return '<button class="ezb'+(cls?' '+cls:'')+'" onclick="'+fn+'">'+(t.ic?'<i>'+svg(t.ic,1.8)+'</i>':'')+'<span><b>'+esc(t.n)+'</b>'+(t.s?'<small>'+esc(t.s)+'</small>':'')+'</span></button>'; }
 function ezHead(q,s){ return '<div class="ezq"><h1 id="ezh">'+esc(q)+'</h1>'+(s?'<p>'+esc(s)+'</p>':'')+'</div>'; }
+function ezHi(){
+  var d=new Date(), h=d.getHours(), t=today();
+  return '<div class="ezhi"><h1>'+(h>=4&&h<12?'صباح الخير':'مساء الخير')+'</h1><p>'+WDAY[d.getDay()]+' '+d.getDate()+' '+esc(ymLab(t.slice(0,7)))+'</p></div>';
+}
 function ezHome(){
   var p=ezP(), F=ezItems('f'), H=ezItems('h');
-  return (F.length?'<div class="ezn">'+F.map(function(t){ return '<button onclick="ezRun(\''+t.to+'\')"><small>'+esc(t.n)+'</small><b>'+t.v()+'</b></button>'; }).join('')+'</div>':'')
-    + '<div class="ezg c'+p.c+'">'+H.map(function(t){ return ezBtn(t,p.s.indexOf(t.k)>=0?'star':'',"ezRun('"+t.k+"')"); }).join('')+'</div>'
+  return ezHi()+(F.length?'<div class="ezn">'+F.map(function(t){ return '<button onclick="ezRun(\''+t.to+'\')"><small>'+esc(t.n)+'</small><b>'+t.v()+'</b></button>'; }).join('')+'</div>':'')
+    + '<div class="ezg c'+p.c+'">'+H.map(function(t){ return ezBtn(t,(p.s.indexOf(t.k)>=0?'star':'')+(t.k==='a:pay'||t.k==='a:exp'?' wht':''),"ezRun('"+t.k+"')"); }).join('')+'</div>'
     + (H.length?'':ezBtn({ n:'إضافة أزرار', ic:'plus' },'star',"EZTAB='h';go('ezcfg')"));
 }
 /* المقبوض ناقص المدفوع للتشغيل. التأسيس والمسحوبات خارج الربح */
@@ -97,7 +101,7 @@ function scrEzCash(){
   h='<div class="ezwin'+(c.usd<0?' bad':'')+'"><p>دولار</p><strong>'+usd(c.usd)+'</strong></div>'
    + '<div class="ezwin'+(c.syp<0?' bad':'')+'"><p>ليرة سورية</p><strong>'+qty(c.syp)+'</strong></div>'
    + '<div class="ezsum"><div><span>المجموع بالدولار</span><b>'+usd(r2(c.usd+c.syp*rt))+'</b></div></div><div class="ezg c1">';
-  if(canAdd()) h+=ezBtn({ n:'تصريف عملة', ic:'scale' },'',"ezRun('a:fx')");
+  if(canAdd()) h+=ezBtn({ n:'تصريف عملة', ic:'fx' },'',"ezRun('a:fx')");
   if(REV.rev) h+=ezBtn({ n:'مطابقة الصندوق', ic:'task' },'','ccOpen()');
   return h+'</div>';
 }

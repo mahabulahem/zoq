@@ -92,28 +92,12 @@ function scrHome(){
   var R=periodRange(PERIOD), f=flows(R), b=balances(), on=homeOn();
   var h='';
 
-  /* البطاقة الكبيرة — تظهر إذا واحد من التلاتة مفعّل */
-  if(on.cash||on.dues||on.remQ){
-    var sp=[];
-    if(on.dues) sp.push('<div><div class="k">الباقي على الزبائن</div><div class="v">$'
-      +money(b.dues)+'</div></div>');
-    if(on.remQ) sp.push('<div><div class="k">باقي للتسليم</div><div class="v">'
-      +qty(b.remQ)+' دزينة</div></div>');
-    h+='<div class="hero">';
-    if(on.cash){
-      /* النقد في الصندوق فقط، ومحفظة شام كاش تظهر في مطابقة السيولة */
-      var cs=b.csh||{usd:0,syp:0}, sy=cs.syp?(b.syp?b.sypUsd/b.syp:1/(Number(ST.rate)||13100))*cs.syp:0;
-      h+='<div class="duo">'
-       +   '<div><div class="dk">'+(cs.usd<0?'عجز نقدي — دولار':'السيولة — دولار')+'</div>'
-       +     '<div class="dv'+(cs.usd<0?' neg':'')+'">'+(cs.usd<0?'−':'')+'$'+money(Math.abs(cs.usd))+'</div></div>'
-       +   '<div><div class="dk">السيولة — سوري</div>'
-       +     '<div class="dv'+(cs.syp<-0.5?' neg':'')+'">'+qty(cs.syp)+' <span class="du">ل.س</span></div></div>'
-       + '</div>';
-      if(cs.syp) sp.unshift('<div><div class="k">الإجمالي بالدولار</div><div class="v">'+usd(r2(cs.usd+sy))+'</div></div>');
-    }
-    if(sp.length) h+='<div class="split"'+(on.cash?'':' style="border-top:0;margin-top:0;padding-top:0"')
-      +'>'+sp.join('')+'</div>';
-    h+='</div>';
+  /* الرأس: سيولة الدولار، وتحته سيولة السوري والإجمالية. النقد في الصندوق فقط، ومحفظة شام كاش في مطابقة السيولة */
+  if(on.cash){
+    var cs=b.csh||{usd:0,syp:0}, sy=cs.syp?(b.syp?b.sypUsd/b.syp:1/(Number(ST.rate)||13100))*cs.syp:0;
+    h+=ghead({ l:cs.usd<0?'عجز نقدي بالدولار':'سيولة الدولار', v:(cs.usd<0?'−':'')+'$'+money(Math.abs(cs.usd)), f:[
+      ['سيولة السوري', qty(cs.syp)+' <i>ل.س</i>', '', cs.syp<-0.5?'neg':''],
+      ['السيولة الإجمالية', usd(r2(cs.usd+sy)), '', cs.usd+sy<0?'neg':'']] });
   }
   /* شريط الاختصارات: كل ما اختاره المستخدم */
   h+='<div class="qk">'+keyList().map(function(t){
@@ -124,6 +108,8 @@ function scrHome(){
   h+=periodBar();
 
   var cards=[];
+  if(on.dues)    cards.push(kpiT('dues','الباقي على الزبائن',usd(b.dues), b.dues>0?'neg':'','debt'));
+  if(on.remQ)    cards.push(kpiT('remQ','باقي للتسليم',qty(b.remQ)+' دزينة',null,'box'));
   if(on.income)  cards.push(kpiT('pay','الوارد من الزبائن',usd(f.pay),null,'cust',
     null));
   if(on.allExp)  cards.push(kpiT('allExp','إجمالي المصاريف',usd(f.allExp),null,'exp'));

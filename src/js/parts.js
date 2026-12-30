@@ -1,28 +1,65 @@
 /* ═════════════════ قطع مشتركة ═════════════════ */
+/* نوع الفترة: d يوم، m شهر، y سنة، all الكل، cust مخصص */
+function perMode(){ return PERIOD==='all'?'all':PERIOD==='cur'||PERIOD==='prev'?'m':PERIOD.charAt(1)===':'?PERIOD[0]:'cust'; }
+function perKey(){ return PERIOD==='cur'?ymNow():PERIOD==='prev'?ymPrev(ymNow()):PERIOD.slice(2); }
+function perMonth(m){ return m===ymNow()?'cur':'m:'+m; }
+var WDAY=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 /* اسم الفترة المختارة */
 function periodLab(){
-  for(var i=0;i<PERIODS.length;i++) if(PERIODS[i][0]===PERIOD) return PERIODS[i][1];
+  var k=perMode(), v=perKey(), i;
+  if(k==='m') return ymLab(v);
+  if(k==='y') return v;
+  if(k==='d') return v===today()?'اليوم':WDAY[new Date(v+'T12:00').getDay()]+' '+dmy(v);
+  if(k==='all') return 'من بداية التأسيس';
+  for(i=0;i<PERIODS.length;i++) if(PERIODS[i][0]===PERIOD) return PERIODS[i][1];
   return 'الفترة';
 }
+function perSet(k){
+  var t=today(), v=perKey(), had=perMode();
+  if(k===had) return;
+  if(k==='all') return setPeriod('all');
+  if(k==='cust') return setPeriod(CUST.from||CUST.to?'cust':'m3');
+  /* من سنة إلى شهر إلى يوم: يبقى المستخدم في المكان نفسه */
+  if(k==='m') return setPeriod(perMonth(had==='d'?v.slice(0,7):had==='y'&&v!==t.slice(0,4)?v+'-12':t.slice(0,7)));
+  if(k==='y') return setPeriod('y:'+(had==='d'||had==='m'?v.slice(0,4):t.slice(0,4)));
+  setPeriod('d:'+(had==='m'&&PERIOD!=='cur'?periodRange(PERIOD).to:t));
+}
+function perGo(n){
+  var k=perMode(), v=perKey(), d;
+  if(k==='m') return setPeriod(perMonth(n<0?ymPrev(v):ymNext(v)));
+  if(k==='y') return setPeriod('y:'+(Number(v)+n));
+  d=new Date(v+'T12:00'); d.setDate(d.getDate()+n); setPeriod('d:'+ymd(d));
+}
 function periodBar(note){
-  var R=periodRange(PERIOD);
-  var sel='<select onchange="setPeriod(this.value)" aria-label="الفترة">'+PERIODS.map(function(p){
-    return '<option value="'+p[0]+'"'+(p[0]===PERIOD?' selected':'')+'>'+esc(p[1])+'</option>';
-  }).join('')+'</select>';
-  var txt=R?('من '+dmy(R.from)+' لـ '+dmy(R.to)):'';
-  var h='<div class="pbar"><i class="pi">'+svg('cal',1.9)+'</i>'+sel+'</div>';
-  if(PERIOD==='cust'){
-    h+='<div class="cust2">'
-     + '<label>من<input type="date" value="'+esc(CUST.from)+'"'
-     +   ' onchange="setCust(\'from\',this.value)"></label>'
-     + '<label>لـ<input type="date" value="'+esc(CUST.to)+'"'
-     +   ' onchange="setCust(\'to\',this.value)"></label>'
-     + '</div>';
-    if(!CUST.from && !CUST.to)
-      return h+'<div class="prange">حدّد التاريخين لعرض النتائج</div>';
+  var k=perMode(), v=perKey(), t=today(), R=periodRange(PERIOD);
+  var h='<div class="per"><div class="perk">'+[['d','يوم'],['m','شهر'],['y','سنة'],['all','الكل'],['cust','مخصص']].map(function(x){
+    return '<button type="button" data-per="'+x[0]+'" aria-pressed="'+(x[0]===k)+'" onclick="perSet(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>';
+  if(k==='cust'){
+    h+='<div class="perq">'+PERIODS.map(function(p){
+      return '<button type="button" aria-pressed="'+(p[0]===PERIOD)+'" onclick="setPeriod(\''+p[0]+'\')">'+esc(p[1])+'</button>'; }).join('')+'</div>';
+    if(PERIOD==='cust') h+='<div class="cust2">'
+     + '<label>من<input type="date" value="'+esc(CUST.from)+'" onchange="setCust(\'from\',this.value)"></label>'
+     + '<label>إلى<input type="date" value="'+esc(CUST.to)+'" onchange="setCust(\'to\',this.value)"></label></div>';
+  }else if(k!=='all'){
+    h+='<div class="perm"><button type="button" onclick="perGo(-1)" aria-label="السابق">'+svg('back',2)+'</button><b>'+esc(periodLab())+'</b>'
+     + '<button type="button" onclick="perGo(1)" aria-label="التالي"'+(v>=t.slice(0,v.length)?' disabled':'')+'>'+svg('ar',2)+'</button></div>';
   }
-  txt=[txt,note].filter(Boolean).map(esc).join(' · ');
-  return h+(txt?'<div class="prange">'+txt+'</div>':'<div class="pgap"></div>');
+  var txt=[k==='cust'?(R?dmy(R.from)+' إلى '+dmy(R.to):'حدّد التاريخين لعرض النتائج'):'',note].filter(Boolean).map(esc).join(' · ');
+  return h+(txt?'<div class="prange">'+txt+'</div>':'')+'</div>';
+}
+/* رأس الصفحة الأخضر: رقم واحد كبير، وتحته بطاقة برقمين أو أكثر.
+   o = { top:أدوات فوق الرقم، l:العنوان، v:الرقم، s:سطر صغير، k:مفتاح التفاصيل، f:[[العنوان، الرقم، مفتاح التفاصيل، لون]] } */
+function ghead(o){
+  function on(k){ return k?' onclick="sumShow(\''+k+'\')"':' disabled'; }
+  return '<div class="ghw"><section class="gh">'+(o.top||'')
+    + (o.v==null?'':'<button type="button" class="ghn"'+on(o.k)+'><small>'+esc(o.l)+'</small><strong class="'+(String(o.v).length>11?'lng':'')+'">'+o.v+'</strong>'+(o.s?'<span>'+esc(o.s)+'</span>':'')+'</button>')
+    + '</section>'
+    + (o.f&&o.f.length?'<div class="gfc">'+o.f.map(function(f){ return '<button type="button" class="'+(f[3]||'')+'"'+on(f[2])+'><small>'+esc(f[0])+'</small><b>'+f[1]+'</b></button>'; }).join('')+'</div>':'')+'</div>';
+}
+/* تفاصيل مطوية. تبقى مفتوحة عند إعادة الرسم */
+var FOLD={};
+function fold(k,t,sub,body){
+  return '<details class="fold"'+(FOLD[k]?' open':'')+' ontoggle="FOLD[\''+k+'\']=this.open"><summary>'+esc(t)+(sub?'<span>'+sub+'</span>':'')+svg('ar',2)+'</summary><div>'+body+'</div></details>';
 }
 function kpi(l,v,cls,hint,ic){
   return '<div class="kpi '+(cls||'')+'">'
@@ -53,7 +90,7 @@ function sypDefRate(){
 function rateBar(){
   var f=fxLastRate(), cur=Number(ST.rate)||13100;
   return '<div class="ratebar">'
-   + '<i>'+svg('scale',2)+'</i>'
+   + '<i>'+svg('fx',2)+'</i>'
    + '<div class="rb-m"><div class="rb-t">سعر الدولار</div>'
    +   '<div class="rb-s">'+(f?('آخر تصريف '+qty(f.rate)+' بـ'+dmy(f.date))
         :'لا يوجد تصريف مسجّل')+'</div></div>'

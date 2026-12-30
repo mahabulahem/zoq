@@ -4,11 +4,6 @@ input,textarea{caret-color:var(--acc)}
 h1,h2,h3{text-wrap:balance}
 button,[role=button],.sec{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 [role=button]:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.pgap{height:0;margin-bottom:-4px}
-/* العنوان رأس البطاقة التي تحته، فيُقرأ القسم قطعة واحدة */
-[data-duo=light] main .sec{margin:18px 0 8px}
-[data-duo=light] main .sec:has(+.card){margin-bottom:0;border-radius:18px 18px 0 0;padding:10px 13px}
-[data-duo=light] main .sec+.card{border-top-left-radius:0;border-top-right-radius:0;border-top-color:#1f4a45}
 /* أصغر خط 11 */
 .kpi .h,button.kpi.tap .h,.mtag,.thn,.cc .w,.hero .duo.sm .dk,.hero .duo.sm .du,.tls,.tiles.sm .tls,.yif label,.yiin span,.tbtn.undo b,.invt2 th{font-size:11px}
 .tiles.sm .tlt{font-size:11.5px}

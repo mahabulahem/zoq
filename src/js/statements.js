@@ -26,7 +26,7 @@ function scrFx(){
    + 'سيولة الليرة. وتُخصم مصاريفك بالليرة من سيولة الليرة لا من الدولار.'
    + '</div>'
    + '<button class="btn" style="width:100%;margin-top:12px" onclick="openM(\'fx\')">'
-   +   svg('scale',2)+'<span>سجّل تصريف</span></button></div>';
+   +   svg('fx',2)+'<span>سجّل تصريف</span></button></div>';
 
   h+='<div class="grid">'
    + kpi('صرّفته لليرة', usd(F.usdOut),null,null,'wallet')
@@ -42,7 +42,7 @@ function scrFx(){
   h+='<div class="card"><div class="rows">'+L.map(function(x){
       var out=fxOut(x), sy=fxSyp(x);
       return '<button class="r" onclick="rowMenu(\'fx\',\''+esc(x.id)+'\')">'
-        + '<div class="chip">'+svg('scale')+'</div>'
+        + '<div class="chip">'+svg('fx')+'</div>'
         + '<div class="m"><div class="t">'+(out?'دولار ← سوري':'سوري ← دولار')+'</div>'
         + '<div class="s">'+esc(dmy(x.date))+' · سعر '+qty(x.rate)
         +   (str(x.note).trim()?(' · '+esc(str(x.note))):'')+'</div></div>'

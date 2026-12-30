@@ -31,14 +31,16 @@ var BASE = {
           red:'#e58279', grn:'#5fc47e', amb:'#d9a441',
           sh:'0 1px 2px rgba(0,0,0,.4)', sh2:'0 6px 20px rgba(0,0,0,.5)' }
 };
-/* لون الصفحة أبيض أو أسود. البطاقات والأشرطة خضراء دائماً، وألوان ما فوقها في css/duo.css */
+/* هوية ذوق: الأخضر للرأس والأزرار، والصفحة بيضاء أو سوداء، والبلاطات رمادي خفيف. التفاصيل في css/duo.css */
 var ZQG='#002623', ZQT='#988561';
-var DUOB={ nav:ZQG, navInk:'#ffffff', gold:ZQT, goldInk:ZQG, card:ZQG, card2:'#011c1a', line:'#1f4a45', grid:'#1d4540',
-           s1:ZQT, s2:'#6fb3a4', num:'#ffffff', numD:'#cfdcd8', a2bg:'#011c1a', a3bg:'#011c1a', accBg:'#011c1a',
-           sh:'0 1px 3px rgba(0,0,0,.18)', sh2:'0 8px 24px rgba(0,0,0,.28)' };
+var DUOB={ nav:ZQG, navInk:'#ffffff', gold:ZQT, goldInk:ZQG };
 var DUO = {
-  light:Object.assign({},DUOB,{ bg:'#ffffff', ink:ZQG, mut:'#3f5a57', acc:ZQG, hdr:ZQT, a2:ZQG, a3:ZQG, red:'#4a151e', grn:'#146c2e', amb:'#8a5a00' }),
-  dark: Object.assign({},DUOB,{ bg:'#161616', ink:'#ffffff', mut:'#b9c7c3', acc:ZQT, hdr:ZQT, a2:'#c9b896', a3:'#c9b896', red:'#e8a0ab', grn:'#a5e3bd', amb:'#f0c674' })
+  light:Object.assign({},DUOB,{ bg:'#ffffff', card:'#f4f5f3', card2:'#ffffff', ink:'#0d1f1d', mut:'#5c6b68', line:'#e0e4e2', grid:'#e0e4e2',
+    acc:ZQG, hdr:'#0d1f1d', num:'#0d1f1d', numD:'#33504c', a2:'#7a6946', a3:'#7a6946', a2bg:'#f4f0e6', a3bg:'#f4f0e6', accBg:'#e9efed',
+    red:'#4a151e', grn:'#146c2e', amb:'#8a5a00', s1:ZQG, s2:ZQT, sh:'none', sh2:'0 8px 28px rgba(0,38,35,.16)' }),
+  dark: Object.assign({},DUOB,{ bg:'#161616', card:'#222423', card2:'#2b2e2c', ink:'#ffffff', mut:'#b4bdba', line:'#363a38', grid:'#363a38',
+    acc:'#c9b892', hdr:'#ffffff', num:'#ffffff', numD:'#cfdcd8', a2:'#c9b896', a3:'#c9b896', a2bg:'#2b2e2c', a3bg:'#2b2e2c', accBg:'#2b2e2c',
+    red:'#e8a0ab', grn:'#a5e3bd', amb:'#f0c674', s1:'#c9b892', s2:'#6fb3a4', sh:'none', sh2:'0 8px 28px rgba(0,0,0,.4)' })
 };
 function themeById(id){
   for(var i=0;i<THEMES.length;i++) if(THEMES[i].id===id) return THEMES[i];

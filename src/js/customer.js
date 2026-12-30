@@ -55,7 +55,7 @@ function scrCust1(){
    + '<button class="btn g" data-n="'+esc(n)+'" onclick="custRename(this.getAttribute(\'data-n\'))">'
    +   svg('edit')+'تعديل الاسم</button>'
    + '<button class="btn g" style="color:var(--red)" data-n="'+esc(n)+'" onclick="custDel(this.getAttribute(\'data-n\'))">'
-   +   svg('out')+'حذف الزبون</button>'
+   +   svg('del')+'حذف الزبون</button>'
    + '</div>';
   var addr=str((cr&&cr.address)||(m&&m.address)).trim();
   if(addr) h+='<div class="prange" style="margin:6px 2px 0">'+esc(addr)+'</div>';

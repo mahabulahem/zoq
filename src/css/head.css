@@ -1,0 +1,92 @@
+/* ═══ رأس الصفحة الأخضر، الفترة، والتفاصيل المطوية ═══ */
+:root{--onNav:color-mix(in srgb,var(--navInk) 9%,var(--nav));--navLab:color-mix(in srgb,var(--navInk) 82%,var(--nav))}
+.gh{color:var(--navInk)}
+.ghn{display:grid;justify-items:center;width:100%;padding:6px 0 0;border:0;background:none;color:inherit;text-align:center;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.ghn:disabled,.gfc button:disabled{cursor:default;opacity:1}
+.ghn:not(:disabled):active,.gfc button:not(:disabled):active{transform:scale(.98)}
+.ghn small{font-size:16px;font-weight:600;color:var(--navLab)}
+.ghn strong{font-size:min(54px,13.6vw);line-height:1.2;font-weight:750;letter-spacing:-.03em;direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ghn strong.lng{font-size:min(42px,10.4vw)}
+.ghn span{font-size:13.5px}
+.gfc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--bg);color:var(--ink);border-radius:18px;box-shadow:0 6px 22px color-mix(in srgb,var(--nav) 18%,transparent);padding:4px}
+.gfc button{display:grid;padding:10px 12px;border:0;background:none;color:inherit;text-align:start;cursor:pointer;min-width:0;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.gfc button+button{border-inline-start:1px solid var(--line)}
+.gfc small{font-size:13px;color:var(--mut)}
+.gfc b{font-size:clamp(15px,4.8vw,19px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.gfc i{font-style:normal;font-size:12px;font-weight:600;color:var(--mut)}
+.gfc .neg b{color:var(--red)}.gfc .pos b{color:var(--grn)}
+.gfc:empty{display:none}
+/* الفترة: خمسة أزرار، ثم السابق والتالي */
+.per{margin-bottom:12px}
+.perk{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--card)}
+.perk button{flex:1;min-height:38px;padding:0 2px;border:0;border-radius:9px;background:none;color:var(--mut);font-size:14px;font-weight:600;cursor:pointer;transition:background .18s ease,color .18s ease,transform .16s cubic-bezier(.23,1,.32,1)}
+.perk button[aria-pressed=true]{background:var(--nav);color:var(--navInk)}
+.perk button:active,.perm button:active,.perq button:active{transform:scale(.95)}
+.perm{display:flex;align-items:center;justify-content:center;gap:10px;padding-top:4px}
+.perm b{min-width:152px;text-align:center;font-size:15.5px;font-weight:650}
+.perm button{display:grid;place-items:center;width:44px;height:40px;border:0;background:none;color:inherit;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.perm button:disabled{opacity:.25;cursor:default}
+.perm svg{width:20px;height:20px}
+.perq{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.perq button{flex:1 0 auto;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:none;color:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.perq button[aria-pressed=true]{background:var(--nav);color:var(--navInk);border-color:transparent}
+.per .prange{margin:8px 2px 0;text-align:center}
+/* على الأخضر */
+.gh .perk{background:var(--onNav)}
+.gh .perk button{color:var(--navInk)}
+.gh .perk button[aria-pressed=true],.gh .perq button[aria-pressed=true]{background:var(--navInk);color:var(--nav)}
+.gh .perq button{border-color:color-mix(in srgb,var(--navInk) 30%,var(--nav))}
+.gh .prange{color:var(--navInk)}
+.gh .per:last-child{margin-bottom:0}
+.gh .cust2 label{background:var(--navInk);color:var(--nav);border-color:transparent}.gh .cust2 input{color:var(--nav);color-scheme:light}
+.gh .seg{background:var(--onNav);border-color:transparent;margin-bottom:8px}
+.gh .seg button{color:var(--navInk)}
+.gh .seg button.on{background:var(--navInk);color:var(--nav);box-shadow:none}
+.gh .seg button.on svg{color:inherit}
+.gh .bseg{margin-bottom:8px}
+.gh .bsg{min-height:44px;background:var(--onNav);border-color:transparent;box-shadow:none}
+.gh .bsg .bst,.gh .bsg .bsi{color:var(--navInk);background:none}
+.gh .bsg .bst{grid-row:1/3;align-self:center}
+.gh .bss{display:none}
+.gh .bsg.on{background:var(--navInk);border-color:transparent}
+.gh .bsg.on :is(.bst,.bsi){color:var(--nav);background:none}
+/* الهاتف: الرأس والشريط العلوي سطح واحد، والبطاقة نصفها فوق الأخضر */
+@media(max-width:820px){
+  .gh{margin-inline:calc(-6px - env(safe-area-inset-right)) calc(-6px - env(safe-area-inset-left));padding:4px 18px 18px;background:var(--nav)}
+  .ghw:has(.gfc) .gh{padding-bottom:50px}
+  .gfc{position:relative;margin:-36px 10px 0}
+  .ghw{margin-bottom:16px}
+  main:has(>.ghw:first-child){padding-top:0}
+  #app:has(main>.ghw:first-child) #top{border-radius:0;box-shadow:none}
+  main>.ghw:not(:first-child) .gh{border-radius:22px;margin-inline:0}
+}
+@media(min-width:821px){
+  .ghw{display:grid;gap:18px;margin-bottom:18px}
+  .ghw:has(.gfc){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .gh{display:flex;flex-direction:column;padding:18px 24px 22px;border-radius:22px;background:var(--nav)}
+  .ghn{margin:auto;padding:12px 0 6px}
+  .ghn strong{font-size:clamp(44px,5.3vw,76px)}.ghn strong.lng{font-size:clamp(34px,3.900vw,56px)}.ghn small{font-size:18px}
+  .gfc{grid-template-columns:1fr;gap:12px;padding:0;background:none;box-shadow:none}
+  .gfc button{align-content:center;padding:18px 22px;border-radius:18px;background:var(--card)}
+  .gfc button+button{border:0}
+  .gh .bseg{grid-template-columns:1fr 1fr!important}
+  .gfc small{font-size:14.5px}.gfc b{font-size:25px}.gfc i{font-size:14px}
+  .per:not(.gh .per){display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  .per:not(.gh .per) .perk{flex:0 0 400px}
+}
+/* التفاصيل */
+.fold{margin:12px 0;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.fold summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;font-size:14.5px;font-weight:650;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary span{margin-inline-start:auto;color:var(--mut);font-size:13px;font-weight:500}
+.fold summary svg{width:16px;height:16px;color:var(--mut);transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.fold summary>svg:first-child{margin-inline-start:auto}
+.fold[open] summary svg{transform:rotate(-90deg)}
+.fold>div{padding:2px 12px 12px}
+.fold[open]>div{animation:foldIn .24s cubic-bezier(.23,1,.32,1)}
+@keyframes foldIn{from{opacity:0;transform:translateY(-6px)}}
+.tbtn svg{width:20px;height:20px}
+.lmark svg{width:32px;height:32px;color:#fff}
+.per .cust2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.per .cust2 label{padding:7px 9px;min-width:0}
+.per .cust2 input{width:100%;font-size:13px}

@@ -7,9 +7,9 @@ var EZX=[
   ['e:owe','ماذا علينا','debt','ezowe',{ see:'cust' }],
   ['e:ws','عند الورشات','truck','ezws',{ see:'pack' }],
   ['e:dates','مواعيد ومهام','task','ezdates',{ see:'notes' }],
-  ['e:price','حساب سعر البيع','cost','ezprice',{ see:'cost' }],
+  ['e:price','حساب سعر البيع','tag','ezprice',{ see:'cost' }],
   ['e:count','عدّ النقود','cash','ezcount'],
-  ['e:calc','آلة حاسبة','sum','ezcalc']
+  ['e:calc','آلة حاسبة','cost','ezcalc']
 ];
 EZX.forEach(function(x){ EZV[x[0]]=x[3]; });
 EZV['e:tools']='eztools';

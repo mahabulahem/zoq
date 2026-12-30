@@ -1,38 +1,138 @@
-/* ═══ هوية ذوق: أخضر #002623، المحتوى أبيض والعناوين #988561 ═══
-   @surfaces يستبدلها make.js بكل ما خلفيته var(--card)، فتأخذ أي بطاقة جديدة ألوانها وحدها */
-[data-duo]:not([data-duo=""]) :where(@surfaces){--ink:#fff;--mut:#c6d3cf;--acc:#988561;--nav:#988561;--navInk:#002623;--tl:#988561;--num:#fff;--numD:#cfdcd8;--hdr:#988561;
-  --a2:#c9b896;--a3:#c9b896;--red:#e8a0ab;--grn:#a5e3bd;--amb:#f0c674;color-scheme:dark}
-:where([data-duo]:not([data-duo=""])) :where(@surfaces),:where([data-duo]:not([data-duo=""])) :is(button,input,select,textarea):where(@surfaces){color:var(--ink)}
-[data-duo]:not([data-duo=""]){
-  & #find{background:var(--card)}
-  & .hero{background:#002623;color:#fff;box-shadow:inset 0 0 0 1px #1f4a45,var(--sh2)}
-  & :is(#top h1,.hero .lab,.hero .dk,.hero .split .k,.kpi .l,.card h3,#modal h3,#modal label,.fld label,.fgr h3,.pkg,.slogo+*){color:#988561;opacity:1}
-  & .sec h2{color:#988561}
-  & .qk i{background:#988561;color:#002623}
+/* ═══ هوية ذوق، التصميم «الأخضر»: رأس أخضر #002623، صفحة بيضاء أو سوداء، قوائم بلا صناديق ═══ */
+:root:is([data-duo=light],[data-duo=dark]){
+  --onNav:#0f3a36;--navLab:#c9b892;
+  & ::placeholder{color:var(--mut);opacity:1}
+  /* الشريط العلوي أبيض، ويصير أخضر عندما يليه الرأس الأخضر */
+  & #top{border-radius:0;box-shadow:inset 0 var(--sat) var(--nav);background:var(--bg);color:var(--ink)}
+  & #top h1{font-size:24px;font-weight:700}
+  & .tbtn:not(.undo){background:var(--card);color:var(--acc)}
+  & .tbtn.on{background:var(--nav);color:#fff}
+  & .kpi,& .card,& .bsg,& .fold,& .search input,& .qk button,& .cp,& .bkb,& .ratebar,& .tl{box-shadow:none}
+  & .kpi,& .fold,& .tl{border-color:transparent}
+  & .hero{background:var(--nav);color:#fff;box-shadow:none}
+  & :is(.hero .lab,.hero .dk,.hero .split .k){color:var(--navLab);opacity:1}
+  & .sec{margin:20px 2px 4px}
+  & .sec h2{font-size:17px}
+  & .sec .si{display:none}
+  & .cfgg h2{color:var(--ink);font-size:16px}
+  & :is(.seg,.sgm){background:var(--card);border-color:transparent}
+  & #modal :is(.seg,.sgm){background:var(--card2)}
+  & :is(.seg,.sgm) button.on{background:var(--nav);color:#fff}
+  & .bsg.on{background:var(--nav);border-color:var(--nav)}
+  & .bsg.on :is(.bst,.bss,.bsi){color:#fff;background:none}
+  & .bss{color:var(--mut)}
+  & .r.dim{opacity:.82}
+  & .gh :is(.seg,.bsg){background:var(--onNav);border-color:transparent}
+  & .gh .seg button.on,& .gh .bsg.on{background:var(--navInk);color:var(--nav);box-shadow:none}
+  & .gh .seg button.on svg{color:inherit}
+  & .gh .bsg .bsi{color:var(--navLab)}
+  & .gh .bsg.on :is(.bst,.bsi){color:var(--nav)}
+  & .btn:not(.g),& .bkb.on{background:var(--nav);color:#fff}
+  & .kpi .ki,& .chip,& .tli,& .bsi{color:#988561}
+  & .tl{overflow:hidden}
+  /* الاختصارات: مربع أخضر والاسم تحته */
+  & .qk button{padding:4px 0;border:0;background:none;gap:7px;font-size:12.5px;font-weight:600}
+  & .qk i{width:50px;height:50px;border-radius:17px;background:var(--nav);color:#fff}
+  & .qk svg{width:23px;height:23px}
+  & .qk .ed i{background:var(--card);color:var(--acc)}
+  /* نصف الدائرة والدولاب والبحث */
   & .sl.y .base,& .dw.y .base{fill:#002623}
   & .sl.b .base,& .dw.b .base{fill:#011a18}
   & :is(.sl,.dw) .base{stroke:#988561;stroke-opacity:.5}
   & :is(.sl,.dw){color:#fff}
   & :is(.sl:is(.on,.hit,:active,:focus-visible),.dw:is(.hit,:active,:focus-visible)) .base{fill:#988561}
   & :is(.sl:is(.on,.hit,:active,:focus-visible),.dw:is(.hit,:active,:focus-visible)){color:#002623}
-  & .hub{color:#988561}
+  & .hub{color:#c9b892}
+  & .hub>circle,& .dhub .core{fill:#002623}
   & .dhub .x{stroke:#fff}
-  & .fk{background:#0a3a36;color:#fff;box-shadow:inset 0 0 0 1px #1f4a45}
-  & .fk.b{background:#011a18}
-  & .fk svg{color:#988561}
+  & .fk{background:#002623;color:#fff}
+  & .fk.b{background:#0f3a36}
+  & .fk svg{color:#c9b892}
   & #dtab i{background:#002623}
-}
-/* عناوين الأقسام على الصفحة البيضاء داخل شريط أخضر لتبقى مقروءة */
-[data-duo=light] main .sec{background:#002623;border-radius:13px;padding:8px 12px;--mut:#c6d3cf;--acc:#988561;--ink:#fff;color:#fff}
-[data-duo=light] main .sec a{color:#fff}
-[data-duo]:not([data-duo=""]){
-  & #bnav{background:#002623}
   & .pk.on span{color:inherit!important}
+  & .tbtn.undo b{background:#4a151e;color:#fff}
+  & .ezb.no{background:#4a151e;color:#fff;border-color:#7d3240}
 }
-[data-duo]:not([data-duo=""]) :is([style*="background:var(--card"],[style*="background: var(--card"]){color:var(--ink)}
-
-/* الأحمر #4a151e: نصّ على الأبيض، وعلى الأخضر خلفية بخط أبيض ليُقرأ */
-[data-duo]:not([data-duo=""]) :is(.r .a.out,.kpi.neg .v,.ezitem .out,.mtag.out,.al-v.bad,.al-v.hot,.chip.bad,.chip.hot,.tbtn.undo b){background:#4a151e;color:#fff;box-shadow:inset 0 0 0 1px #7d3240}
-[data-duo]:not([data-duo=""]) :is(.r .a.out,.ezitem .out,.al-v.bad,.al-v.hot){padding:2px 9px;border-radius:9px}
-[data-duo]:not([data-duo=""]) .kpi.neg .v{width:fit-content;padding:0 9px;margin-inline-start:-3px;border-radius:9px}
-[data-duo]:not([data-duo=""]) .ezb.no{background:#4a151e;color:#fff;border-color:#7d3240}
+:root[data-duo=dark]{
+  & :is(.btn:not(.g),.qk i,.sgm button.on,.seg button.on,.perk button[aria-pressed=true],.bsg.on,.fk){box-shadow:inset 0 0 0 1px #1f4a45}
+  & .gfc{background:var(--card)}
+}
+/* القوائم مسطّحة: خطوط رفيعة بلا صندوق. الشكلان البلّوري والثلاثي يبقيان بصناديقهما */
+:root:is([data-duo=light],[data-duo=dark]) body:not(.sk-glass,.sk-3d){
+  & main .card:has(>.rows){background:none;border:0;border-radius:0;overflow:visible}
+  & main .card:has(>.rows) .r{padding:10px 2px}
+  & main .card:has(>.rows) .chip{background:none}
+  & main .card:has(>.rows) .chip svg{width:21px;height:21px}
+  & main .card:has(>.rows) .r:last-child{border-bottom:1px solid var(--line)}
+  & main .swx,& main .swr,& main .swx .r{background:var(--bg)}
+  & main .card:not(:has(>.rows)){border-color:transparent}
+  & main .r .lnk,& main .r .m .swx{background:none}
+  & main .r .t{font-size:15px}
+  & main .r .s{font-size:12.5px}
+  & main .r .a{font-size:15px}
+  /* الإعدادات والمزيد: مجموعات رمادية */
+  & main .cfgg .card{background:var(--card);border-radius:14px;overflow:hidden}
+  & main .cfgg .card .r{padding:10px 14px;border-top:1px solid var(--bg);border-bottom:0}
+  & main .cfgg .chip{color:var(--acc)}
+}
+/* الشريط السفلي أبيض بعرض الشاشة */
+:root:is([data-duo=light],[data-duo=dark]) body:not(.sk-glass,.sk-3d) #bnav{left:0;right:0;bottom:0;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--bg);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+  padding:6px 8px calc(6px + var(--sab))}
+:root:is([data-duo=light],[data-duo=dark]) #bnav{
+  & button{padding:6px 2px}
+  & svg{width:23px;height:23px}
+  & button.on{background:none;font-weight:750}
+  & button.add{flex:0 0 50px;height:50px;margin:0 6px;border-radius:16px;box-shadow:none;color:#fff;align-self:center}
+}
+@media(max-width:820px){
+  :root:is([data-duo=light],[data-duo=dark]) #app:has(main>.ghw:first-child) #top{background:var(--nav);color:#fff}
+  :root:is([data-duo=light],[data-duo=dark]) #app:has(main>.ghw:first-child) .tbtn:not(.undo){background:none;color:#fff}
+  :root:is([data-duo=light],[data-duo=dark]) .qk{grid-template-columns:repeat(4,1fr);gap:12px 4px;margin:18px 0}
+}
+/* ═══ الكمبيوتر: شريط جانبي أخضر ═══ */
+@media(min-width:821px){
+  :root:is([data-duo=light],[data-duo=dark]){
+    & #side{background:#002623;color:#fff;border:0}
+    & #side svg{color:#c9b892}
+    & #side .sfind{background:#0f3a36;color:#fff}
+    & #side .sadd{background:#fff;color:#002623}
+    & #side .sadd svg{color:inherit}
+    & .slist hr{background:#1f4a45}
+    & .slist{scrollbar-color:#1f4a45 transparent}
+    & #side .slist button:hover{background:#0a302c}
+    & #side .slist button.on{background:#0f3a36;color:#fff}
+    & #side button:focus-visible{outline-color:#c9b892}
+    & .qk button{padding:6px;border-radius:14px}
+    & .qk i{width:40px;height:40px;border-radius:13px}
+    & .qk svg{width:20px;height:20px}
+  }
+}
+/* ═══ الوضع السهل: الصفحة كلها خضراء ═══ */
+:root:is([data-duo=light],[data-duo=dark]) body.ez{
+  --bg:#002623;--card:#0f3a36;--card2:#0a302c;--ink:#fff;--mut:#c6d3cf;--line:#1f4a45;--acc:#c9b892;--hdr:#fff;--num:#fff;--numD:#cfdcd8;--grid:#1f4a45;
+  --a2:#c9b896;--a3:#c9b896;--a2bg:#0a302c;--a3bg:#0a302c;--accBg:#0a302c;--red:#f0b3bc;--grn:#a5e3bd;--amb:#f0c674;--s1:#c9b892;--s2:#6fb3a4;--nav:#988561;--navInk:#fff;--onNav:#0f3a36;color-scheme:dark;
+  background:#002623;color:#fff;
+  & #top{background:#002623;color:#fff}
+  & #app:has(main>.ghw:first-child) #top,& .gh,& .hero{background:#002623}
+  & .hero{background:#0f3a36}
+  & .tbtn:not(.undo){background:#0f3a36;color:#fff}
+  & #bnav{background:#002623;border-color:#1f4a45}
+  & #bnav button.on{color:#c9b892}
+  & .gfc{box-shadow:none;background:#0f3a36}
+  & :is(.btn:not(.g),.bkb.on){background:#988561}
+  & .kpi .ki,& .chip{color:#c9b892}
+  & .gh :is(.perk button,.seg button,.bsg,.perq button):is([aria-pressed=true],.on){background:#fff;color:#002623}
+  & .gh .bsg.on :is(.bst,.bsi){color:#002623}
+  & .ezb,& .ezn button{border-color:transparent}
+  & .ezb i{background:none;color:#c9b892}
+  & .ezb svg{width:32px;height:32px}
+  & .ezb.star{background:#988561;color:#fff}
+  & .ezb.star i{color:#fff}
+  & .ezb.wht:not(.star){background:#fff;color:#002623}
+  & .ezb.wht:not(.star) i{color:#002623}
+  & .ezb.wht:not(.star) small{color:#5c6b68}
+  & .ezn small{color:#c9b892}
+}
+.ezhi{padding:2px 4px}
+.ezhi h1{margin:0;font-size:28px;line-height:1.3}
+.ezhi p{margin:0;font-size:16.5px;color:var(--mut)}

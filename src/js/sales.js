@@ -1,7 +1,7 @@
 /* ═════════════════ المبيعات ═════════════════ */
 function scrSal(){
   var R=periodRange(PERIOD);
-  var h=periodBar()+baseBar()+searchBar('ابحث عن زبون أو نوع…',false);
+  var h='';
   if(ST.ordSsId) h+='<div style="margin-bottom:10px"><button class="btn" style="width:100%" onclick="openOrdImport()">\u2b07 استيراد بيعات من برنامج الطلبيات</button></div>';
   var L=ST.sales.filter(function(s){ return inRx(s,R) && match(s,['customer','item','id']); })
                 .sort(function(a,b){ return Number(b.id)-Number(a.id); });
@@ -15,18 +15,18 @@ function scrSal(){
     t.lft+=(c.lft||0); t.rem+=(c.rem||0); t.doz+=(c.doz||0); t.dl+=c.dl; });
   t.prf=r2(t.prf);
   var tmg = t.prfV>0 ? Math.round(t.prf/t.prfV*100) : null;
-  h+='<div class="grid">'
-   + kpiT('salN','عدد البيعات', L.length,null,'sal')
-   + kpiT('dlvV','قيمة المسلّم',usd(t.dv),null,'truck')
+  h=ghead({ top:periodBar(), l:'قيمة المبيعات المسلّمة', v:usd(t.dv), k:'dlvV', s:L.length+' بيعة · '+qty(t.dl)+' دزينة', f:[
+      ['المقبوض منها', usd(r2(t.got)), 'pay'], ['الباقي على الزبائن', usd(t.lft), 'dues', t.lft>0?'neg':'']] })
+   + searchBar('ابحث عن زبون أو نوع…',false)+h;
+  var x=baseBar()+'<div class="grid">'
    + kpiT('profit','الربح',usd(t.prf), t.prf>=0?'pos':'neg','chart')
    + kpiT('marg','هامش الربح', (tmg==null?'—':tmg+'٪'),
           (tmg==null?'':(tmg>=15?'pos':(tmg>=0?'amb':'neg'))),'chart')
-   + kpiT('dues','الباقي',usd(t.lft), t.lft>0?'neg':'','debt')
    + kpiT('remQ','باقي للتسليم', qty(t.rem)+' دزينة', t.rem>0?'amb':'','box')
    + kpiT('agrV','المتفق عليه',usd(t.agr),null,'obl')
    + '</div>';
   if(t.estN||t.bareN){
-    h+='<div class="card note" style="border-right:3px solid var(--amb)">'
+    x+='<div class="card note" style="border-right:3px solid var(--amb)">'
      + '<div style="font-weight:800;margin-bottom:4px">كلفة ناقصة ببعض البيعات</div>'
      + '<div style="font-size:13px;line-height:1.9">'
      + (t.estN?('<b>'+t.estN+' بيعة</b> لم تُكتب كلفة دزينتها — حسبتُ ربحها '
@@ -36,6 +36,7 @@ function scrSal(){
      + '<span style="opacity:.8">لتصحيح الرقم: افتح البيعة ← تعديل ← اكتب كلفة الدزينة.</span>'
      + '</div></div>';
   }
+  h+=fold('sal','التفاصيل','الربح '+usd(t.prf),x);
   h+=sec('البيعات', L.length+' سجل',null,null,'sal');
   if(!L.length) return h+'<div class="card"><div class="empty">لا يوجد بيعات مطابقة</div></div>';
   h+='<div class="card"><div class="rows">'+L.map(function(s){
@@ -74,10 +75,10 @@ function scrCust(){
     ['mpay','wallet','دفعات الموردين', nMp+' دفعة'],
     ['pri','debt','ذمم خارجية', nPri+' ذمة']
   ]);
-  if(sub==='led') return h+periodBar('الأرصدة تراكمية')+searchBar('ابحث عن زبون…',false)+ledBlock();
-  if(sub==='mpay') return h + periodBar() + baseBar()
+  if(sub==='led') return ledBlock(h);
+  if(sub==='mpay') return ghead({ top:h+periodBar() }) + baseBar()
     + searchBar('ابحث عن مورّد…',false) + mpayBlock();
-  return h + periodBar() + baseBar() + searchBar('ابحث عن زبون…',false) + listBlock(sub);
+  return ghead({ top:h+periodBar() }) + baseBar() + searchBar('ابحث عن زبون…',false) + listBlock(sub);
 }
 /* ══════════ دفعات الموردين — كلها بمكان واحد ══════════ */
 function mpayBlock(){
@@ -142,18 +143,16 @@ function mpayBlock(){
      + '<div class="s">'+(str(x.cur)==='ل.س'?'بالسوري':'بالدولار')+'</div></div></button>';
   }).join('')+'</div></div>';
 }
-function ledBlock(){
+function ledBlock(top){
   var R=periodRange(PERIOD);
   var L=ledger(R).filter(function(r){ return !QUERY || match({n:r.name},['n']); });
   var t=L.reduce(function(a,r){ a.pri+=r.pri; a.agrQ+=r.agrQ; a.dlvQ+=r.dlvQ;
     a.dlvV+=r.dlvV; a.paid+=r.paid; a.remQ+=r.remQ; a.left+=r.left; return a; },
     {pri:0,agrQ:0,dlvQ:0,dlvV:0,paid:0,remQ:0,left:0});
-  var h='<div class="grid">'
-    + kpiT('dues','مجموع ديون الزبائن',usd(t.left), t.left>0?'neg':'','debt')
-    + kpiT('remQ','باقي للتسليم', qty(t.remQ)+' دزينة', t.remQ>0?'amb':'','box')
-    + kpiT('pay','المقبوض بالفترة',usd(t.paid),null,'cash')
-    + kpiT('custN','عدد الزبائن', L.length,null,'cust')
-    + '</div>' + sec('سجل الزباين',null,null,null,'cust');
+  var h=ghead({ top:top+periodBar(), l:'مجموع ديون الزبائن', v:usd(t.left), k:'dues', s:L.length+' زبون', f:[
+      ['المقبوض بالفترة', usd(t.paid), 'pay'], ['باقي للتسليم', qty(t.remQ)+' <i>دزينة</i>', 'remQ']] })
+    + searchBar('ابحث عن زبون…',false)
+    + sec('سجل الزباين',null,null,null,'cust');
   if(!L.length) return h+'<div class="card"><div class="empty">لا يوجد زبائن مطابقين</div></div>';
   h+='<div class="card"><div class="rows">'+L.map(function(r){
     var bits=[];

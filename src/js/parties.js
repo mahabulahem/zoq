@@ -441,6 +441,12 @@ function periodRange(p){
   }
   if(p==='cur')  return {from:ymd(new Date(y,m,1)),     to:ymd(n)};
   if(p==='prev') return {from:ymd(new Date(y,m-1,1)),   to:ymd(new Date(y,m,0))};
+  if(p.charAt(1)===':'){
+    var v=p.slice(2), q=v.split('-').map(Number);
+    if(p[0]==='d') return {from:v, to:v};
+    if(p[0]==='m') return {from:v+'-01', to:ymd(new Date(q[0],q[1],0))};
+    if(p[0]==='y') return {from:v+'-01-01', to:v+'-12-31'};
+  }
   if(p==='m3')   return {from:ymd(new Date(y,m-2,1)),   to:ymd(n)};
   if(p==='m6')   return {from:ymd(new Date(y,m-5,1)),   to:ymd(n)};
   if(p==='y1')   return {from:ymd(new Date(y-1,m+1,1)), to:ymd(n)};
