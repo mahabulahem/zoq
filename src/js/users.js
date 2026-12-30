@@ -154,6 +154,11 @@ function usrForm(){
    +   'placeholder="مثلاً: المحاسب، أبو خالد"></div>'
    + '<div class="fld"><label>البريد الإلكتروني *</label>'
    +   '<input type="email" dir="ltr" autocomplete="off" value="'+esc(u.pin||u.curPin)+'" oninput="USRF.pin=this.value"></div>'
+   + (ST.me&&ST.me.owner
+     ? '<div class="fld"><label for="usrPw">'+(u.isNew?'كلمة المرور':'كلمة مرور جديدة')+'</label><div class="pwr">'
+       + '<input id="usrPw" type="'+(USRSHOW?'text':'password')+'" dir="ltr" autocomplete="new-password" placeholder="10 أحرف على الأقل" value="'+esc(u.pw||'')+'" oninput="USRF.pw=this.value">'
+       + '<button type="button" class="bkb" onclick="USRSHOW=USRSHOW?0:1;render()">'+(USRSHOW?'إخفاء':'إظهار')+'</button></div></div>'
+     : '')
    + '<div class="fld"><label>الصلاحية</label>'
    +   ROLES.map(function(r){
          return '<button type="button" class="pk'+(u.role===r[0]?' on':'')+'" '
@@ -228,6 +233,8 @@ function usrSave(){
   var pin=str(u.pin).trim();
   if(!pin) pin=str(u.curPin).trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pin)){ toast('اكتب بريداً إلكترونياً صحيحاً'); return; }
+  var pw=str(u.pw);
+  if(pw&&pw.length<10){ toast('كلمة المرور: 10 أحرف على الأقل'); return; }
   var pages=PAGEB.filter(function(p){ return u.pages[p[0]]; }).map(function(p){ return p[0]; });
   if(u.noCfg)   pages.push('-cfg');
   if(u.noTools) pages.push('-tools');
@@ -236,7 +243,12 @@ function usrSave(){
             keep:u.keep?'إيه':'لأ' };
   if(pin) rec.pin=pin;
   busy(true);
-  srv('mutate',['usr', u.isNew?'add':'update', u.isNew?rec:Object.assign({id:u.id},rec)], function(){ busy(false); USRF=null; reload(); toast('حُفظ الحساب'); }, function(e){ busy(false); fail(e); });
+  srv('mutate',['usr', u.isNew?'add':'update', u.isNew?rec:Object.assign({id:u.id},rec)], function(){
+    var end=function(m){ busy(false); USRF=null; USRSHOW=0; reload(m); };
+    if(!pw){ end('حُفظ الحساب'); return; }
+    ZQ.setPw(pin,pw).then(function(){ end('حُفظ الحساب وكلمة المرور ✓'); },
+      function(e){ end('حُفظ الحساب، ولم تُحفظ كلمة المرور: '+(/Failed to fetch|HTTP/.test(e.message)?'تعذّر الاتصال':e.message.replace(/^NOPERM:/,''))); });
+  }, function(e){ busy(false); fail(e); });
 }
 
 function usrDel(){

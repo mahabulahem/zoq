@@ -156,6 +156,8 @@ window.ZQ={
   enter:session,
   logout:function(){ var t=S&&S.at; keep(null); if(t) http('/auth/v1/logout?scope=local',{},t).catch(function(){}); },
   password:function(cur,pw){ return http('/auth/v1/token?grant_type=password',{ email:S.email, password:cur }).then(function(j){ session(j); return http('/auth/v1/user',{ password:pw },S.at,'PUT'); }); },
+  /* كلمة مرور حساب آخر: الخادم يقبلها من المدير فقط */
+  setPw:function(mail,pw){ return token().then(function(t){ return http('/functions/v1/member-password',{ email:mail, password:pw },t); }); },
   importAll:function(d){ return rpc('zq_import',{ d:d }); },
   syncInfo:function(){ return rpc('zq_sync_info'); }, syncSet:function(h){ return rpc('zq_sync_set',{ h:h }); },
   backup:function(id){ return rpc('zq_backup_get',{ b:id }); }

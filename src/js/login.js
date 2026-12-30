@@ -96,7 +96,7 @@ function logout(){
   ZQ.logout(); ST=null; $('app').style.display='none';
   loginBox(1,'سجّل الدخول ببريدك وكلمة المرور');
 }
-function reload(){
+function reload(msg){
   if(Q.length||SENDING){ toast('انتظر حتى تنتهي عمليات الحفظ'); return; }
   if(RELOADING) return; RELOADING=1;
   /* أيقونة التحديث بتدور — والبيانات بتنجاب بسرعة بلا ما نستنّى إعادة بناء صفحات الشيت */
@@ -104,7 +104,7 @@ function reload(){
   setSyncTxt('جارٍ التحديث');
   function done(){ RELOADING=0; for(var i=0;i<bt.length;i++) bt[i].classList.remove('spin'); }
   srv('freshState',[], function(j){
-      done(); ST=JSON.parse(j); render(); setSync(); toast('تم التحديث ✓');
+      done(); ST=JSON.parse(j); render(); setSync(); toast(msg||'تم التحديث ✓');
     }, function(e){ done(); setSync(); fail(e); });
 }
 var RELOADING=0;

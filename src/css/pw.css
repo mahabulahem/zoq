@@ -1,0 +1,3 @@
+.pwr{display:flex;gap:8px;align-items:stretch}
+.pwr input{flex:1;min-width:0}
+.pwr button{flex-shrink:0;min-width:72px}
