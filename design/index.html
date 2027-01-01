@@ -317,6 +317,31 @@ dialog{overscroll-behavior:contain;animation-duration:.22s}#stage{overscroll-beh
 }
 @media(max-height:500px) and (min-width:560px) and (max-width:740px){[data-step="2"] aside{display:none}aside{width:176px}.steps b{width:30px;height:30px}}
 @media(max-width:389px){header h1 bdi{display:none!important}.hist svg.i{width:22px!important}.hist button{padding:0 9px!important}}
+
+/* ===== لا تداخل: كل عمود يمرّر داخله ولا يخرج فوق غيره ===== */
+.dx{width:42px;height:42px;flex:none;display:grid;place-items:center;padding:0;border-radius:50%;background:#f0ede6;color:var(--g)}.dx svg{width:22px;height:22px}dialog>.dx{float:left;position:sticky;top:0;z-index:4;margin:0;margin-right:12px}#viewDlg>.dx{background:rgba(255,255,255,.14);color:#fff}
+.tiles button{grid-template-columns:minmax(0,1fr)}.tiles canvas{max-width:100%;min-width:0;object-fit:cover}
+.cols div{flex-wrap:wrap}.cols{min-width:0}
+#opt{display:block}.og,.og[hidden]{border:0;padding:0}.og:not([hidden]){display:flex;gap:10px 22px}
+#dock{flex:none;background:#f5f3ee;border-radius:16px;padding:10px 12px 12px;min-width:0}#dbar{display:flex;align-items:center;gap:8px;margin-bottom:10px}#dtabs{flex:1;min-width:0;gap:6px}#dtabs button{padding:8px 13px;font-size:15px}#dock .dx{background:#fff;border:2px solid rgba(0,38,35,.18)}#zfav{padding:7px 12px;font-size:15px}#opt{max-height:30dvh;overflow:auto;padding:4px}#solid{padding:0}#dkO{align-self:flex-start;flex:none}
+#colDlg::backdrop{background:rgba(0,38,35,.28)}#colDlg .line{margin-bottom:4px}
+@media(min-width:721px) and (min-height:501px){
+ aside{justify-content:safe center;overflow:hidden auto;min-height:0;scrollbar-width:none}aside>*{flex-shrink:0}
+ #sock{width:100%;height:auto;max-height:max(150px,calc(100dvh - 430px))}
+ [data-step="5"] aside{flex-flow:row wrap;align-content:safe center;gap:8px}[data-step="5"] aside>:is(.types,#three,#cm,#long){flex:1 0 100%}[data-step="5"] .three canvas{max-height:max(140px,calc(100dvh - 455px));object-fit:contain}[data-step="5"] aside>.lnk,[data-step="5"] #spinB{width:auto;flex:0 1 auto;padding:8px 14px}[data-step="5"] #place4{flex:0 1 auto;flex-wrap:nowrap;justify-content:center}[data-step="5"] #place4 button{min-height:44px;padding:6px 12px}
+ #v3{overflow:hidden;gap:14px}#ztabs,#pgrp{flex:none}#tiles{flex:1 1 0;min-height:96px;max-height:none}
+ #v4{overflow:auto}
+ #colDlg{width:min(430px,46vw);margin:auto;margin-inline-start:18px;max-height:calc(100dvh - 24px)}
+}
+@media(min-width:721px) and (min-height:501px) and (max-height:780px){
+ [data-step] #spinB,[data-step] #see{font-size:15px}body:not([data-step="5"]) aside{flex-flow:row wrap;align-content:safe center}body:not([data-step="5"]) aside>:is(.types,#sock,#cm,#long){flex:1 0 100%}body:not([data-step="5"]) aside>#dimB{margin-inline:auto}body:not([data-step="5"]) aside>:is(#spinB,#see){flex:1 1 40%;width:auto;padding:6px 6px;gap:5px}
+ #sock{max-height:max(150px,calc(100dvh - 370px))}header{padding-block:9px}footer{padding-block:9px}footer button{padding-block:10px}.panel{padding:14px}#v3{gap:10px}.sw{width:44px;height:44px}#ztabs button{padding:8px 14px}#pgrp button{padding:5px 12px}
+ #yarns{gap:7px;margin:10px 0}#spec button{height:25px}#colDlg .full{margin-top:8px;padding:10px}
+}
+@media (max-width:559px),(max-width:720px) and (min-height:501px){#dock{margin-inline:-4px;padding:10px}#dbar{flex-wrap:wrap}#dtabs{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#dtabs button{flex:none;min-height:44px}#dbar{justify-content:space-between}#zfav{min-height:44px}#opt{max-height:none}dialog#colDlg{max-height:74dvh}#spec button{height:30px}}
+@media(max-height:500px) and (min-width:560px){#v3>*{flex-shrink:0}#opt{max-height:none}#patDlg[open]>.dx{display:none}#dtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#dtabs button{flex:none}#colDlg{margin:auto;margin-inline-start:18px;width:min(460px,60vw)}dialog>.dx{width:40px;height:40px}}
+@media(min-width:721px) and (max-width:819px) and (min-height:501px){#redo .t,.steps button.on span.t{display:none}.hist button{padding-inline:11px}header{gap:8px}}
+@media(min-width:721px) and (min-height:501px) and (max-height:640px){#v3{overflow:auto}#tiles{flex:1 0 96px}#opt{max-height:none}}
 </style>
 </head>
 <body data-step="1">
@@ -339,6 +364,7 @@ dialog{overscroll-behavior:contain;animation-duration:.22s}#stage{overscroll-beh
 <symbol id="patI" viewBox="0 0 24 24"><path d="M3 9l4.500-4L12 9l4.500-4L21 9M3 14l4.500-4 4.500 4 4.500-4 4.500 4M3 19l4.500-4 4.500 4 4.500-4 4.500 4"/></symbol>
 <symbol id="camI" viewBox="0 0 24 24"><path d="M3.500 7.500H8L9.500 5h5L16 7.500h4.500v12h-17z"/><circle cx="12" cy="13" r="3.500"/></symbol>
 <symbol id="yrnI" viewBox="0 0 24 24"><path d="M7 4h10M7 20h10M8.500 4v16M15.500 4v16M8.500 8l7-1.500M8.500 12l7-1.500M8.500 16l7-1.500"/></symbol>
+<symbol id="xI" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="favI" viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.200 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></symbol>
 <symbol id="libI" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="13.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.500"/><path d="M17 13.500v7M13.500 17h7"/></symbol>
 <symbol id="schI" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol>
@@ -409,10 +435,11 @@ dialog{overscroll-behavior:contain;animation-duration:.22s}#stage{overscroll-beh
 <div class="view" id="v3" hidden>
 <div class="seg" id="ztabs"><button data-y="band">المطاط</button><button data-y="leg">الساق</button><button data-y="foot">القدم</button><button data-y="trim">الكعب والأصابع</button></div>
 <div class="seg" id="pgrp"></div><div class="tiles" id="tiles"></div>
-<div id="opt"><div class="og"><strong>الألوان</strong><div class="cols" id="cols2"></div><div class="seg" id="ownb"><label id="nmL">الاسم <input id="pname" maxlength="30" autocomplete="off"></label><button id="edown">تعديل النقشة</button><button id="delown">حذف النقشة</button></div><button class="tool" id="zfav"><svg class="i"><use href="#favI"/></svg><span></span></button></div>
-<div class="og"><strong>الحجم والتكرار</strong><div class="seg" id="zz"><button data-v="1">دقيق</button><button data-v="2">كبير</button></div><span id="nL"><b id="nT"></b> <span class="stepper" data-f="rn"></span> <button class="tool" id="nA">كامل المنطقة</button></span><span id="vL">المسافة بين التكرارات <span class="stepper" data-f="rv"></span></span></div>
-<div class="og" id="ogP"><strong>المكان</strong><div class="seg" id="cuff"><button data-u="0">تحت المطاط</button><button data-u="1">على المطاط</button></div><div class="seg" id="twoL"><button id="two">تكرار أسفل الرسمة</button></div><span id="gapL">المسافة عن الرسمة <span class="stepper" data-f="gap" data-min="0" data-max="60"></span></span></div></div>
-<div class="cols" id="solid"></div>
+<section id="dock" aria-label="خيارات النقشة"><div id="dbar"><div class="seg" id="dtabs"><button data-dk="col">ألوان النقشة</button><button data-dk="rep">الحجم والتكرار</button><button data-dk="pos">المكان</button><button data-dk="cuf">لون المطاط</button></div><button class="tool" id="zfav"><svg class="i"><use href="#favI"/></svg><span></span></button><button id="dkX" class="dx" aria-label="إغلاق الخيارات"><svg class="i"><use href="#xI"/></svg></button></div>
+<div id="opt"><div class="og" data-g="col"><div class="cols" id="cols2"></div><div class="seg" id="ownb"><label id="nmL">الاسم <input id="pname" maxlength="30" autocomplete="off"></label><button id="edown">تعديل النقشة</button><button id="delown">حذف النقشة</button></div></div>
+<div class="og" data-g="rep"><div class="seg" id="zz"><button data-v="1">دقيق</button><button data-v="2">كبير</button></div><span id="nL"><b id="nT"></b> <span class="stepper" data-f="rn"></span> <button class="tool" id="nA">كامل المنطقة</button></span><span id="vL">المسافة بين التكرارات <span class="stepper" data-f="rv"></span></span></div>
+<div class="og" data-g="pos" id="ogP"><div class="seg" id="cuff"><button data-u="0">تحت المطاط</button><button data-u="1">على المطاط</button></div><div class="seg" id="twoL"><button id="two">تكرار أسفل الرسمة</button></div><span id="gapL">المسافة عن الرسمة <span class="stepper" data-f="gap" data-min="0" data-max="60"></span></span></div><div class="og" data-g="cuf"><div class="cols" id="solid"></div></div></div></section>
+<button class="tool go" id="dkO" hidden><svg class="i"><use href="#gearI"/></svg>الألوان والخيارات</button>
 </div>
 
 <div class="view" id="v4" hidden>
@@ -721,6 +748,7 @@ const activeOwn=()=>[...new Set(["band","leg","foot"].map(z=>S[z].p).filter(isOw
 function recolor(a,b){const m={...S.remap};for(const id of activeOwn()){const c=own(id);if(!c)continue;const t={...m[id]};for(const q of c.pal){const h=hex(q);if((t[h]||h)==hex(a))t[h]=hex(b)}m[id]=t}S.remap=m}
 const ZL={band:"إطار المطاط",leg:"نقشة الساق",foot:"نقشة القدم"};
 function setZone(k,v){snap(ZL[k]);if(isOwn(v.p)&&!activeOwn().includes(v.p)){const m={...S.remap};delete m[v.p];S.remap=m}S[k]={...S[k],...v};zoneColors();refresh();kick()}
+let dkt="col",dkOn=true;$("dkX").onclick=()=>{dkOn=false;decor()};$("dkO").onclick=()=>{dkOn=true;decor()};$$("#dtabs button").forEach(b=>b.onclick=()=>{dkt=b.dataset.dk;decor()});
 let zt="band";const pg={};
 // يرجع رقم اللون بالرسمة، ويضيفه إذا مو موجود (بيستبدل لون غير مستعمل إذا امتلأت الألوان)
 function addCol(c){let i=S.pal.findIndex(q=>hex(q)==hex(c));if(i>=0)return i;if(S.pal.length<16){S.pal=[...S.pal,c];return S.pal.length-1}
@@ -735,7 +763,7 @@ function thumb(p,zone){const cv=document.createElement("canvas"),x=cv.getContext
  return cv}
 function decor(){
  const solid=zt=="trim",z=S[zt];$$("#ztabs button").forEach(b=>{b.classList.toggle("on",b.dataset.y==zt);b.onclick=()=>{zt=b.dataset.y;decor()}});
- const t=$("tiles"),keepS=t.dataset.z==zt?t.scrollTop:0,keepL=t.dataset.z==zt?t.scrollLeft:0;t.dataset.z=zt;t.innerHTML="";t.hidden=$("pgrp").hidden=solid;$("opt").hidden=solid||!z.p;
+ const t=$("tiles"),keepS=t.dataset.z==zt?t.scrollTop:0,keepL=t.dataset.z==zt?t.scrollLeft:0;t.dataset.z=zt;t.innerHTML="";t.hidden=$("pgrp").hidden=solid;
  if(!solid){
   const zf=new Set(zfav(zt)),add=(p,el,name,fn,cls)=>{const b=document.createElement("button");b.className=(cls||"")+(z.p===p?" on":"")+(p&&p!==-1&&p!==-2&&zf.has(isOwn(p)?p:"p"+p)?" fv":"");b.append(el,name);b.onclick=fn;t.append(b)},ic=h=>{const i=document.createElement("i");i.innerHTML=h;return i};
   add(0,ic(""),"بدون",()=>{if(z.p)setZone(zt,{p:0})});
@@ -750,10 +778,10 @@ function decor(){
   if(o){const w=own(z.p),g=document.createElement("div");g.append("ألوان النقشة");w.pal.forEach((q,j)=>{const now=S.remap[w.id]?.[hex(q)]||hex(q),b=dot(rgb(now),false,()=>pick(h=>{snap("لون النقشة");S.remap={...S.remap,[w.id]:{...S.remap[w.id],[hex(q)]:h}};if(addCol(rgb(h))<0){past.pop();hist()}zoneColors();refresh();kick()},now),"تغيير لون "+(j+1));g.append(b)});c.append(g)}
   $$("#zz button").forEach(b=>{b.classList.toggle("on",+b.dataset.v==z.z);b.onclick=()=>{if(S[zt].z!=+b.dataset.v)setZone(zt,{z:+b.dataset.v})}});
  }
- const bd=zt=="band";$("ogP").hidden=!bd;$("nL").hidden=$("vL").hidden=solid||!z.p;if(!solid&&z.p){$("nT").textContent=bd?"عدد التكرارات عموديًا":"عدد الصفوف عموديًا";$("nA").hidden=bd;$("nA").classList.toggle("on",!z.n);$("nA").onclick=()=>{if(z.n)setZone(zt,{n:0})};$$("#nL .stepper,#vL .stepper").forEach(s=>s.show())}$("gapL").hidden=!bd||(S.band.cuff&&!S.band.two);$("two").classList.toggle("on",S.band.two);$("two").onclick=()=>setZone("band",{two:!S.band.two});
+ const bd=zt=="band";{const av=solid?["cuf"]:[...(z.p?["col","rep"]:[]),...(z.p&&bd?["pos"]:[]),...(bd?["cuf"]:[])],cur=av.includes(dkt)?dkt:av[0];$$("#dtabs button").forEach(b=>{b.hidden=!av.includes(b.dataset.dk);b.classList.toggle("on",b.dataset.dk==cur);if(b.dataset.dk=="cuf")b.textContent=solid?"لون الكعب والأصابع":"لون المطاط"});$$("#opt>.og").forEach(g=>g.hidden=g.dataset.g!=cur);$("zfav").hidden=solid||!z.p;$("dkX").hidden=solid;$("dock").hidden=!av.length||(!dkOn&&!solid);$("dkO").hidden=!av.length||dkOn||solid}$("nL").hidden=$("vL").hidden=solid||!z.p;if(!solid&&z.p){$("nT").textContent=bd?"عدد التكرارات عموديًا":"عدد الصفوف عموديًا";$("nA").hidden=bd;$("nA").classList.toggle("on",!z.n);$("nA").onclick=()=>{if(z.n)setZone(zt,{n:0})};$$("#nL .stepper,#vL .stepper").forEach(s=>s.show())}$("gapL").hidden=!bd||(S.band.cuff&&!S.band.two);$("two").classList.toggle("on",S.band.two);$("two").onclick=()=>setZone("band",{two:!S.band.two});
  $$("#cuff button").forEach(b=>{const v=b.dataset.u=="1";b.classList.toggle("on",v==S.band.cuff);b.onclick=()=>{if(v!=S.band.cuff)setZone("band",{cuff:v})}});
  const w=$("solid"),k=bd?"cuffc":"trim";w.innerHTML="";w.hidden=!bd&&!solid;
- if(bd||solid){const g=document.createElement("div"),h=document.createElement("strong");h.textContent=bd?"لون المطاط":"اللون";g.append(h);S.pal.forEach((c,i)=>g.append(dot(c,(S[k]??S.bg)==i,()=>{if((S[k]??S.bg)==i)return;snap(bd?"لون المطاط":"الكعب والأصابع");S[k]=i==S.bg?null:i;refresh();kick()},"لون "+(i+1))));g.append(addDot(h=>{snap(bd?"لون المطاط":"الكعب والأصابع");const i=addCol(rgb(h));if(i<0){past.pop();hist();return}S[k]=i==S.bg?null:i;refresh();kick()}));w.append(g)}
+ if(bd||solid){const g=document.createElement("div"),h=document.createElement("strong");h.hidden=true;S.pal.forEach((c,i)=>g.append(dot(c,(S[k]??S.bg)==i,()=>{if((S[k]??S.bg)==i)return;snap(bd?"لون المطاط":"الكعب والأصابع");S[k]=i==S.bg?null:i;refresh();kick()},"لون "+(i+1))));g.append(addDot(h=>{snap(bd?"لون المطاط":"الكعب والأصابع");const i=addCol(rgb(h));if(i<0){past.pop();hist();return}S[k]=i==S.bg?null:i;refresh();kick()}));w.append(g)}
 }
 const bbox=()=>{let a=S.W,b=S.H,c=-1,d=-1;for(let y=0;y<S.H;y++)for(let x=0;x<S.W;x++)if(S.G[y*S.W+x]!=S.bg){if(x<a)a=x;if(x>c)c=x;if(y<b)b=y;if(y>d)d=y}return c<0?null:{x:a,y:b,w:c-a+1,h:d-b+1}};
 function fromDesign(){ // الرسمة الحالية تتحول تلقائيًا إلى نقشة مصغّرة
@@ -993,7 +1021,7 @@ $("spinC").onwheel=e=>{e.preventDefault();sp.z=clamp(sp.z*Math.exp(-e.deltaY/600
 addEventListener("resize",()=>{if($("spinDlg").open)spinSize()});$("spinDlg").addEventListener("close",()=>kick());
 $("see").onclick=()=>{$("viewDlg").showModal();kick()};
 $$("[data-p]").forEach(b=>b.onclick=()=>{const v=b.dataset.p=="1";if(v==S.side)return;snap("مكان الرسمة");S.side=v;refresh();kick()});
-$$("[data-shot]").forEach(b=>b.onclick=()=>{const c=document.createElement("canvas");c.width=2150;c.height=900;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,2150,900);x.fillStyle="#002623";x.font="600 34px Rubik,Tahoma";x.textAlign="center";const t=document.createElement("canvas");let l=2110;VIEWS.forEach(v=>{t.width=v[4];t.height=720;sock3(t,v[2],v[3]);l-=v[4]+30;x.drawImage(t,l,40);x.fillText(v[1],l+v[4]/2,820)});x.font="500 26px Rubik,Tahoma";x.fillText(TYPES[S.type][0]+"  "+S.lab,1075,868);c.toBlob(b=>down(b,(S.name||"design")+"_جورب.png"))});
+$$("[data-shot]").forEach(b=>b.onclick=()=>{const c=document.createElement("canvas");c.width=2150;c.height=900;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,2150,900);x.fillStyle="#002623";x.font="600 34px Rubik,Tahoma";x.textAlign="center";const t=document.createElement("canvas");let l=2110;VIEWS.forEach(v=>{t.width=v[4];t.height=720;sock3(t,v[2],v[3]);l-=v[4]+30;x.drawImage(t,l,40);x.fillText(v[1],l+v[4]/2,820)});x.font="500 26px Rubik,Tahoma";x.fillText(TYPES[S.type][0]+"  "+S.lab,1075,868);const f=(S.name||"design").replace(/[\\/:*?"<>|]/g,"")+"_جورب.png",ok=b=>{if(!b){toast("تعذّر حفظ الصورة، أعد المحاولة");return}down(b,f);toast("حُفظت صورة الجورب في التنزيلات")};c.toBlob(b=>{if(b)ok(b);else fetch(c.toDataURL("image/png")).then(r=>r.blob()).then(ok,()=>ok(null))})});
 function palette(){
  $("pal").innerHTML="";
  S.pal.forEach((c,i)=>{const b=document.createElement("button");b.className="sw"+(i==S.cur?" on":"");b.style.background=hex(c);b.style.color=lum(c)>140?"#002623":"#fff";b.innerHTML='<svg class="i"><use href="#penI"/></svg>';b.ariaLabel="لون "+(i+1);
@@ -1110,6 +1138,7 @@ function dimDraw(){ // مخطط مسطّح بنسب الأبعاد الحقيق�
 $$("[data-b]").forEach(c=>c.onchange=()=>{snap("إعدادات الماكينة");S[c.dataset.b]=c.checked;after(c.dataset.b)});
 function after(f){saveM();const re=["gw","gh","photo","clean"].includes(f)||(!S.sq&&!S.edited&&["wcm","rpc","total"].includes(f))||(f=="total"&&S.cols>S.total);if(re&&S.img&&!S.blank){convert();if(f!="gw"&&f!="gh")reveal=1}refresh();kick()}
 $("gear").onclick=()=>$("setDlg").showModal();
+$$("dialog:not(#galDlg,#spinDlg)").forEach(d=>{const b=document.createElement("button");b.className="dx";b.ariaLabel="إغلاق";b.innerHTML='<svg class="i"><use href="#xI"/></svg>';b.onclick=()=>d.close();d.prepend(b)});
 $$("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 $$("dialog").forEach(d=>{const o=d.showModal;d.tabIndex=-1;d.showModal=function(){o.call(d);d.focus({preventScroll:true});d.scrollTop=0}});
 $$("dialog").forEach(d=>d.addEventListener("close",()=>{if(d.contains($("toast"))){$("toast").classList.remove("on");document.body.append($("toast"))}}));
