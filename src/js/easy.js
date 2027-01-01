@@ -1,7 +1,7 @@
 /* ═════════════════ الوضع السهل ═════════════════
    أزرار كبيرة، وسؤال واحد في كل شاشة، ومراجعة قبل الحفظ.
    المستخدم يحدّد من الإعدادات الأزرار والشريط السفلي وشريط الأرقام، ومحفوظة في حسابه:
-   ST.prefs.ez = { on, h:[الأزرار], b:[الشريط السفلي], f:[الأرقام], n:{مفتاح:اسم}, s:[البارزة], c:أعمدة, z:حجم الخط } */
+   ST.prefs.ez = { on, h:[الأزرار], b:[الشريط السفلي], f:[الأرقام], n:{مفتاح:اسم}, s:[البارزة], c:أعمدة, z:حجم الخط, t:[ترتيب صفحة الأدوات] } */
 var EZDEF={ h:['a:sal','a:pay','a:exp','a:syp','a:prod','a:pkOut','a:pkIn','e:due','e:win','e:day','e:list','e:tools'], b:['e:home','e:list','e:cash','e:due','e:set'], f:['usd','syp','dues'], s:['a:sal'], n:{}, c:2, z:1 };
 var EZZ=[['1','عادي'],['1.15','كبير'],['1.3','كبير جداً']];
 /* شاشة كل أداة سهلة، ليضيء زرها في الشريط */
@@ -22,6 +22,7 @@ function ezTog(on){
 /* الشكل العام: يُستدعى قبل كل رسم */
 function ezBody(){
   var on=ezOn(), p=ezP(), b=document.body;
+  if(VIEW!=='eztools') EZTM=0;
   b.classList.toggle('ez',on);
   b.style.setProperty('--ezz',on?p.z:1);
   $('ezset').style.display=on&&VIEW!=='ezset'?'grid':'none';
@@ -144,7 +145,7 @@ function ezName(k,v){
   ezSave({ n:n }); buildNav(); render();
 }
 function ezStar(k){ var L=ezP().s.slice(), i=L.indexOf(k); if(i<0) L.push(k); else L.splice(i,1); ezSave({ s:L }); render(); }
-function ezReset(){ var o={ n:{} }; ['h','b','f','s','c'].forEach(function(k){ o[k]=EZDEF[k]; }); ezSave(o); buildNav(); render(); toast('عاد الترتيب الأصلي ✓'); }
+function ezReset(){ var o={ n:{}, t:[] }; ['h','b','f','s','c'].forEach(function(k){ o[k]=EZDEF[k]; }); ezSave(o); buildNav(); render(); toast('عاد الترتيب الأصلي ✓'); }
 function scrEzCfg(){
   var w=EZTAB, p=ezP(), L=ezItems(w), on={}, all=w==='f'?ezNums():ezTools(), G=Object.assign({ ez:'الوضع السهل', num:'الأرقام' },TOOLG);
   L.forEach(function(t){ on[t.k]=1; });

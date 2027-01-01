@@ -45,6 +45,7 @@ var PAGES = {
   ezday:{ draw:function(){ return scrEzDay(); }, title:'ملخص اليوم' },
   ezagain:{ draw:function(){ return scrEzAgain(); }, title:'تكرار بيعة' },
   ezowe:{ draw:function(){ return scrEzOwe(); }, title:'ماذا علينا' },
+  ezlana:{ draw:function(){ return scrEzLana(); }, title:'ماذا لنا' },
   ezws:{ draw:function(){ return scrEzWs(); }, title:'عند الورشات' },
   ezdates:{ draw:function(){ return scrEzDates(); }, title:'مواعيد ومهام' },
   ezprice:{ draw:function(){ return scrEzPrice(); }, title:'حساب سعر البيع' },

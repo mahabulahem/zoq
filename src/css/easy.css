@@ -121,6 +121,18 @@ main:is(.zq-in,.zq-back,.zq-tab) :is(.ezg,.ezn,.ezrows,.ezpad)>:nth-child(n+6){a
 .ezstrip button{min-height:44px;padding:0 20px;border:0;border-radius:11px;background:var(--gold,var(--nav));color:var(--goldInk,var(--navInk));font-weight:700;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
 .ezstrip button:active{transform:scale(.96)}
 /* أدوات الوضع السهل */
+.ezts{position:relative}
+.ezt{position:relative;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-style:dashed}
+.ezt:active{transform:none}
+.ezt>i{animation:ezWig .5s ease-in-out infinite alternate}.ezt:nth-child(even)>i{animation-direction:alternate-reverse}
+.ezt.up{z-index:3;cursor:grabbing;transition:none;border-style:solid;box-shadow:0 14px 34px rgb(0 0 0/.3)}
+.ezt>button{position:absolute;top:4px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:14px;background:none;color:inherit;cursor:pointer;touch-action:pan-y}
+.ezt>button:nth-of-type(1){inset-inline-start:4px}.ezt>button:nth-of-type(2){inset-inline-end:4px}
+.ezt>button:nth-of-type(1) svg{transform:scaleX(-1)}
+.ezts .ezt>button svg{width:22px;height:22px}
+.ezt>button:disabled{opacity:.25;cursor:default}
+.ezt>button:not(:disabled):active{background:rgb(127 127 127/.22)}
+@keyframes ezWig{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 .late{color:var(--red)}
 .ezok{min-height:48px;padding:0 20px;border:0;border-radius:14px;background:var(--nav);color:var(--navInk);font-size:16px;font-weight:700;cursor:pointer}
 .eztip button[aria-pressed=true]{background:var(--nav);color:var(--navInk);border-color:var(--nav)}
