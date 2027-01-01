@@ -296,7 +296,7 @@ function scrPay1(){
    + '<div class="sub">'+esc(dmy(p.date))
    +   (str(p.method).trim()?(' · '+esc(str(p.method))):'')+'</div>'
    + (me?('<div class="split">'
-       + '<div><div class="k">الباقي عليه</div><div class="v">$'+money(me.left)+'</div></div>'
+       + '<div><div class="k">'+balLab(me.left)+'</div><div class="v">$'+money(Math.abs(me.left))+'</div></div>'
        + '<div><div class="k">قيمة المسلّم له</div><div class="v">$'+money(me.dlvV)+'</div></div>'
        + '</div>'):'')
    + '</div>';
@@ -543,21 +543,28 @@ function sumDrill(k){
 
   rows.sort(function(a,b){ return str(b.d).localeCompare(str(a.d)); });
   if(tot==null){ tot=0; rows.forEach(function(r){ tot+=r.v; }); tot=r2(tot); }
-  return { title:T.t, note:note, rows:rows, tot:tot, unit:unit };
+  return { title:T.t, note:note, rows:rows, tot:tot, unit:unit, who:k==='dues' };
 }
 
 function sumShow(k){
   var D=sumDrill(k); if(!D) return;
   var fmt=function(v){ return D.unit==='qty' ? qty(v) : usd(v); };
+  /* الذمم: من عليه لمن بالكلام، لا بإشارة ناقص */
+  var who=function(v){ return fmt(Math.abs(v))+'<div class="s">'+balLab(v)+'</div>'; };
+  var sums=[['المجموع',D.tot]];
+  if(D.who){
+    var up=0, dn=0; D.rows.forEach(function(r){ if(r.v>0) up+=r.v; else dn-=r.v; });
+    if(dn) sums=[['لنا على الزبائن',r2(up)],['للزبائن علينا',r2(dn)],['الصافي '+(D.tot<0?'علينا':'لنا'),Math.abs(D.tot)]];
+  }
   $('modal').innerHTML='<h3>'+esc(D.title)+'</h3>'
     + '<div class="prange" style="margin:-10px 0 12px">'
     +   esc(periodLab())+' · '+D.rows.length+' عملية'
     +   (D.note?(' — '+esc(D.note)):'')+'</div>'
-    + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;'
-    +   'background:var(--card2);border:1px solid var(--line);border-radius:10px;'
-    +   'padding:11px 12px;margin-bottom:12px">'
-    +   '<span style="font-size:13px;font-weight:750">المجموع</span>'
-    +   '<span style="font-size:17px;font-weight:800;direction:ltr">'+fmt(D.tot)+'</span>'
+    + '<div style="background:var(--card2);border:1px solid var(--line);border-radius:10px;'
+    +   'padding:11px 12px;margin-bottom:12px;display:grid;gap:6px">'
+    +   sums.map(function(x){ return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">'
+    +   '<span style="font-size:13px;font-weight:750">'+x[0]+'</span>'
+    +   '<span style="font-size:17px;font-weight:800;direction:ltr">'+fmt(x[1])+'</span></div>'; }).join('')
     + '</div>'
     + (D.rows.length
        ? ('<div style="max-height:52vh;overflow:auto;border:1px solid var(--line);'
@@ -566,7 +573,7 @@ function sumShow(k){
             return '<'+(r.open?'button':'div')+' class="r" type="button"'+tag+'>'
               + '<div class="m"><div class="t">'+esc(r.t)+'</div>'
               + '<div class="s">'+(r.d?(esc(dmy(r.d))+(r.s?' · ':'')):'')+esc(r.s)+'</div></div>'
-              + '<div class="a '+(r.v<0?'out':'')+'">'+fmt(r.v)+'</div>'
+              + '<div class="a '+(D.who?balCls(r.v):(r.v<0?'out':''))+'">'+(D.who?who(r.v):fmt(r.v))+'</div>'
               + '</'+(r.open?'button':'div')+'>'; }).join('')+'</div>')
        : '<div class="empty">لا توجد عمليات في هذه الفترة</div>')
     + '<div class="mact"><button class="btn" onclick="closeM()">تم</button></div>';

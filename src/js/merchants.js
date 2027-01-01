@@ -91,8 +91,8 @@ function custRow(n, rec){
     +   '<div class="s">'+(rec&&rec.address?esc(rec.address)+' · ':'')
     +     st.n+' بيعة · '+qtyi(st.dlv)+' دزينة</div></button>'
     + '<div class="x" style="display:flex;align-items:center;gap:7px">'
-    +   '<div><div class="a '+(st.left>0?'out':'')+'">'+usd(st.left)+'</div>'
-    +     '<div class="s">الباقي عليه</div></div>'
+    +   '<div><div class="a '+balCls(st.left)+'">'+usd(Math.abs(st.left))+'</div>'
+    +     '<div class="s">'+balLab(st.left)+'</div></div>'
     +   (rec
         ? ('<button class="bkb" onclick="openM(\'cus\',\''+esc(rec.id)+'\')">بطاقة</button>')
         : ('<button class="bkb on" onclick="custSave(\''+esc(n).replace(/'/g,"&#39;")+'\')">احفظ</button>'))

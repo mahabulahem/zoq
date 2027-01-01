@@ -20,7 +20,7 @@ function scrSum(){
   h+=sec('أرصدة','حتى اليوم — لا تتأثر بالفترة')+'<div class="grid">'
    + kpiT('cash','سيولة الدولار',usd(b.usd), b.usd>=0?'pos':'neg','wallet')
    + kpiT('csyp','سيولة الليرة', qty(b.syp)+' ل.س', b.syp>=0?'pos':'neg','syp')
-   + kpiT('dues','الباقي على الزبائن (ذمم)',usd(b.dues), b.dues>0?'neg':'','debt')
+   + kpiT('dues','الباقي على الزبائن (ذمم)',usd(b.dues), b.dues>0?'pos':(b.dues<0?'neg':''),'debt')
    + (function(){ var M=mpTotals(null);
        return M.left>0.005
          ? kpiT('mowe','الباقي عليّ للموردين', usd(M.left),'neg','debt')
@@ -120,7 +120,7 @@ function sumAnalysis(R,f,b){
    + '<div class="card pad">'
    + anaRow('نسبة التحصيل', a.collect==null?'—':(a.collect+'٪'),
        'كم قبضت من قيمة ما سلّمتُه في الفترة', a.collect>=80?'pos':'neg')
-   + anaRow('ذمم على الزبائن', usd(a.dues), 'حتى اليوم', a.dues>0?'neg':'pos')
+   + anaRow('ذمم على الزبائن', usd(a.dues), 'حتى اليوم', a.dues<0?'neg':'pos')
    + anaRow('تركّز الزبائن', a.conc==null?'—':(a.conc+'٪'),
        a.cust.length?('أكبر زبون: '+a.cust[0].n+' — كلما زاد الرقم زاد الخطر'):'',
        (a.conc!=null&&a.conc>50)?'neg':'pos')

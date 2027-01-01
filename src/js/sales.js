@@ -16,7 +16,7 @@ function scrSal(){
   t.prf=r2(t.prf);
   var tmg = t.prfV>0 ? Math.round(t.prf/t.prfV*100) : null;
   h=ghead({ top:periodBar(), l:'قيمة المبيعات المسلّمة', v:usd(t.dv), k:'dlvV', s:L.length+' بيعة · '+qty(t.dl)+' دزينة', f:[
-      ['المقبوض منها', usd(r2(t.got)), 'pay'], ['الباقي على الزبائن', usd(t.lft), 'dues', t.lft>0?'neg':'']] })
+      ['المقبوض منها', usd(r2(t.got)), 'pay'], ['الباقي على الزبائن', usd(t.lft), 'dues', t.lft>0?'pos':'']] })
    + searchBar('ابحث عن زبون أو نوع…',false)+h;
   var x=baseBar()+'<div class="grid">'
    + kpiT('profit','الربح',usd(t.prf), t.prf>=0?'pos':'neg','chart')
@@ -149,7 +149,7 @@ function ledBlock(top){
   var t=L.reduce(function(a,r){ a.pri+=r.pri; a.agrQ+=r.agrQ; a.dlvQ+=r.dlvQ;
     a.dlvV+=r.dlvV; a.paid+=r.paid; a.remQ+=r.remQ; a.left+=r.left; return a; },
     {pri:0,agrQ:0,dlvQ:0,dlvV:0,paid:0,remQ:0,left:0});
-  var h=ghead({ top:top+periodBar(), l:'مجموع ديون الزبائن', v:usd(t.left), k:'dues', s:L.length+' زبون', f:[
+  var h=ghead({ top:top+periodBar(), l:'صافي الزبائن — '+(t.left<0?'علينا':'لنا'), v:usd(Math.abs(t.left)), k:'dues', s:L.length+' زبون', f:[
       ['المقبوض بالفترة', usd(t.paid), 'pay'], ['باقي للتسليم', qty(t.remQ)+' <i>دزينة</i>', 'remQ']] })
     + searchBar('ابحث عن زبون…',false)
     + sec('سجل الزباين',null,null,null,'cust');
@@ -166,17 +166,17 @@ function ledBlock(top){
       + '<div class="chip">'+svg('cust')+'</div>'
       + '<div class="m"><div class="t">'+esc(r.name)+'</div>'
       + '<div class="s">'+(bits.length?bits.join(' · '):'لا توجد حركة في هذه الفترة')+'</div></div>'
-      + '<div class="x"><div class="a '+(r.left>0?'out':(r.left<0?'in':''))+'">'
-      + usd(r.left)+'</div><div class="s">'
-      + (r.left<0?'له رصيد':'الباقي عليه')+'</div></div></button>';
+      + '<div class="x"><div class="a '+balCls(r.left)+'">'
+      + usd(Math.abs(r.left))+'</div><div class="s">'
+      + balLab(r.left)+'</div></div></button>';
   }).join('')
   + '<div class="r" style="background:var(--card2)">'
   + '<div class="chip" style="background:transparent"></div>'
   + '<div class="m"><div class="t">الإجمالي</div>'
   + '<div class="s">مسلّم '+qtyi(t.dlvQ)+' · مقبوض '+usdi(t.paid)
   + (t.remQ>0?' · باقي تسليم '+qtyi(t.remQ):'')+'</div></div>'
-  + '<div class="x"><div class="a '+(t.left>0?'out':'')+'">'+usd(t.left)+'</div>'
-  + '<div class="s">مجموع الديون</div></div></div>'
+  + '<div class="x"><div class="a '+balCls(t.left)+'">'+usd(Math.abs(t.left))+'</div>'
+  + '<div class="s">الصافي '+(t.left<0?'علينا':'لنا')+'</div></div></div>'
   + '</div></div>';
   return h;
 }

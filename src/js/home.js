@@ -108,7 +108,7 @@ function scrHome(){
   h+=periodBar();
 
   var cards=[];
-  if(on.dues)    cards.push(kpiT('dues','الباقي على الزبائن',usd(b.dues), b.dues>0?'neg':'','debt'));
+  if(on.dues)    cards.push(kpiT('dues','الباقي على الزبائن',usd(b.dues), b.dues>0?'pos':(b.dues<0?'neg':''),'debt'));
   if(on.remQ)    cards.push(kpiT('remQ','باقي للتسليم',qty(b.remQ)+' دزينة',null,'box'));
   if(on.income)  cards.push(kpiT('pay','الوارد من الزبائن',usd(f.pay),null,'cust',
     null));

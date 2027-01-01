@@ -264,6 +264,9 @@ function partyBal(name){
   var b=0; partyRows(name).forEach(function(r){ b+=r.dr-r.cr; });
   return r2(b);
 }
+/* الرصيد بالكلام واللون نفسه في كل الشاشات: أخضر = لنا عليه، أحمر = له علينا */
+function balLab(v){ return v>0.005?'لنا عليه':(v<-0.005?'له علينا':'مسدّد'); }
+function balCls(v){ return v>0.005?'in':(v<-0.005?'out':''); }
 /* ═══ تعديل اسم زبون وحذفه ═══ */
 /* كل الكتابات الفعلية لنفس الاسم (بهمزة أو بلا، بتشكيل أو بلا) — بلا الأسماء المربوطة */
 function custVariants(n){
