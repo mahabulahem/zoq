@@ -77,6 +77,14 @@ function scrInv(){
    + '<div class="invrow tot"><span>الرصيد المستحقّ</span><b>'
    +   (c.lft==null?'—':usd(c.lft))+'</b></div></div>';
   if(dnote) h+='<div class="invnote"><b>تفاصيل الخصم:</b> '+esc(dnote)+'</div>';
+  /* التسليم */
+  if(dlvLog(s).length){
+    h+='<div class="invsec"><div class="invlbl">بيان التسليم</div>'
+     + '<table class="invt2"><thead><tr><th>التاريخ</th><th>البيان</th><th>الكمية (دزينة)</th></tr></thead><tbody>'
+     + dlvRows(s).map(function(x){
+         return '<tr><td>'+esc(arDate(x.d))+'</td><td>'+esc(x.t)+'</td><td class="n">'+qty(x.q)+'</td></tr>'; }).join('')
+     + '</tbody></table></div>';
+  }
   /* الدفعات */
   if(pays.length){
     h+='<div class="invsec"><div class="invlbl">بيان الدفعات المقبوضة</div>'
@@ -141,7 +149,8 @@ function invCanvas(cb){
                          (s.price==null?null:r2(c.rem*s.price))]);
   /* منرسم على لوحة طويلة ومنقصّها بالآخر على الارتفاع الفعلي —
      أضمن من حساب الطول مسبقًا، لا ينقطع ولا يبقى فراغ */
-  cv.width=W; cv.height=2600;
+  var dlvs=dlvLog(s).length?dlvRows(s):[];
+  cv.width=W; cv.height=2600+48*(dlvs.length+pays.length);
   ctx.textBaseline='alphabetic';
   box(0,0,W,cv.height,'#ffffff');
   var img=new Image();
@@ -231,6 +240,24 @@ function invCanvas(cb){
       lines.forEach(function(ln){ txt(ln, R, y, 20, '400', INK); y+=30; });
     }
     y+=36;
+    /* ── التسليم ── */
+    if(dlvs.length){
+      txt('بيان التسليم', R, y, 18, '700', MUT);
+      y+=26;
+      box(L,y,R-L,46,SOFT,LINE);
+      txt('التاريخ', R-14, y+31, 18, '700');
+      txt('البيان', R-(R-L)*0.40-14, y+31, 18, '700');
+      txt('الكمية (دزينة)', L+(R-L)*0.24-14, y+31, 18, '700');
+      y+=46;
+      dlvs.forEach(function(x){
+        box(L,y,R-L,48,null,LINE);
+        txt(arDate(x.d), R-14, y+32, 19, '400');
+        txt(x.t, R-(R-L)*0.40-14, y+32, 19, '400');
+        txt(qty(x.q), L+16, y+32, 19, '600', INK, 'left', true);
+        y+=48;
+      });
+      y+=40;
+    }
     /* ── الدفعات ── */
     if(pays.length){
       txt('بيان الدفعات المقبوضة', R, y, 18, '700', MUT);

@@ -354,6 +354,13 @@ button.kpi.tap::after{content:'';position:absolute;left:9px;top:10px;width:5px;h
 .ratebar input{width:96px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;
   background:var(--card2);color:var(--ink);font:800 14px/1 inherit;text-align:center;
   direction:ltr;font-variant-numeric:tabular-nums}
+.ciq{margin-bottom:8px}
+.ciq input{width:100%;min-height:46px;padding:10px 13px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.ciT{margin-bottom:10px}
+.citot{margin-top:10px}
+.citot>div:last-child{border-bottom:0!important}
+.dlvx{flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--red);cursor:pointer}
+.dlvx svg{width:19px;height:19px}
 .search{display:none;gap:8px;margin-bottom:12px}
 .search.on{display:flex}
 .search input{flex:1;padding:10px 13px;border:1px solid var(--line);border-radius:11px;

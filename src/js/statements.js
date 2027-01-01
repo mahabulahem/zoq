@@ -93,6 +93,7 @@ function stmSaleDet(x){
   else ln(x.item, dl, numOf(x.price));
   var od=Number(x.dozens)||0;
   if(od && od!==dl) out.push({ sub:1, t:'المطلوب '+qty(od)+' دزينة', s:'المسلّم '+qty(dl)+' دزينة' });
+  if(dlvLog(x).length) dlvRows(x).forEach(function(r){ out.push({ sub:1, t:r.t+(r.d?(' · '+dmy(r.d)):''), s:qty(r.q)+' دزينة' }); });
   return out;
 }
 function stmCust(name, mode){

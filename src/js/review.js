@@ -817,7 +817,7 @@ var FLAB={ date:'التاريخ', amount:'المبلغ', desc:'البيان', ca
   due:'الموعد', dueDay:'موعد الدفع', dueDate:'تاريخ الاستحقاق', cur:'العملة', len:'الطول',
   color:'اللون', weight:'الوزن', unit:'الوحدة', open:'الرصيد الافتتاحي', src:'مصدر المال',
   addedAt:'وقت الإضافة', id:'المعرّف', folder:'المجلّد', prio:'الأولوية', done:'منفَّذ',
-  invId:'رقم الفاتورة', pct:'النسبة', ref:'مرجع', wt:'وزن الدزينة' };
+  invId:'رقم الفاتورة', pct:'النسبة', ref:'مرجع', wt:'وزن الدزينة', dlv:'دفعات التسليم' };
 function fLab(key,k){
   var F=FORMS[key];
   if(F&&F.f) for(var i=0;i<F.f.length;i++) if(F.f[i].k===k) return F.f[i].l;
@@ -826,6 +826,7 @@ function fLab(key,k){
 function fVal(v){
   if(v===null||v===undefined||v==='') return '—';
   var t=str(v);
+  if(/^\[\{"d":/.test(t)) return dlvLog({dlv:t}).map(function(x){ return dmy(x.d)+': '+qty(x.q); }).join('، ');
   if(/^\d{4}-\d{2}-\d{2}$/.test(t)) return dmy(t);
   return t;
 }

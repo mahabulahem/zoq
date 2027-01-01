@@ -69,6 +69,7 @@ function scrCust1(){
     + '</div>';
   var S=ST.sales.filter(function(x){ return sameName(x.customer,n); })
                 .sort(function(a,b){ return Number(b.id)-Number(a.id); });
+  h+= ciCard(n);
   h+= sec('بيعاته', S.length+' بيعة',null,null,'sal')
     + '<div class="card">'+(S.length?('<div class="rows">'+S.map(function(x){
         var c=saleCalc(x);

@@ -51,39 +51,6 @@ function detRow(lab,val,cls){
     + 'white-space:nowrap;font-variant-numeric:tabular-nums">'+val+'</div></div>';
 }
 
-/* ═══ دفعة تسليم من بيعة متفق عليها (v01.38) ═══
-   البيعة تنسلّم على دفعات. كل دفعة تزيد «دزينات مسلّمة»،
-   وبالتالي يُعدَّل «باقي للتسليم» وقيمة المسلّم وذمّة الزبون. */
-function salDlv(id){
-  if(!canEdit()){ toast('حسابك لا يملك صلاحية التعديل'); return; }
-  if(isTmp(id)){ toast('انتظر حتى يتم الحفظ'); return; }
-  var s=findRec('sal',id); if(!s) return;
-  var doz=Number(s.dozens)||0, dl=delivOf(s), rem=r2(doz-dl);
-  if(!(rem>0.004)){ toast('البيعة مسلّمة كاملة'); return; }
-  $('modal').innerHTML='<h3>دفعة تسليم — '+esc(str(s.customer))+'</h3>'
-    + '<div class="fhint" style="margin-bottom:8px">متفق عليها '+qty(doz)+' · مسلّم '+qty(dl)
-    + ' · باقي <b>'+qty(rem)+'</b> دزينة</div>'
-    + '<div class="fld"><label>كم دزينة سلّمت هذه المرة؟</label>'
-    + '<input id="dlvQ" type="number" inputmode="decimal" value="'+rem+'"></div>'
-    + '<div class="mact"><button class="btn g" onclick="closeM()">إلغاء</button>'
-    + '<button class="btn" onclick="salDlvDo(\''+esc(id)+'\')">سجّل التسليم</button></div>';
-  $('mask').style.display='flex';
-}
-function salDlvDo(id){
-  var s=findRec('sal',id); if(!s){ closeM(); return; }
-  var q=Number(str($('dlvQ')&&$('dlvQ').value).replace(/,/g,''))||0;
-  var doz=Number(s.dozens)||0, dl=delivOf(s), rem=r2(doz-dl);
-  if(!(q>0)){ toast('اكتب عدد الدزينات'); return; }
-  if(q>rem+0.004){ toast('أكثر من الباقي ('+qty(rem)+')'); return; }
-  closeM();
-  var up=JSON.parse(JSON.stringify(s));
-  up.deliv=r2(dl+q);
-  undoPush({act:'update',key:'sal',id:up.id, rec:JSON.parse(JSON.stringify(s)),
-            lab:'تسليم '+qty(q)+' دزينة — '+str(s.customer)});
-  localUpd('sal',up); enqueue('sal','update',up);
-  render();
-  toast('سُجّل تسليم '+qty(q)+' دزينة ✓'+(r2(rem-q)>0.004?(' · باقي '+qty(r2(rem-q))):' · انتهت'));
-}
 function scrSal1(){
   var s=findRec('sal',DET.sal);
   var back='<button class="btn g" style="flex:0;padding:8px 14px;margin-bottom:12px;'
@@ -141,6 +108,7 @@ function scrSal1(){
       : '')
    + '</div>';
 
+  h+= dlvCard(s);
   h+= sec('المال',null,null,null,'wallet')
    + '<div class="card pad">'
    + detRow('سعر بيع الدزينة', s.price==null?'—':usdP(s.price))
