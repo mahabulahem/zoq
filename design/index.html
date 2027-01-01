@@ -204,7 +204,9 @@ dialog input[type=checkbox]{width:26px;height:26px;accent-color:var(--r)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .conf{position:fixed;width:22px;height:22px;clip-path:var(--star);pointer-events:none;z-index:20}
 
-@media(max-width:1000px){header h1{display:none}.steps{margin:0}.hist{margin-inline-start:auto}.steps span.t{display:none}aside{width:270px}}
+@media(max-width:1240px){header h1{display:none}.steps{margin:0}.hist{margin-inline-start:auto}}
+@media(max-width:1080px){.steps button:not(.on) span.t{display:none}}
+@media(max-width:1000px){.steps button span.t,.steps button.on span.t{display:none}aside{width:270px}}
 @media(max-width:1000px){#libB .t{display:none}}
 @media(max-width:720px){
  #redo .t{display:none}.hist #libB{padding:9px 7px}.lhead{padding:10px 12px;gap:8px}.ltabs{order:3;width:100%}.ltabs button{flex:1;padding:9px 4px;font-size:15px}.ltabs em{margin-inline-start:4px}.lsearch{order:4;max-width:none;flex:1 1 100%}#ladd{margin-inline-start:auto}.lhead>button{padding:9px 12px;font-size:15px}
