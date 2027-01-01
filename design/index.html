@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <link rel="apple-touch-icon" href="zoqzack-180.png"><link rel="icon" href="zoqzack-180.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#002623"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Zoq Zack">
 <title>Zoq Zack</title>
@@ -126,7 +126,7 @@ aside .types .on,#viewDlg .types .on{background:var(--au);border-color:var(--au)
 #edc{touch-action:none;cursor:crosshair}#patDlg .bar{gap:8px}#patDlg .tool{padding:8px 12px}
 #edpal{display:flex;flex-wrap:wrap;gap:9px;align-items:center}#edpal .sw{width:42px;height:42px}#edpal label.sw{position:relative;font-size:24px;cursor:pointer}#edpal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 #patDlg .acts{display:flex;gap:10px}#patDlg .acts .full{margin:0}
-@media(max-width:720px){#edgrid{grid-template-columns:1fr}#edgrid>div{height:230px}#edgrid>div:last-child{height:130px}}
+@media (max-width:559px),(max-width:720px) and (min-height:501px){#edgrid{grid-template-columns:1fr}#edgrid>div{height:230px}#edgrid>div:last-child{height:130px}}
 /* ٣ زوايا */
 .three{display:flex;justify-content:center;gap:6px;width:100%;direction:rtl}
 .three{padding:10px 6px;color:var(--g)}.three figure{margin:0;min-width:0;text-align:center;font-weight:700}
@@ -162,7 +162,7 @@ body:not([data-step="5"]) :is(#three,#place4,#shot4),[data-step="5"] :is(#sock,#
 #spinDlg[open]{display:block}#spinC{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#spinC:active{cursor:grabbing}
 .spinbar{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:8px;justify-content:center;flex-wrap:wrap;width:max-content;max-width:94vw;padding:10px;border-radius:18px;background:var(--g)}.spinbar button{padding:11px 16px;min-width:46px;border-radius:12px;color:#fff;font-weight:700;border:1.5px solid var(--au)}.spinbar .go{background:var(--au);color:var(--g)}
 /* المكتبة */
-#lib{position:fixed;inset:0;z-index:4;background:var(--g);color:#fff;display:flex;flex-direction:column}
+#lib{position:fixed;inset:0;z-index:8;background:var(--g);color:#fff;display:flex;flex-direction:column}
 #lib::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background:repeating-radial-gradient(circle at 100% 100%,transparent 0 26px,var(--au) 26px 27px)}
 .lhead{position:relative;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 20px}
 .lhead>button{padding:10px 16px;border-radius:12px;border:1.5px solid var(--au);font-weight:700;display:flex;gap:7px;align-items:center}#ladd{background:var(--au);color:var(--g)}
@@ -208,7 +208,7 @@ dialog input[type=checkbox]{width:26px;height:26px;accent-color:var(--r)}
 @media(max-width:1080px){.steps button:not(.on) span.t{display:none}}
 @media(max-width:1000px){.steps button span.t,.steps button.on span.t{display:none}aside{width:270px}}
 @media(max-width:1000px){#libB .t{display:none}}
-@media(max-width:720px){
+@media (max-width:559px),(max-width:720px) and (min-height:501px){
  #redo .t{display:none}.hist #libB{padding:9px 7px}.lhead{padding:10px 12px;gap:8px}.ltabs{order:3;width:100%}.ltabs button{flex:1;padding:9px 4px;font-size:15px}.ltabs em{margin-inline-start:4px}.lsearch{order:4;max-width:none;flex:1 1 100%}#ladd{margin-inline-start:auto}.lhead>button{padding:9px 12px;font-size:15px}
  #lgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:6px 12px 24px}.card{contain-intrinsic-size:165px 222px}.slide{padding:74px 14px 6px}.nav{display:none}#lbar{padding:10px 14px 16px}#lacts{gap:8px}#lacts button{padding:10px 13px;font-size:15px}#shelf{grid-template-columns:1fr}
  body{overflow:auto;height:auto;min-height:100%}
@@ -247,9 +247,76 @@ dialog input[type=checkbox]{width:26px;height:26px;accent-color:var(--r)}
 #opt>span{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600}#opt>span[hidden]{display:none}#opt b{font-weight:600}
 #galDlg{width:min(1000px,96vw);height:92vh;padding:0}#galDlg .galh{position:sticky;top:0;background:#fff;padding:18px 20px 12px;z-index:2;display:grid;gap:12px}#galDlg .lsearch{flex:1 1 180px;max-width:none;background:#f5f3ee;color:var(--g)}#galDlg .lsearch input{color:var(--g)}#gq::placeholder{color:#5c6f6c;opacity:1}
 #ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;padding:6px 20px 24px}#ggrid button{display:grid;gap:6px;justify-items:center;align-content:start;padding:0 0 8px;font-size:14px;font-weight:600;line-height:1.3;border-radius:16px;transition:transform .18s cubic-bezier(.2,.8,.2,1)}#ggrid img{width:100%;aspect-ratio:1;border-radius:16px;display:block;background:#f0eee8;box-shadow:inset 0 0 0 1px rgba(0,38,35,.1)}#ggrid button:active{transform:scale(.95)}@media(hover:hover){#ggrid button:hover{transform:translateY(-4px)}}#gno{text-align:center;padding:30px}
-@media(max-width:720px){#galDlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}#galDlg .galh{padding:12px}#gcat{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#gcat button{flex:none}#ggrid{grid-template-columns:repeat(3,1fr);gap:10px;padding:4px 12px 20px}#tiles{max-height:290px}}
+@media (max-width:559px),(max-width:720px) and (min-height:501px){#galDlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}#galDlg .galh{padding:12px}#gcat{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#gcat button{flex:none}#ggrid{grid-template-columns:repeat(3,1fr);gap:10px;padding:4px 12px 20px}#tiles{max-height:290px}}
 .tool[hidden],.line[hidden],#need[hidden]{display:none}
 @media(max-width:760px){#dimG{grid-template-columns:1fr;gap:8px}#dimV{display:grid;grid-template-columns:1fr 1fr;align-items:center}#dimS,#dim3{max-height:210px;height:210px}#yarns{grid-template-columns:repeat(8,1fr)}#mine{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}}
+
+/* ===== تجربة الاستخدام: أساس موحّد ===== */
+html{-webkit-text-size-adjust:100%;overscroll-behavior:none}body{height:100dvh;overscroll-behavior:none;font-variant-numeric:tabular-nums}
+::selection{background:var(--au);color:var(--g)}*{scrollbar-width:thin;scrollbar-color:rgba(152,133,97,.7) transparent}input{caret-color:var(--r);accent-color:var(--r)}
+button,label.sw,.stepper{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}dialog:focus,dialog:focus-visible{outline:none}
+button:active:not(:disabled){transform:scale(.97)}#next.pulse{animation-iteration-count:3}
+header{padding-inline:max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-left))}main,footer{padding-inline:max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-left))}footer{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+@media(max-width:1240px){header h1{display:flex;align-items:center}header h1 bdi{display:none}}
+@media(min-width:721px) and (max-width:1240px){.steps button.on span.t{display:inline}}
+/* زر واحد بارز: التالي. الباقي هادئ */
+aside .lnk,#spinB,#see{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:230px;max-width:100%;margin:0;padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.07);color:#fff;border:1.5px solid rgba(152,133,97,.75);font-weight:600}aside svg.i{width:22px;height:22px;color:#cbb98f}
+@media(hover:hover) and (pointer:fine){aside .lnk:hover,#spinB:hover,#see:hover{background:rgba(152,133,97,.28)}}
+.types button{min-height:48px}
+#opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:6px 26px;align-items:start}.og{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;align-content:start;padding-top:12px;border-top:1.5px solid rgba(0,38,35,.12)}.og>strong{width:100%;font-size:15px;line-height:1.2}.og span:not(.stepper){display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:500}.og [hidden]{display:none!important}#nL b{font-weight:500}.og .cols{gap:12px 20px}
+.cols button{width:38px;height:38px}#zfav svg{width:20px}
+#toast{max-width:92vw;white-space:normal;text-align:center;border-radius:18px;bottom:max(22px,env(safe-area-inset-bottom))}body>#toast{bottom:calc(88px + env(safe-area-inset-bottom))}
+#dimDlg,#setDlg,#colDlg{padding-bottom:0!important}#dimDlg>[data-close],#setDlg>[data-close],#colDlg>[data-close]{position:sticky;bottom:max(14px,env(safe-area-inset-bottom));margin-bottom:max(14px,env(safe-area-inset-bottom));z-index:3;box-shadow:0 0 0 14px #fff}#dimDlg>[data-close]:active,#setDlg>[data-close]:active,#colDlg>[data-close]:active{transform:none!important;background:#0c4a44}
+#galDlg .galh{grid-template-columns:minmax(0,1fr)}#gaud{min-width:0}
+dialog{overscroll-behavior:contain;animation-duration:.22s}#stage{overscroll-behavior:contain}#grid.draw{touch-action:none}
+@media(pointer:coarse){.cols button{width:42px;height:42px}.stepper button,.stepper input{height:46px}.stepper button{width:46px}#edpal .sw{width:46px;height:46px}input[type=range]{height:44px}dialog .line{min-height:48px}dialog input[type=checkbox]{width:30px;height:30px}#spec button{height:36px}#lalb button{padding:10px 16px}#pgrp button,#gcat button{padding:9px 14px}}
+/* ===== هاتف عمودي ===== */
+@media (max-width:559px),(max-width:720px) and (min-height:501px){
+ html{height:auto}body{height:auto;min-height:100dvh;overflow:visible}
+ header{flex-wrap:wrap;padding:6px 12px;gap:6px;position:sticky;top:-62px;z-index:6;background:var(--g)}
+ header h1{order:2;font-size:17px;gap:7px}header h1 bdi{display:inline}header h1 img{width:34px;height:34px}
+ .steps{order:1;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:0}.steps button,.steps button.on{flex-direction:column;gap:3px;height:56px;padding:0!important;font-size:13px}.steps button span.t{display:inline!important}.steps b{width:30px;height:30px;font-size:13px}
+ .hist{order:3;gap:6px;margin-inline-start:auto}.hist button,.hist #gear,.hist #libB{min-width:44px;height:44px;padding:0 10px;justify-content:center;font-size:15px}.hist svg.i{width:23px}
+ main{min-height:0;gap:10px;padding:0 10px}.panel{padding:14px 12px;border-radius:18px;min-height:0}
+ footer{padding:10px 12px max(10px,env(safe-area-inset-bottom));z-index:5}footer button{min-height:50px}
+ #v1a{gap:12px}#drop{min-height:170px}
+ [data-step="2"] .types,[data-step="3"] .types,[data-step="3"] #cm,[data-step="4"] .types,[data-step="4"] #cm{display:none}
+ aside,[data-step="5"] aside{order:2}[data-step="5"] aside{order:2}
+ [data-step="2"] aside,[data-step="3"] aside{flex-flow:row wrap}[data-step="2"] #cm{width:100%}[data-step="2"] aside .lnk,[data-step="2"] #spinB,[data-step="2"] #see,[data-step="3"] aside .lnk,[data-step="3"] #spinB,[data-step="3"] #see{flex:1 1 40%;width:auto;padding:8px 6px;font-size:15px}
+ /* الزخرفة: المعاينة ثابتة فوق والأزرار بجانبها */
+ [data-step="4"] aside{order:-1;position:sticky;top:50px;z-index:4;background:var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;padding:4px 0 8px;margin:0 -2px}[data-step="4"] #sock{grid-column:1;grid-row:1/5;height:156px;max-height:none;width:100%;object-fit:contain;background:#f3f0e9}[data-step="4"] aside .lnk,[data-step="4"] #spinB,[data-step="4"] #see{grid-column:2;width:100%;font-size:15px;padding:6px 8px;min-height:46px}[data-step="4"] #long{grid-column:1/3}
+ #ztabs{display:grid;grid-template-columns:1fr 1fr 1fr 1.75fr;gap:5px}#ztabs button{padding:11px 2px;font-size:15px}
+ #pgrp,#gaud{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px}#pgrp button,#gaud button{flex:none}
+ #tiles{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:88px;overflow:auto hidden;max-height:none;gap:8px;margin-inline:-12px;padding:4px 12px;scrollbar-width:none}#tiles button{width:auto}#tiles p{width:200px}
+ #pal{gap:8px}.sw{width:48px;height:48px}#c3 .chip{margin:0}#tools{display:grid!important;grid-template-columns:repeat(12,1fr)}#tools>span{display:none}#tools .tool{justify-content:center;grid-column:span 4;padding:10px 2px;min-height:46px}#tools [data-t]{grid-column:span 3;gap:4px;font-size:14.5px}#tools [data-t] svg{width:20px}
+ #stage{height:max(300px,50dvh)}#c2 .ctl{width:100%}#sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}#sizes button{padding:11px 2px;font-size:15px}#cols{width:100%}#ncol{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;width:100%}#ncol button{width:auto;padding:11px 0;font-size:15px}
+ #yarns{grid-template-columns:repeat(6,1fr)}
+ dialog:not(#galDlg,#spinDlg){width:100vw!important;max-width:100vw;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:91dvh;padding:18px 16px max(16px,env(safe-area-inset-bottom))}dialog#askDlg,dialog#txtDlg{margin:9dvh auto auto;width:94vw!important;border-radius:20px}
+ dialog[open]:not(#galDlg,#spinDlg,#askDlg,#txtDlg){animation:sheet .32s cubic-bezier(.32,.72,0,1)}
+ #keep,#progs{display:grid;grid-template-columns:1fr 1fr;width:100%}#keep .tool{justify-content:center;min-height:48px}#keep #savep{grid-column:1/3}#gsel{margin:0}#galDlg .bar{gap:8px}#gaud{flex:1 1 100%}#dimV{grid-template-columns:1.35fr 1fr}#dimS{height:250px;max-height:250px}
+ #spinDlg .spinbar{bottom:max(12px,env(safe-area-inset-bottom))}
+ body>#toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@keyframes sheet{from{transform:translateY(60%)}}
+/* ===== هاتف أفقي ===== */
+@media(max-height:500px) and (min-width:560px){
+ body{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto;grid-auto-rows:0;overflow:hidden}
+ header{grid-area:1/1/2/3;padding-block:5px;gap:10px}header h1 img{width:34px;height:34px}.steps{margin:0 auto 0 0}.steps button{padding:2px 5px}.steps b{width:34px;height:34px;font-size:14px}.hist button,.hist #gear,.hist #libB{height:42px;min-width:44px;padding:0 11px;justify-content:center;font-size:15px}.hist svg.i{width:22px}
+ main{grid-area:2/1/3/2;gap:10px;padding-block:0 8px;padding-inline-end:0}.panel{padding:12px;border-radius:16px;overflow:hidden}.view{overflow:auto;gap:10px;overscroll-behavior:contain}
+ footer{grid-area:2/2/3/3;flex-direction:column-reverse;justify-content:flex-start;gap:8px;width:calc(104px + env(safe-area-inset-left));padding:0 10px max(8px,env(safe-area-inset-bottom));padding-left:max(10px,env(safe-area-inset-left))}footer button,#next{min-width:0;width:100%;padding:0;height:50px;font-size:17px;flex:none}
+ aside{width:210px;justify-content:flex-start;overflow:auto;gap:6px;scrollbar-width:none}#sock{order:-1;height:150px;max-height:none;flex:none}aside .lnk,#spinB,#see{width:100%;font-size:15px;padding:4px 8px;flex:none}aside .types{flex-wrap:nowrap;gap:4px;width:100%}aside .types button{flex:1;padding:5px 2px;min-height:44px;font-size:14px}#cm{font-size:13px;min-height:0;flex:none}aside>*{flex-shrink:0}.three figcaption{font-size:13px;white-space:nowrap}
+ [data-step="1"] aside,[data-step="3"] aside{display:none}#drop{min-height:120px;flex:none}#drop i{transform:scale(.7)}.samples button{width:56px;height:56px}
+ #v1b:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 190px;grid-template-rows:auto 1fr;overflow:hidden}#cropwrap{grid-area:1/1/3/2;min-height:0;height:100%}#v1b>.bar{grid-column:2;flex-direction:column;align-items:stretch;gap:8px;margin:0;overflow:auto;align-content:start;justify-content:start;flex-wrap:nowrap}#v1b .tool{margin:0!important;font-size:15px;justify-content:center}#kind{flex-direction:column}#sq{flex-wrap:wrap}
+ #v2:not([hidden]){flex-direction:row;overflow:hidden}#c2,#c3{width:min(290px,42%);flex:none;padding:5px;overflow:auto;margin:0;align-content:start}#stage{height:auto;min-width:0}#pal{gap:6px}.sw{width:44px;height:44px}#tools{gap:6px!important}#tools .tool{flex:1 1 44%;justify-content:center;font-size:15px}#tools>span{display:none}#ncol{gap:5px}.seg.n button{width:42px}
+ [data-step="5"] aside{width:min(430px,50%)}.three canvas{max-height:170px;object-fit:contain}
+ #ztabs,#pgrp,#gcat,#gaud{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex-shrink:0}#ztabs button,#pgrp button,#gcat button,#gaud button{flex:none;padding:8px 14px}#tiles{display:flex;flex-wrap:nowrap;overflow:auto hidden;max-height:none;flex:none;scrollbar-width:none}#tiles button{flex:none}
+ dialog:not(#spinDlg){max-height:calc(100dvh - 12px);padding:14px 18px}#galDlg{height:calc(100dvh - 12px);padding:0}#galDlg .galh{padding:10px 14px;gap:8px}
+ #patDlg[open]{width:min(960px,97vw);display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,330px);gap:8px 14px;align-content:start;overflow:auto;height:calc(100dvh - 12px)}#patDlg>*{grid-column:2;margin:0!important}#edgrid{grid-column:1!important;grid-row:1/9;height:calc(100dvh - 42px);position:sticky;top:0;grid-template-columns:1fr}#edgrid>div{height:100%}#edgrid>div:last-child{display:none}
+ .lhead{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 14px}.lhead>*{flex:none}.lsearch{width:190px}.slide{padding:10px 70px 4px}#lbar{padding:6px 16px 10px;flex-wrap:nowrap}#lacts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#lacts button{flex:none;padding:9px 13px}
+ body>#toast{bottom:14px}#dimS{max-height:220px}
+}
+@media(max-height:500px) and (min-width:560px) and (max-width:740px){[data-step="2"] aside{display:none}aside{width:176px}.steps b{width:30px;height:30px}}
+@media(max-width:389px){header h1 bdi{display:none!important}.hist svg.i{width:22px!important}.hist button{padding:0 9px!important}}
 </style>
 </head>
 <body data-step="1">
@@ -262,6 +329,16 @@ dialog input[type=checkbox]{width:26px;height:26px;accent-color:var(--r)}
 <symbol id="fillI" viewBox="0 0 24 24"><path d="M11 3l8 8-7 7a2 2 0 0 1-3 0l-5-5a2 2 0 0 1 0-3zM4 11h15M21 15s-2 2.500-2 4a2 2 0 0 0 4 0c0-1.500-2-4-2-4"/></symbol>
 <symbol id="eraI" viewBox="0 0 24 24"><path d="M8 20l-5-5a1.500 1.500 0 0 1 0-2l9-9a1.500 1.500 0 0 1 2 0l6 6a1.500 1.500 0 0 1 0 2l-8 8zM7 9l8 8M8 20h13"/></symbol>
 <symbol id="movI" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></symbol>
+<symbol id="imgI" viewBox="0 0 24 24"><rect x="3.500" y="4.500" width="17" height="15" rx="2.500"/><circle cx="8.800" cy="9.700" r="1.600"/><path d="M4 17l5-4.500 3.500 3 3.500-4 4.500 4.500"/></symbol>
+<symbol id="rulI" viewBox="0 0 24 24"><path d="M3.500 15.500l12-12 5 5-12 12zM7 12l2 2M10 9l2.500 2.500M13 6l2 2"/></symbol>
+<symbol id="rotI" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.600-5.900M20 3.500v4.500h-4.500"/></symbol>
+<symbol id="vieI" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="13.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.500"/><rect x="13.500" y="13.500" width="7" height="7" rx="1.500"/></symbol>
+<symbol id="savI" viewBox="0 0 24 24"><path d="M6.500 4h11v16.500L12 16.500l-5.500 4z"/></symbol>
+<symbol id="shrI" viewBox="0 0 24 24"><path d="M12 15V3.500M8 7l4-3.500L16 7M6 11H5v9.500h14V11h-1"/></symbol>
+<symbol id="prnI" viewBox="0 0 24 24"><path d="M7 8V3.500h10V8M7 17H3.500V8h17v9H17M7 13.500h10v7H7z"/></symbol>
+<symbol id="patI" viewBox="0 0 24 24"><path d="M3 9l4.500-4L12 9l4.500-4L21 9M3 14l4.500-4 4.500 4 4.500-4 4.500 4M3 19l4.500-4 4.500 4 4.500-4 4.500 4"/></symbol>
+<symbol id="camI" viewBox="0 0 24 24"><path d="M3.500 7.500H8L9.500 5h5L16 7.500h4.500v12h-17z"/><circle cx="12" cy="13" r="3.500"/></symbol>
+<symbol id="yrnI" viewBox="0 0 24 24"><path d="M7 4h10M7 20h10M8.500 4v16M15.500 4v16M8.500 8l7-1.500M8.500 12l7-1.500M8.500 16l7-1.500"/></symbol>
 <symbol id="favI" viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.200 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></symbol>
 <symbol id="libI" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="13.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.500"/><path d="M17 13.500v7M13.500 17h7"/></symbol>
 <symbol id="schI" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol>
@@ -290,10 +367,10 @@ dialog input[type=checkbox]{width:26px;height:26px;accent-color:var(--r)}
 <input type="file" id="file" accept="image/*" hidden>
 
 <div class="view" id="v1a">
-<button id="drop"><i><svg class="i"><use href="#picI"/></svg></i>اختر صورة</button>
-<div class="bar" style="justify-content:center"><button class="tool" id="write" style="font-size:19px"><svg class="i"><use href="#penI"/></svg>اكتب كلمة</button><button class="tool" id="plain" style="font-size:19px">نقشات فقط</button></div>
+<button id="drop"><i><svg class="i"><use href="#imgI"/></svg></i>اختر صورة</button>
+<div class="bar" style="justify-content:center"><button class="tool" id="write" style="font-size:19px"><svg class="i"><use href="#penI"/></svg>اكتب كلمة</button><button class="tool" id="plain" style="font-size:19px"><svg class="i"><use href="#patI"/></svg>نقوش فقط</button></div>
 <div class="samples" id="samples"></div>
-<button class="tool go" id="galB" style="align-self:center;font-size:19px"><svg class="i"><use href="#libI"/></svg>معرض الرسومات <span id="galN"></span></button><button class="tool" id="favB" hidden style="align-self:center;font-size:17px"><svg class="i"><use href="#favI"/></svg>مفضلتي <span></span></button>
+<button class="tool go" id="galB" style="align-self:center;font-size:19px"><svg class="i"><use href="#imgI"/></svg>معرض الرسومات <span id="galN"></span></button><button class="tool" id="favB" hidden style="align-self:center;font-size:17px"><svg class="i"><use href="#favI"/></svg>مفضلتي <span></span></button>
 <div id="shelf"><button data-lib="design"><span class="fan"></span><b>الرسمات المنقوشة</b><small></small></button><button data-lib="image"><span class="fan"></span><b>مكتبة الصور</b><small></small></button><button id="resume" hidden><span class="fan"></span><b>متابعة آخر عمل</b><small></small></button></div><input type="file" id="prjf" accept=".json,application/json" hidden>
 </div>
 
@@ -315,7 +392,7 @@ dialog input[type=checkbox]{width:26px;height:26px;accent-color:var(--r)}
 <div class="ctl"><strong>الألوان</strong><div class="seg n" id="ncol"></div></div>
 </div>
 <div id="c3">
-<div class="bar" style="margin-bottom:12px"><div id="pal"></div><button class="tool" id="match" hidden>مطابقة مع خيوطي</button><button class="tool" id="ylib">مكتبة خيوطي</button><span class="chip" id="chip"></span></div>
+<div class="bar" style="margin-bottom:12px"><div id="pal"></div><button class="tool" id="match" hidden>مطابقة مع خيوطي</button><button class="tool" id="ylib"><svg class="i"><use href="#yrnI"/></svg>مكتبة خيوطي</button><span class="chip" id="chip"></span></div>
 <div class="bar" id="tools" style="gap:8px">
 <button class="tool" data-t="pen"><svg class="i"><use href="#penI"/></svg>قلم</button>
 <button class="tool" data-t="fill"><svg class="i"><use href="#fillI"/></svg>تعبئة</button>
@@ -332,13 +409,9 @@ dialog input[type=checkbox]{width:26px;height:26px;accent-color:var(--r)}
 <div class="view" id="v3" hidden>
 <div class="seg" id="ztabs"><button data-y="band">المطاط</button><button data-y="leg">الساق</button><button data-y="foot">القدم</button><button data-y="trim">الكعب والأصابع</button></div>
 <div class="seg" id="pgrp"></div><div class="tiles" id="tiles"></div>
-<div class="bar" id="opt"><button class="tool" id="zfav"><svg class="i"><use href="#favI"/></svg><span></span></button>
-<div class="seg" id="cuff"><button data-u="0">تحت المطاط</button><button data-u="1">على المطاط</button></div><div class="seg" id="twoL"><button id="two">تكرار أسفل الرسمة</button></div>
-<div class="seg" id="zz"><button data-v="1">دقيق</button><button data-v="2">كبير</button></div>
-<div class="seg" id="ownb"><label id="nmL">الاسم <input id="pname" maxlength="30" autocomplete="off"></label><button id="edown">تعديل النقشة</button><button id="delown">حذف النقشة</button></div>
-<div class="cols" id="cols2"></div>
-<span id="nL"><b id="nT"></b> <span class="stepper" data-f="rn"></span> <button class="tool" id="nA">كامل المنطقة</button></span><span id="vL">المسافة بين التكرارات <span class="stepper" data-f="rv"></span></span>
-<span id="gapL">المسافة عن الرسمة <span class="stepper" data-f="gap" data-min="0" data-max="60"></span></span></div>
+<div id="opt"><div class="og"><strong>الألوان</strong><div class="cols" id="cols2"></div><div class="seg" id="ownb"><label id="nmL">الاسم <input id="pname" maxlength="30" autocomplete="off"></label><button id="edown">تعديل النقشة</button><button id="delown">حذف النقشة</button></div><button class="tool" id="zfav"><svg class="i"><use href="#favI"/></svg><span></span></button></div>
+<div class="og"><strong>الحجم والتكرار</strong><div class="seg" id="zz"><button data-v="1">دقيق</button><button data-v="2">كبير</button></div><span id="nL"><b id="nT"></b> <span class="stepper" data-f="rn"></span> <button class="tool" id="nA">كامل المنطقة</button></span><span id="vL">المسافة بين التكرارات <span class="stepper" data-f="rv"></span></span></div>
+<div class="og" id="ogP"><strong>المكان</strong><div class="seg" id="cuff"><button data-u="0">تحت المطاط</button><button data-u="1">على المطاط</button></div><div class="seg" id="twoL"><button id="two">تكرار أسفل الرسمة</button></div><span id="gapL">المسافة عن الرسمة <span class="stepper" data-f="gap" data-min="0" data-max="60"></span></span></div></div>
 <div class="cols" id="solid"></div>
 </div>
 
@@ -349,11 +422,11 @@ dialog input[type=checkbox]{width:26px;height:26px;accent-color:var(--r)}
 <li><b>1</b><span>افتح <bdi id="prog"></bdi></span></li>
 <li><b>2</b><span>اختر <bdi dir="ltr">Import BMP File</bdi> وحدّد <bdi id="fn" dir="ltr"></bdi></span></li>
 <li><b>3</b><span>احفظ الرسمة وشغّل زوجًا واحدًا للتجربة</span></li></ol></div>
-<div id="need"></div><div class="bar" id="keep"><button class="tool go" id="savep">حفظ في المكتبة</button><button class="tool" id="sharep">ملف للمشاركة</button><button class="tool" id="chart">ورقة للطباعة</button></div>
+<div id="need"></div><div class="bar" id="keep"><button class="tool go" id="savep"><svg class="i"><use href="#savI"/></svg>حفظ في المكتبة</button><button class="tool" id="sharep"><svg class="i"><use href="#shrI"/></svg>ملف للمشاركة</button><button class="tool" id="chart"><svg class="i"><use href="#prnI"/></svg>ورقة للطباعة</button></div>
 <button class="tool" id="fresh" style="align-self:center;margin-top:auto">رسمة جديدة</button>
 </div>
 </div>
-<aside><div class="seg types"></div><button class="lnk" id="dimB">أبعاد الجورب</button><canvas id="sock" width="680" height="720"></canvas><div class="three" id="three"></div><div id="cm"></div><div id="long" hidden>الرسمة أطول من الساق</div><button class="spinB" id="spinB" hidden>معاينة 360°</button><button id="see" hidden>عرض من 4 زوايا</button><div class="seg place" id="place4"><button data-p="1">الرسمة على الجانب</button><button data-p="0">الرسمة في الأمام</button></div><button class="lnk" id="shot4" data-shot>حفظ صورة الجورب</button></aside>
+<aside><div class="seg types"></div><button class="lnk" id="dimB"><svg class="i"><use href="#rulI"/></svg>أبعاد الجورب</button><canvas id="sock" width="680" height="720"></canvas><div class="three" id="three"></div><div id="cm"></div><div id="long" hidden>الرسمة أطول من الساق</div><button class="spinB" id="spinB" hidden><svg class="i"><use href="#rotI"/></svg>معاينة 360°</button><button id="see" hidden><svg class="i"><use href="#vieI"/></svg>عرض من 4 زوايا</button><div class="seg place" id="place4"><button data-p="1">الرسمة على الجانب</button><button data-p="0">الرسمة في الأمام</button></div><button class="lnk" id="shot4" data-shot><svg class="i"><use href="#camI"/></svg>حفظ صورة الجورب</button></aside>
 </main>
 <footer><button id="back">السابق</button><button id="next">التالي</button></footer>
 
@@ -380,7 +453,7 @@ dialog input[type=checkbox]{width:26px;height:26px;accent-color:var(--r)}
 <div class="line">لون آخر <span class="bar"><input type="color" id="anyc" style="width:80px;height:44px"><button class="tool go" id="anyOk">استخدام</button></span></div></div>
 <button class="full alt" id="delc">حذف هذا اللون من الرسمة</button><button class="full" data-close>إغلاق</button></dialog>
 <dialog id="yDlg"><h2 id="yT">خيط جديد</h2><div id="yform"><input type="color" id="ycol" value="#d9302c" aria-label="لون الخيط"><div><input id="yname" maxlength="24" placeholder="اسم اللون" autocomplete="off"><input id="ycode" maxlength="16" placeholder="رقم الخيط (اختياري)" autocomplete="off"></div></div>
-<button class="tool" id="yshot"><svg class="i"><use href="#picI"/></svg>أخذ اللون من صورة الخيط</button><input type="file" id="yfile" accept="image/*" hidden><canvas id="ypic" hidden></canvas>
+<button class="tool" id="yshot"><svg class="i"><use href="#camI"/></svg>أخذ اللون من صورة الخيط</button><input type="file" id="yfile" accept="image/*" hidden><canvas id="ypic" hidden></canvas>
 <button class="full" id="yok">حفظ</button><button class="full alt" id="ymore">حفظ وإضافة خيط آخر</button><button class="full alt" id="ydel">حذف الخيط</button><button class="full alt" data-close>إلغاء</button></dialog>
 <dialog id="dimDlg"><div class="bar"><h2>أبعاد الجورب</h2><div class="seg types"></div><button class="tool" id="dimU" style="margin-inline-start:auto"><svg class="i"><use href="#undoI"/></svg>تراجع</button></div>
 <div id="dimG"><div id="dimV"><svg id="dimS" role="img" aria-label="مخطط الأبعاد"></svg><canvas id="dim3" width="560" height="460"></canvas></div><div>
@@ -409,7 +482,7 @@ dialog input[type=checkbox]{width:26px;height:26px;accent-color:var(--r)}
 <label class="line">إزالة النقاط المنفردة <input type="checkbox" data-b="clean"></label>
 <button class="full" data-close>تم</button></dialog>
 <dialog id="patDlg"><div class="bar"><h2>تصميم النقشة</h2>
-<button class="tool" id="edup" style="margin-inline-start:auto"><svg class="i"><use href="#picI"/></svg>رفع صورة نقشة</button><input type="file" id="edfile" accept="image/*" hidden></div>
+<button class="tool" id="edup" style="margin-inline-start:auto"><svg class="i"><use href="#imgI"/></svg>رفع صورة نقشة</button><input type="file" id="edfile" accept="image/*" hidden></div>
 <div class="bar" style="margin-top:12px"><input id="edname" maxlength="30" placeholder="اسم النقشة" autocomplete="off"><div class="seg" id="edsize"><button data-n="10">صغير</button><button data-n="20">متوسط</button><button data-n="40">كبير</button><button data-n="66">كبير جدًا</button></div><div class="seg n" id="edk"></div></div>
 <div id="edgrid"><div><canvas id="edc"></canvas></div><div><canvas id="edp"></canvas></div></div>
 <div class="bar"><div id="edpal"></div></div>
@@ -662,7 +735,7 @@ function thumb(p,zone){const cv=document.createElement("canvas"),x=cv.getContext
  return cv}
 function decor(){
  const solid=zt=="trim",z=S[zt];$$("#ztabs button").forEach(b=>{b.classList.toggle("on",b.dataset.y==zt);b.onclick=()=>{zt=b.dataset.y;decor()}});
- const t=$("tiles"),keepS=t.dataset.z==zt?t.scrollTop:0;t.dataset.z=zt;t.innerHTML="";t.hidden=$("pgrp").hidden=solid;$("opt").hidden=solid||!z.p;
+ const t=$("tiles"),keepS=t.dataset.z==zt?t.scrollTop:0,keepL=t.dataset.z==zt?t.scrollLeft:0;t.dataset.z=zt;t.innerHTML="";t.hidden=$("pgrp").hidden=solid;$("opt").hidden=solid||!z.p;
  if(!solid){
   const zf=new Set(zfav(zt)),add=(p,el,name,fn,cls)=>{const b=document.createElement("button");b.className=(cls||"")+(z.p===p?" on":"")+(p&&p!==-1&&p!==-2&&zf.has(isOwn(p)?p:"p"+p)?" fv":"");b.append(el,name);b.onclick=fn;t.append(b)},ic=h=>{const i=document.createElement("i");i.innerHTML=h;return i};
   add(0,ic(""),"بدون",()=>{if(z.p)setZone(zt,{p:0})});
@@ -670,14 +743,14 @@ function decor(){
   if(!S.blank){const b=bbox();if(b){const cv=document.createElement("canvas");cv.width=40;cv.height=24;const x=cv.getContext("2d");x.fillStyle=hex(S.pal[S.bg]);x.fillRect(0,0,40,24);x.imageSmoothingEnabled=true;const f=Math.min(20/b.w,22/b.h);for(let a=-10;a<50;a+=20)x.drawImage(pc,b.x,b.y,b.w,b.h,a+10-b.w*f/2,12-b.h*f/2,b.w*f,b.h*f);add(-2,cv,"من الرسمة",fromDesign,"new")}}
   S.custom.forEach(c=>(!/^@/.test(pg[zt]||"")||inAlb(pg[zt]=="@"+FAV?{ids:zfav(zt)}:albOf(pg[zt].slice(1)),c.id))&&add(c.id,thumb(c.id,zt),c.n||"نقشتي",()=>{if(S[zt].p!==c.id)setZone(zt,{p:c.id,v:null})}));
   const fits=p=>p&&(!p[4]||(p[4]=="band")==(zt=="band")),gr=p=>p[3]||"أساسية",Gs=["الكل","أساسية",...new Set(PAT.filter(p=>fits(p)&&p[3]).map(p=>p[3]))];for(const a of S.albums)if(a.ids.some(d=>/^c\d/.test(d)?own(d):/^p\d/.test(d)))Gs.push("@"+a.id);Gs.splice(1,0,"@"+FAV);if(!Gs.includes(pg[zt]))pg[zt]="الكل";const ga=pg[zt]=="@"+FAV?{ids:zfav(zt)}:pg[zt][0]=="@"?albOf(pg[zt].slice(1)):null;
-  const gb=$("pgrp");gb.innerHTML="";for(const q of Gs){const b=document.createElement("button");if(q=="@"+FAV){b.innerHTML='<svg class="i"><use href="#favI"/></svg>مفضلتي';if(zfav(zt).length)b.append(" "+zfav(zt).filter(d=>/^p/.test(d)||own(d)).length)}else b.textContent=q[0]=="@"?"ألبوم "+albOf(q.slice(1)).n:q;b.className=q==pg[zt]?"on":"";b.onclick=()=>{pg[zt]=q;decor();t.scrollTop=0;t.animate([{opacity:.2,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.2,.8,.2,1)"})};gb.append(b)}
-  PAT.forEach((p,i)=>{if(ga?p&&ga.ids.includes("p"+i):fits(p)&&(pg[zt]=="الكل"||gr(p)==pg[zt]))add(i,thumb(i,zt),p[0],()=>{if(S[zt].p!==i)setZone(zt,{p:i,v:null})})});if(pg[zt]=="@"+FAV&&!zfav(zt).length){const q=document.createElement("p");q.textContent="اختر نقشة ثم اضغط «إضافة إلى المفضلة» لتجدها هنا";t.append(q)}t.scrollTop=keepS;const fb=$("zfav"),fid=isOwn(z.p)?z.p:"p"+z.p,fo=z.p&&zfav(zt).includes(fid);fb.classList.toggle("on",!!fo);fb.querySelector("span").textContent=fo?"في المفضلة":"إضافة إلى المفضلة";fb.onclick=()=>{favZ(zt,fid);decor()};
+  const gb=$("pgrp");gb.innerHTML="";for(const q of Gs){const b=document.createElement("button");if(q=="@"+FAV){b.innerHTML='<svg class="i"><use href="#favI"/></svg>مفضلتي';if(zfav(zt).length)b.append(" "+zfav(zt).filter(d=>/^p/.test(d)||own(d)).length)}else b.textContent=q[0]=="@"?"ألبوم "+albOf(q.slice(1)).n:q;b.className=q==pg[zt]?"on":"";b.onclick=()=>{pg[zt]=q;decor();t.scrollTop=t.scrollLeft=0;t.animate([{opacity:.2,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.2,.8,.2,1)"})};gb.append(b)}
+  PAT.forEach((p,i)=>{if(ga?p&&ga.ids.includes("p"+i):fits(p)&&(pg[zt]=="الكل"||gr(p)==pg[zt]))add(i,thumb(i,zt),p[0],()=>{if(S[zt].p!==i)setZone(zt,{p:i,v:null})})});if(pg[zt]=="@"+FAV&&!zfav(zt).length){const q=document.createElement("p");q.textContent="اختر نقشة ثم اضغط «إضافة إلى المفضلة» لتجدها هنا";t.append(q)}t.scrollTop=keepS;t.scrollLeft=keepL;const fb=$("zfav"),fid=isOwn(z.p)?z.p:"p"+z.p,fo=z.p&&zfav(zt).includes(fid);fb.classList.toggle("on",!!fo);fb.querySelector("span").textContent=fo?"في المفضلة":"إضافة إلى المفضلة";fb.onclick=()=>{favZ(zt,fid);decor()};
   const o=isOwn(z.p),c=$("cols2");c.innerHTML="";$("ownb").hidden=!o;if(o&&document.activeElement!=$("pname"))$("pname").value=own(z.p).n||"";
   if(z.p&&!o)for(const q of["a","b"]){if(!PAT[z.p][1].some(r=>r.includes(q)))continue;const g=document.createElement("div");g.append(q=="a"?"اللون":"اللون الثاني");S.pal.forEach((cc,i)=>{if(i!=S.bg)g.append(dot(cc,z[q]==i,()=>{if(S[zt][q]!=i)setZone(zt,{[q]:i})},"لون "+(i+1)))});g.append(addDot(h=>zoneCol(zt,q,h)));c.append(g)}
   if(o){const w=own(z.p),g=document.createElement("div");g.append("ألوان النقشة");w.pal.forEach((q,j)=>{const now=S.remap[w.id]?.[hex(q)]||hex(q),b=dot(rgb(now),false,()=>pick(h=>{snap("لون النقشة");S.remap={...S.remap,[w.id]:{...S.remap[w.id],[hex(q)]:h}};if(addCol(rgb(h))<0){past.pop();hist()}zoneColors();refresh();kick()},now),"تغيير لون "+(j+1));g.append(b)});c.append(g)}
   $$("#zz button").forEach(b=>{b.classList.toggle("on",+b.dataset.v==z.z);b.onclick=()=>{if(S[zt].z!=+b.dataset.v)setZone(zt,{z:+b.dataset.v})}});
  }
- const bd=zt=="band";$("cuff").hidden=$("twoL").hidden=!bd;$("nL").hidden=$("vL").hidden=solid||!z.p;if(!solid&&z.p){$("nT").textContent=bd?"عدد التكرارات عموديًا":"عدد الصفوف عموديًا";$("nA").hidden=bd;$("nA").classList.toggle("on",!z.n);$("nA").onclick=()=>{if(z.n)setZone(zt,{n:0})};$$("#nL .stepper,#vL .stepper").forEach(s=>s.show())}$("gapL").hidden=!bd||(S.band.cuff&&!S.band.two);$("two").classList.toggle("on",S.band.two);$("two").onclick=()=>setZone("band",{two:!S.band.two});
+ const bd=zt=="band";$("ogP").hidden=!bd;$("nL").hidden=$("vL").hidden=solid||!z.p;if(!solid&&z.p){$("nT").textContent=bd?"عدد التكرارات عموديًا":"عدد الصفوف عموديًا";$("nA").hidden=bd;$("nA").classList.toggle("on",!z.n);$("nA").onclick=()=>{if(z.n)setZone(zt,{n:0})};$$("#nL .stepper,#vL .stepper").forEach(s=>s.show())}$("gapL").hidden=!bd||(S.band.cuff&&!S.band.two);$("two").classList.toggle("on",S.band.two);$("two").onclick=()=>setZone("band",{two:!S.band.two});
  $$("#cuff button").forEach(b=>{const v=b.dataset.u=="1";b.classList.toggle("on",v==S.band.cuff);b.onclick=()=>{if(v!=S.band.cuff)setZone("band",{cuff:v})}});
  const w=$("solid"),k=bd?"cuffc":"trim";w.innerHTML="";w.hidden=!bd&&!solid;
  if(bd||solid){const g=document.createElement("div"),h=document.createElement("strong");h.textContent=bd?"لون المطاط":"اللون";g.append(h);S.pal.forEach((c,i)=>g.append(dot(c,(S[k]??S.bg)==i,()=>{if((S[k]??S.bg)==i)return;snap(bd?"لون المطاط":"الكعب والأصابع");S[k]=i==S.bg?null:i;refresh();kick()},"لون "+(i+1))));g.append(addDot(h=>{snap(bd?"لون المطاط":"الكعب والأصابع");const i=addCol(rgb(h));if(i<0){past.pop();hist();return}S[k]=i==S.bg?null:i;refresh();kick()}));w.append(g)}
@@ -976,11 +1049,18 @@ $("grid").onpointerdown=e=>{
  if(step!=3||reveal<1||e.button)return;$("grid").setPointerCapture(e.pointerId);const c=cellAt(e);
  if(tool=="mov"){if(e.pointerType=="mouse"){const o=$("stage");pen={mv:true,x:e.clientX,y:e.clientY,l:o.scrollLeft,t:o.scrollTop}}return}
  if(c[0]<0||c[1]<0||c[0]>=S.W||c[1]>=S.H)return;
- if(tool=="fill"){const i=c[1]*S.W+c[0],old=S.G[i];if(old==S.cur)return;snap("تعبئة");S.G=S.G.slice();const q=[i];
+ if(tool=="fill"){const i=c[1]*S.W+c[0],old=S.G[i];if(old==S.cur)return;snap("تعبئة");fillT=performance.now();S.G=S.G.slice();const q=[i];
   while(q.length){const j=q.pop();if(S.G[j]!=old)continue;S.G[j]=S.cur;const z=j%S.W;if(z)q.push(j-1);if(z<S.W-1)q.push(j+1);if(j>=S.W)q.push(j-S.W);if(j<S.W*(S.H-1))q.push(j+S.W)}const e=new Array(S.pal.length).fill(0);for(let z=0;z<S.W;z++){e[S.G[z]]++;e[S.G[(S.H-1)*S.W+z]]++}for(let y=0;y<S.H;y++){e[S.G[y*S.W]]++;e[S.G[y*S.W+S.W-1]]++}S.bg=e.indexOf(Math.max(...e));touch(true);chip();return}
  pen={last:c,fut:future,hit:false};snap(tool=="era"?"مسح":"رسم بالقلم");S.G=S.G.slice();touch(stroke(c,c))};
 $("grid").onpointermove=e=>{if(!pen)return;if(pen.mv){const o=$("stage");o.scrollLeft=pen.l-(e.clientX-pen.x);o.scrollTop=pen.t-(e.clientY-pen.y);return}const c=cellAt(e);if(c[0]==pen.last[0]&&c[1]==pen.last[1])return;const h=stroke(pen.last,c);pen.last=c;touch(h)};
 $("grid").onpointerup=$("grid").onpointercancel=()=>{if(pen&&!pen.mv){if(!pen.hit){past.pop();future=pen.fut;hist()}chip()}pen=null};
+const gp=new Map();let pin=null,fillT=0;
+{const st=$("stage"),G=$("grid"),two=()=>{const[a,b]=[...gp.values()];return{d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,x:(a[0]+b[0])/2,y:(a[1]+b[1])/2}};
+ const at=(x,y)=>{const q=G.getBoundingClientRect();return[(x-q.left)/q.width,(y-q.top)/q.height]};
+ st.addEventListener("pointerdown",e=>{if(e.pointerType!="touch"||step!=3&&step!=2)return;gp.set(e.pointerId,[e.clientX,e.clientY]);if(gp.size<2)return;e.stopPropagation();
+  if(pen&&!pen.mv||performance.now()-fillT<300){const q=past.pop();if(q){S=q.s;future=pen&&pen.fut||future;hist();bake();chip()}fillT=0}pen=null;const t=two();pin={d:t.d,z:zoom,f:at(t.x,t.y)}},true);
+ let raf=0;addEventListener("pointermove",e=>{if(!gp.has(e.pointerId))return;gp.set(e.pointerId,[e.clientX,e.clientY]);if(!pin||gp.size<2||raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!pin||gp.size<2)return;const t=two();zoom=clamp(pin.z*t.d/pin.d,1,6);draw();const q=G.getBoundingClientRect();st.scrollLeft+=q.left+pin.f[0]*q.width-t.x;st.scrollTop+=q.top+pin.f[1]*q.height-t.y})},true);
+ const end=e=>{gp.delete(e.pointerId);if(!gp.size)pin=null};addEventListener("pointerup",end,true);addEventListener("pointercancel",end,true)}
 function chip(){let m=0;for(let r=0;r<S.H;r++)m=Math.max(m,new Set(S.G.subarray(r*S.W,(r+1)*S.W)).size);$("chip").textContent="الألوان في الصف الواحد: "+m;$("chip").classList.toggle("bad",m>5)}
 
 /* الأرقام والإعدادات */
@@ -1021,9 +1101,9 @@ $("szDef").onclick=()=>setDims("القياس الأصلي",{...DEF0[S.type],tota
 $("dimB").onclick=()=>{$("dimDlg").showModal();$("dimDlg").scrollTop=0;dimUI()};
 function dimDraw(){ // مخطط مسطّح بنسب الأبعاد الحقيقية
  const g=S.pal.length?hex(S.pal[S.bg]):"#ffffff",w=S.wcm*10,L=S.legcm*10,F=S.footcm*10,c=S.cuffcm*10,f=Math.min(S.footw*10,L-c-12),u=Math.max(L+70,F+90)/300,r=Math.min(f*.5,45),k=clamp(L-c-f-2,2,Math.min(w*.5,40)),top=L-f,n=v=>S.unit=="in"?(v/25.4).toFixed(2).replace(/0$/,""):String(+(v/10).toFixed(1)),e=Math.min(w*.45,45);
- const B=`M0 0H${w}V${top-k}Q${w} ${top} ${w+k} ${top}H${F-r}Q${F} ${top} ${F} ${top+f*.55}Q${F} ${L} ${F-r*1.1} ${L}H${e}Q0 ${L} 0 ${L-e}Z`,t=17*u;
+ const B=`M0 0H${w}V${top-k}Q${w} ${top} ${w+k} ${top}H${F-r}Q${F} ${top} ${F} ${top+f*.55}Q${F} ${L} ${F-r*1.1} ${L}H${e}Q0 ${L} 0 ${L-e}Z`,K=innerWidth<720&&innerHeight>500?1.5:1,t=17*K*u;
  const D=(x,y,a,b,l,v,f,m)=>`<g data-d="${f}"><path d="M${x} ${y}L${a} ${b}" stroke="#6b1f2a" stroke-width="${2*u}"/>${x==a?`<path d="M${x-5*u} ${y}h${10*u}M${a-5*u} ${b}h${10*u}" stroke="#6b1f2a" stroke-width="${2*u}"/>`:`<path d="M${x} ${y-5*u}v${10*u}M${a} ${b-5*u}v${10*u}" stroke="#6b1f2a" stroke-width="${2*u}"/>`}<text x="${m[0]}" y="${m[1]}" font-size="${t}" text-anchor="${m[2]}" fill="#6b1f2a" direction="ltr">${v}</text><text x="${m[0]}" y="${m[1]+t}" font-size="${t*.82}" text-anchor="${m[2]}" fill="#002623">${l}</text></g>`;
- const q=14*u,X=-58*u,Y=-56*u,V=$("dimS");V.setAttribute("viewBox",`${X} ${Y} ${Math.max(F+56*u,w+70*u)-X} ${L+52*u-Y}`);
+ const q=14*u,X=-58*K*u,Y=-56*K*u,V=$("dimS");V.setAttribute("viewBox",`${X} ${Y} ${Math.max(F+56*K*u,w+70*K*u)-X} ${L+52*K*u-Y}`);
  V.innerHTML=`<defs><clipPath id="ck"><path d="${B}"/></clipPath></defs><path d="${B}" fill="${g}"/><g clip-path="url(#ck)" fill="#988561" opacity=".55"><path d="M0 0H${w}V${c}H0Z"/><path d="M0 ${L-f}L${w*.62} ${L-f*.5}L${w*.62} ${L}H0Z"/><path d="M${F*.83} ${top}H${F+9}V${L}H${F*.83}Z"/></g><path d="${B}" fill="none" stroke="#002623" stroke-width="${2.4*u}" stroke-linejoin="round"/>`
  +D(-q,0,-q,L,"أ",n(L),"legcm",[-q*1.7,L*.5,"end"])+D(0,L+q,F,L+q,"ب",n(F),"footcm",[F/2,L+q+t*1.05,"middle"])+D(0,-q,w,-q,"ج",n(w),"wcm",[w/2,-q-t*1.25,"middle"])+D(F+q,top,F+q,L,"د",n(S.footw*10),"footw",[F+q*1.7,L-f*.5,"start"])+D(w+q,0,w+q,c,"هـ",n(c),"cuffcm",[w+q*1.7,c*.5,"start"]);
  $$("#dimS [data-d]").forEach(b=>b.onclick=()=>$$("#dimDlg .stepper input").find(i=>i.parentElement.dataset.f==b.dataset.d).focus())}
@@ -1031,6 +1111,7 @@ $$("[data-b]").forEach(c=>c.onchange=()=>{snap("إعدادات الماكينة"
 function after(f){saveM();const re=["gw","gh","photo","clean"].includes(f)||(!S.sq&&!S.edited&&["wcm","rpc","total"].includes(f))||(f=="total"&&S.cols>S.total);if(re&&S.img&&!S.blank){convert();if(f!="gw"&&f!="gh")reveal=1}refresh();kick()}
 $("gear").onclick=()=>$("setDlg").showModal();
 $$("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+$$("dialog").forEach(d=>{const o=d.showModal;d.tabIndex=-1;d.showModal=function(){o.call(d);d.focus({preventScroll:true});d.scrollTop=0}});
 $$("dialog").forEach(d=>d.addEventListener("close",()=>{if(d.contains($("toast"))){$("toast").classList.remove("on");document.body.append($("toast"))}}));
 $$("dialog").forEach(d=>d.onclick=e=>{if(e.target==d)d.close()});
 
@@ -1050,8 +1131,11 @@ function refresh(){
  if(S.G){bake();palette();chip();decor();parts();need();$("long").hidden=S.blank||legPart().h<=legRows();$("cm").textContent=S.blank?"الساق "+legRows()+" صف  |  القدم "+footRows()+" صف":(S.W/spc()).toFixed(1)+" × "+(S.H/S.rpc).toFixed(1)+" سم  |  "+S.W+" إبرة × "+S.H+" صف"}else {$("cm").textContent="";$("long").hidden=true}
  favN();setTool(tool);if(step==1){layCrop();if(!i)shelf()}if(!libOn)draft();draw();sock();
 }
-addEventListener("resize",()=>{layCrop();draw()});
+addEventListener("resize",()=>{layCrop();draw();if($("patDlg").open)edraw()});
 
+if(window.top===window.self&&/^http/.test(location.protocol)){history.replaceState({z:0},"");const arm=()=>{if(!history.state||!history.state.z)history.pushState({z:1},"")};addEventListener("pointerdown",arm,{once:true});
+ addEventListener("popstate",()=>{const d=$$("dialog[open]").pop();if(d)d.close();else if(libOn)$("lview").hidden?libClose():viewClose();else if(step>1)go(step-1);else return;arm()})}
+if("serviceWorker"in navigator&&location.protocol=="https:"&&window.top===window.self)navigator.serviceWorker.register("sw.js").catch(()=>{});
 /* التصدير: BMP مفهرس غير مضغوط */
 function bmp(data,w,h,cols,bits){
  const n=1<<bits,row=Math.floor((w*bits+31)/32)*4,off=54+n*4,b=new Uint8Array(off+row*h),v=new DataView(b.buffer);
@@ -1134,7 +1218,7 @@ $("keepimg").onclick=async()=>{if(await libPut({id:uid(),kind:"image",name:(S.na
 let dtm;function draft(){clearTimeout(dtm);dtm=setTimeout(saveDraft,1500)}
 function saveDraft(){clearTimeout(dtm);if(S.img&&S.G&&past.length){const o=pack();o.libId=S.libId;libPut({id:"draft",kind:"draft",name:S.name||"تصميم",t:Date.now(),th:pc.width>1?small(pc,200):""},o)}}
 addEventListener("visibilitychange",()=>{if(document.hidden)saveDraft()});
-function shelf(){for(const b of $$("#shelf [data-lib]")){const L=LIB.filter(q=>q.kind==b.dataset.lib).sort((a,c)=>c.t-a.t),f=b.querySelector(".fan");f.innerHTML="";L.slice(0,3).reverse().forEach(q=>{if(okImg(q.th)){const i=document.createElement("img");i.alt="";i.src=q.th;f.append(i)}});b.querySelector("small").textContent=L.length?L.length+" محفوظة":"فارغة"}
+function shelf(){for(const b of $$("#shelf [data-lib]")){const L=LIB.filter(q=>q.kind==b.dataset.lib).sort((a,c)=>c.t-a.t),f=b.querySelector(".fan");f.innerHTML="";L.slice(0,3).reverse().forEach(q=>{if(okImg(q.th)){const i=document.createElement("img");i.alt="";i.src=q.th;f.append(i)}});b.querySelector("small").textContent=L.length+" محفوظة";b.hidden=!L.length}
  const d=LIB.find(q=>q.id=="draft"),r=$("resume");r.hidden=!d;if(d){const f=r.querySelector(".fan");f.innerHTML="";if(okImg(d.th)){const i=document.createElement("img");i.alt="";i.src=d.th;f.append(i)}r.querySelector("small").textContent=d.name}}
 $("resume").onclick=async()=>{const o=await libGet("draft");unpack(o,"متابعة آخر عمل",o&&o.libId||null)};
 /* واجهة التصفح */
