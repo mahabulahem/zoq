@@ -17,7 +17,8 @@ function merchTabMer(){
                     .slice().sort(function(a,b){ return String(a.name||'').localeCompare(String(b.name||'')); });
   /* المورّد يبيعنا — فالرقم المهم هو الذي باقي علينا إلو، ليس يعاتنا له */
   var AT=mpTotals(null);
-  AT.left=r2(ST.merchants.reduce(function(a,m){ var b=-partyBal(m.name); return a+(b>0?b:0); },0));
+  var one=oncePer();
+  AT.left=r2(ST.merchants.filter(function(m){ return one(m.name); }).reduce(function(a,m){ var b=-partyBal(m.name); return a+(b>0?b:0); },0));
   h+='<div class="grid">'
    + kpi('عدد الموردين', ST.merchants.length,null,null,'merch')
    + kpi('الباقي عليّ للموردين', usd(AT.left), AT.left>0.005?'neg':'pos',

@@ -145,7 +145,7 @@ function mpayBlock(){
 }
 function ledBlock(top){
   var R=periodRange(PERIOD);
-  var L=ledger(R).filter(function(r){ return !QUERY || match({n:r.name},['n']); });
+  var L=ledger(R).filter(function(r){ return !QUERY || match(r,['name','also']); });
   var t=L.reduce(function(a,r){ a.pri+=r.pri; a.agrQ+=r.agrQ; a.dlvQ+=r.dlvQ;
     a.dlvV+=r.dlvV; a.paid+=r.paid; a.remQ+=r.remQ; a.left+=r.left; return a; },
     {pri:0,agrQ:0,dlvQ:0,dlvV:0,paid:0,remQ:0,left:0});
@@ -156,6 +156,7 @@ function ledBlock(top){
   if(!L.length) return h+'<div class="card"><div class="empty">لا يوجد زبائن مطابقين</div></div>';
   h+='<div class="card"><div class="rows">'+L.map(function(r){
     var bits=[];
+    if(r.also)   bits.push('يشمل '+esc(r.also));
     if(r.dlvQ)   bits.push('مسلّم '+qtyi(r.dlvQ));
     if(r.paid)   bits.push('مقبوض '+usdi(r.paid));
     if(r.pri)    bits.push('سابق '+usdi(r.pri));

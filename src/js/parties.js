@@ -353,8 +353,22 @@ function custRec(n){
   for(var i=0;i<L.length;i++) if(str(L[i].name).trim()===n) return L[i];
   return null;
 }
+/* الأسماء المربوطة حساب واحد: سطر واحد بالاسم الأساسي، وأسماؤه الأخرى في also */
+function custHeads(){
+  var by={}, out=[];
+  customers().forEach(function(n){
+    var k=pcanon(n), g=by[k];
+    if(!g){ by[k]={ n:n, also:[] }; out.push(by[k]); }
+    else if(cnorm(n)===k && cnorm(g.n)!==k){ g.also.push(g.n); g.n=n; }
+    else g.also.push(n);
+  });
+  return out;
+}
+/* يمرّ على كل حساب مرة واحدة، حتى لا يُجمع رصيد الأسماء المربوطة مرتين */
+function oncePer(){ var seen={}; return function(n){ var k=pcanon(n); if(seen[k]) return false; seen[k]=1; return true; }; }
 function ledger(R){
-  return customers().map(function(n){
+  return custHeads().map(function(hd){
+    var n=hd.n;
     var pri=0, agrQ=0, dlvQ=0, dlvV=0, pd=0, cA=0, cD=0, cV=0, cP=0;
     ST.priors.forEach(function(x){ if(sameName(x.customer,n)) pri+=(x.amount||0); });
     ST.sales.forEach(function(x){
@@ -368,7 +382,7 @@ function ledger(R){
       cP+=(x.amount||0);
       if(inRx(x,R)) pd+=(x.amount||0);
     });
-    return { name:n, pri:r2(pri), agrQ:r2(agrQ), dlvQ:r2(dlvQ), dlvV:r2(dlvV), paid:r2(pd),
+    return { name:n, also:hd.also.filter(function(a){ return cnorm(a)!==cnorm(n); }).join('، '), pri:r2(pri), agrQ:r2(agrQ), dlvQ:r2(dlvQ), dlvV:r2(dlvV), paid:r2(pd),
              remQ:r2(cA-cD), left:partyBal(n) };
   });
 }

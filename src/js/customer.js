@@ -13,13 +13,14 @@ function merchByName(n){
 function scrCust1(){
   var n=CUST1;
   var rows=ledger(null), me=null;
-  for(var i=0;i<rows.length;i++) if(rows[i].name===n){ me=rows[i]; break; }
+  for(var i=0;i<rows.length;i++) if(sameName(rows[i].name,n)){ me=rows[i]; n=me.name; break; }
   var h='<button class="btn g" style="flex:0;padding:8px 14px;margin-bottom:12px;font-size:13.5px"'
       + ' onclick="go(\'cust\')">‹ كل الزبائن</button>';
   if(!me) return h+'<div class="card"><div class="empty">لم أجد هذا الزبون</div></div>';
   h+='<div class="hero"><div class="lab">'+esc(n)+'</div>'
    + '<div class="val">$'+money(Math.abs(me.left))+'</div>'
    + '<div class="sub">'+(me.left<-0.005?'الباقي له علينا':'الباقي عليه')+' — رصيد تراكمي</div>'
+   + (me.also?'<div class="sub">يشمل '+esc(me.also)+'</div>':'')
    + '<div class="split">'
    + '<div><div class="k">قيمة المسلّم</div><div class="v">$'+money(me.dlvV)+'</div></div>'
    + '<div><div class="k">المقبوض</div><div class="v">$'+money(me.paid)+'</div></div>'

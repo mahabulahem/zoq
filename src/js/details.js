@@ -283,7 +283,7 @@ function scrPay1(){
   var sl=(!isOnAcct(p)) ? findRec('sal',p.saleId) : null;
 
   var me=null;
-  ledger(null).forEach(function(r){ if(r.name===cust) me=r; });
+  ledger(null).forEach(function(r){ if(sameName(r.name,cust)) me=r; });
 
   var h=back
    + detBar([

@@ -280,7 +280,7 @@ function xpStm(D){
 }
 function xpLed(){
   var R=periodRange(PERIOD);
-  var L=ledger(R).filter(function(r){ return !QUERY || match({n:r.name},['n']); });
+  var L=ledger(R).filter(function(r){ return !QUERY || match(r,['name','also']); });
   var K=['pri','agrQ','dlvQ','remQ','dlvV','paid','left'], t={};
   K.forEach(function(k){ t[k]=0; });
   var rows=L.map(function(r){
@@ -331,10 +331,10 @@ function xpMpay(){
 function xpMerList(){
   var L=ST.merchants.filter(function(x){ return match(x,['name','phone','address','note']); }).slice()
           .sort(function(a,b){ return String(a.name||'').localeCompare(String(b.name||'')); });
-  var tP=0, tL=0;
+  var tP=0, tL=0, one=oncePer();
   var rows=L.map(function(x){
     var t=mpTotals(x.name), left=r2(-partyBal(x.name));
-    tP+=Number(t.paid)||0; tL+=left;
+    if(one(x.name)){ tP+=Number(t.paid)||0; tL+=left; }
     return [str(x.name), str(x.phone), str(x.address), Number(t.n)||0, r2(Number(t.paid)||0), left];
   });
   return { title:'سجل الموردين', sub:QUERY?('بحث: '+QUERY):'', sheet:'سجل الموردين',
@@ -345,10 +345,10 @@ function xpMerList(){
 function xpCusList(){
   var L=customers().filter(function(n){ return !QUERY || match({n:n},['n']); }).slice()
           .sort(function(a,b){ return String(a).localeCompare(String(b)); });
-  var tL=0;
+  var tL=0, one=oncePer();
   var rows=L.map(function(n){
     var rc=null; try{ rc=custRec(n); }catch(e){}
-    var b=r2(partyBal(n)); tL+=b;
+    var b=r2(partyBal(n)); if(one(n)) tL+=b;
     return [str(n), rc?str(rc.phone):'', rc?str(rc.address):'', b];
   });
   return { title:'سجل الزبائن — بيانات الاتصال', sub:QUERY?('بحث: '+QUERY):'', sheet:'الزبائن',
