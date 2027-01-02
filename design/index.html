@@ -473,7 +473,7 @@ header h1 button{display:flex;align-items:center;gap:9px;padding:4px 6px;margin:
 <button class="tool" id="fresh" style="align-self:center;margin-top:auto">رسمة جديدة</button>
 </div>
 </div>
-<aside><div class="seg types"></div><button class="lnk" id="dimB"><svg class="i"><use href="#rulI"/></svg>أبعاد الجورب</button><canvas id="sock" width="680" height="720"></canvas><div class="three" id="three"></div><div id="cm"></div><div id="long" hidden>الرسمة أطول من الساق</div><button class="spinB" id="spinB" hidden><svg class="i"><use href="#rotI"/></svg>معاينة 360°</button><button id="see" hidden><svg class="i"><use href="#vieI"/></svg>عرض من 4 زوايا</button><div class="seg place" id="place4"><button data-p="1">الرسمة على الجانب</button><button data-p="0">الرسمة في الأمام</button></div><button class="lnk" id="shot4" data-shot><svg class="i"><use href="#camI"/></svg>صور الجورب: وضعيات وخلفيات</button></aside>
+<aside><div class="seg types"></div><button class="lnk" id="dimB"><svg class="i"><use href="#rulI"/></svg>أبعاد الجورب</button><canvas id="sock" width="680" height="720"></canvas><div class="three" id="three"></div><div id="cm"></div><div id="long" hidden>الرسمة أطول من الساق، وتكمل على القدم</div><button class="spinB" id="spinB" hidden><svg class="i"><use href="#rotI"/></svg>معاينة 360°</button><button id="see" hidden><svg class="i"><use href="#vieI"/></svg>عرض من 4 زوايا</button><div class="seg place" id="place4"><button data-p="1">الرسمة على الجانب</button><button data-p="0">الرسمة في الأمام</button></div><button class="lnk" id="shot4" data-shot><svg class="i"><use href="#camI"/></svg>صور الجورب: وضعيات وخلفيات</button></aside>
 </main>
 <footer><button id="back">السابق</button><button id="next">التالي</button></footer>
 
@@ -921,24 +921,26 @@ const rotP=(p,a,c)=>{const x=p[0]-c[0],y=p[1]-c[1],k=Math.cos(a),q=Math.sin(a);p
 function buildMesh(beta=0,sq=1,tf=0){
  const D0=dims(),J=FOOT.J,n=FOOT.n;if(!FP){const r=atob(FOOT.b),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);FP=new Int16Array(u.buffer)}
  const k=S.footcm/26,top=S.legcm,pv=PVT[1]*k,ls=(top-pv)/(26.5-PVT[1]),low=top<26.4*k,g=mixf(1,S.wcm/10/k,.55),P=[],M=[],hm=34+20;let hr=0,rf=0;
- for(let i=0;i<n;i++){const t=FOOT.t[i],a=FOOT.a[i],o=[];let c=[0,0,0];for(let j=0;j<J;j++){const q=(i*J+j)*6;o.push([FP[q]/600,FP[q+1]/600,FP[q+2]/600,FP[q+3]/600,FP[q+4]/3000,FP[q+5]/600,FP[q+1]/600]);for(let d=0;d<3;d++)c[d]+=o[j][d]/J}
+ for(let i=0;i<n;i++){const t=FOOT.t[i],a=FOOT.a[i],o=[];let c=[0,0,0];for(let j=0;j<J;j++){const q=(i*J+j)*6;o.push([FP[q]/600,FP[q+1]/600,FP[q+2]/600,FP[q+3]/600,FP[q+4]/3000,FP[q+5]/600,FP[q+1]/600,FP[q]/600]);for(let d=0;d<3;d++)c[d]+=o[j][d]/J}
   const rho=o.map(p=>Math.hypot(p[0]-PVT[0],p[1]-PVT[1])*k),sp=t==0?PVT[1]-a:t==1?a/1.5708*9:9+a-PVT[0];if(t==1){hr+=rho[0]/41;rf+=rho[J/2]/41}
   for(const p of o){if(tf)rotP(p,-smooth((sp-11.8)/8.6)*tf,[18.6,3.9]);if(beta)rotP(p,smooth((sp+3.5)/14.5)*beta,[5.2,8])}
   for(let d=0;d<3;d++)c[d]=o.reduce((s,p)=>s+p[d],0)/J;const U=low?o.map(p=>t==0?pv+(a-PVT[1])*k:p[6]*k):null;const cuff=!low&&t==0&&(a-PVT[1])*ls>top-pv-S.cuffcm;
   for(const p of o){const z=g-(cuff?.015:0);p[0]=(c[0]+(p[0]-c[0])*z)*k;p[2]=p[2]*z*k*sq;p[1]=t==0&&!low?pv+(a-PVT[1])*ls:(c[1]+(p[1]-c[1])*z)*k}
   if(low)o.forEach((p,j)=>p[6]=U[j]);P.push(o);M.push({t,a,rho})}
  if(low)trimLeg(P,top,k,J,n);
- const leg=top-S.cuffcm-pv,V=[],I=[],toeA=[],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],nrm=v=>{const l=Math.hypot(...v)||1;return v.map(q=>q/l)};
- const lg=top-S.cuffcm-pv,lcm=v=>v<9?v*lg/9:lg+(v-9)*k,emit=(a,b)=>{const s=V.length/12;for(let i=a;i<=b;i++)for(let j=0;j<=J;j++){const jj=j%J,p=P[i][jj],m=M[i],T=nrm(sub(P[i][(jj+1)%J],P[i][(jj-1+J)%J])),L=sub(P[Math.min(i+1,n-1)][jj],P[Math.max(i-1,0)][jj]),N=i>n-3?nrm(sub(p,P[n-12][jj]).map((v,d)=>d?v*.5:v+1)):nrm([T[2]*L[1]-T[1]*L[2],T[0]*L[2]-T[2]*L[0],T[1]*L[0]-T[0]*L[1]]),cm=low?p[3]:m.t==0?Math.max(-S.cuffcm,(p[3]<0?p[3]/3.6*S.cuffcm:lcm(p[3]))):lcm(p[3]);V.push(p[0],p[1],p[2],N[0],N[1],N[2],T[0],T[1],T[2],(j/J-.5)*6.2831853,cm,p[4]);toeA.push(-p[5]*k)}
+ const dc=low&&decal(),xc=P[0].reduce((s,p)=>s+p[7],0)/J*k,leg=top-S.cuffcm-pv,V=[],I=[],toeA=[],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],nrm=v=>{const l=Math.hypot(...v)||1;return v.map(q=>q/l)};
+ const lg=top-S.cuffcm-pv,lcm=v=>v<9?v*lg/9:lg+(v-9)*k,emit=(a,b)=>{const s=V.length/12;for(let i=a;i<=b;i++)for(let j=0;j<=J;j++){const jj=j%J,p=P[i][jj],m=M[i],T=nrm(sub(P[i][(jj+1)%J],P[i][(jj-1+J)%J])),L=sub(P[Math.min(i+1,n-1)][jj],P[Math.max(i-1,0)][jj]),N=i>n-3?nrm(sub(p,P[n-12][jj]).map((v,d)=>d?v*.5:v+1)):nrm([T[2]*L[1]-T[1]*L[2],T[0]*L[2]-T[2]*L[0],T[1]*L[0]-T[0]*L[1]]),cm=low?p[3]:m.t==0?Math.max(-S.cuffcm,(p[3]<0?p[3]/3.6*S.cuffcm:lcm(p[3]))):lcm(p[3]);V.push(p[0],p[1],p[2],N[0],N[1],N[2],T[0],T[1],T[2],dc&&cm>0?(j/J<.5?-1:1)*clamp(1.5708-(p[7]*k-xc)*3.14159/S.wcm,0,3.1415):(j/J-.5)*6.2831853,cm,p[4]);toeA.push(-p[5]*k)}
   for(let i=0;i<b-a;i++)for(let j=0;j<J;j++){const q=s+i*(J+1)+j;I.push(q,q+J+1,q+1,q+1,q+J+1,q+J+2)}};
  emit(0,n-1);
  const box=[1e9,-1e9,1e9,-1e9];for(let i=0;i<V.length;i+=12){box[0]=Math.min(box[0],V[i]);box[1]=Math.max(box[1],V[i]);box[2]=Math.min(box[2],V[i+1]);box[3]=Math.max(box[3],V[i+1])}
  return{V:new Float32Array(V),toe:new Float32Array(toeA),I:new Uint16Array(I),D:{...D0,leg,r0:hr,rf},box,ring:P[0]};
 }
+// رسمة مفردة أطول من الساق القصيرة: تُبسط على جانب الكاحل دون مطّ
+const decal=()=>!!S.G&&S.side&&!S.rep&&!S.leg.p&&!footOn()&&S.legcm<26.4*S.footcm/26&&legPart().h>legRows();
 // جورب أقصر: تُقصّ الساق عند الارتفاع المطلوب ويبدأ المطاط من خط القص، ويبقى شكل القدم والكاحل كما هو
 function trimLeg(P,top,k,J,n){const cut=[];let far=0;for(let j=0;j<J;j++){let i=0;while(i<n-30&&P[i+1][j][6]>top)i++;const a=P[i][j][6],b=P[i+1][j][6],f=i+clamp((a-top)/((a-b)||1),0,1);cut.push(f);far=Math.max(far,f)}
- const m=Math.min(n-18,Math.ceil(far)+22),O=P.map(r=>r.map(p=>p.slice())),cc=S.cuffcm,f0=top-cc-22.9*k;
- for(let j=0;j<J;j++){let d=0;for(let i=0;i<n;i++){const t=i<m?cut[j]+(m-cut[j])*i/m:i,a=Math.min(n-2,Math.floor(t)),w=t-a,A=O[a][j],B=O[a+1][j],p=P[i][j];for(let q=0;q<7;q++)p[q]=A[q]+(B[q]-A[q])*w;if(i){const r=P[i-1][j];d+=Math.hypot(p[0]-r[0],p[1]-r[1],p[2]-r[2])}const e=d-cc;p[3]=e<0?e:mixf(e,Math.max(.01,p[3]*k+f0),smooth(e/9))}}}
+ const flat=decal();const m=Math.min(n-18,Math.ceil(far)+22),O=P.map(r=>r.map(p=>p.slice())),cc=S.cuffcm,f0=top-cc-22.9*k;
+ for(let j=0;j<J;j++){let d=0;for(let i=0;i<n;i++){const t=i<m?cut[j]+(m-cut[j])*i/m:i,a=Math.min(n-2,Math.floor(t)),w=t-a,A=O[a][j],B=O[a+1][j],p=P[i][j];for(let q=0;q<8;q++)p[q]=A[q]+(B[q]-A[q])*w;if(i){const r=P[i-1][j];d+=Math.hypot(p[0]-r[0],p[1]-r[1],p[2]-r[2])}const e=d-cc;p[3]=e<0?e:flat?Math.max(.01,top-cc-p[6]):mixf(e,Math.max(.01,p[3]*k+f0),smooth(e/9))}}}
 const VS=`#version 300 es
 precision highp float;in vec3 p,n,t;in vec3 a;in float toe;uniform vec3 C,rt,up,cd;uniform vec2 k;uniform float mode,uo,N,fy;uniform vec4 io;uniform float iy;
 out vec3 vn,vt;out vec3 va;out float vu,vtoe;out vec3 wp;
@@ -947,7 +949,7 @@ void main(){vec3 P=rt3(p)+vec3(io.x,iy,io.y),n0=rt3(n),t0=rt3(t);wp=P;if(mode>.5
 vn=vec3(dot(n0,rt),dot(n0,up),dot(n0,cd));vt=vec3(dot(t0,rt),dot(t0,up),dot(t0,cd));va=a;vtoe=toe;vu=a.x/6.2831853*N+uo;}`;
 const FS=`#version 300 es
 precision highp float;in vec3 vn,vt;in vec3 va;in float vu,vtoe;in vec3 wp;out vec4 o;
-uniform sampler2D skin;uniform float TL,DL,DRF;uniform float mode,fy,N,H,CR,CC,LR,F0,rpc,rev,RL,HK;uniform vec3 bg,trim,foot;
+uniform sampler2D skin;uniform float TL,DL,DRF,DC;uniform float mode,fy,N,H,CR,CC,LR,F0,rpc,rev,RL,HK;uniform vec3 bg,trim,foot;
 void main(){
  if(mode>.5){o=vec4(0.,0.,0.,exp(-max(0.,wp.y-fy)/foot.x)*foot.y);return;}
  if(mode<-.5){vec3 n=normalize(vn);if(n.z<0.)n=-n;float d1=max(0.,dot(n,normalize(vec3(-.45,.7,.6)))),d2=max(0.,dot(n,normalize(vec3(.75,-.1,.5)))),rim=pow(1.-max(0.,n.z),2.5);float occ=smoothstep(-.2,2.6,vtoe-1.);vec3 r=trim*(.66+.42*d1+.14*d2)*mix(.66,1.,occ)*mix(.86,1.,smoothstep(0.,.6,n.z));r+=vec3(.16,.06,.03)*rim*.35+vec3(.06)*pow(d1,14.);o=vec4(r,1.);return;}
@@ -955,9 +957,9 @@ void main(){
  vec3 c=texture(skin,vec2(vu/N,(clamp(floor(row),0.,H-1.)+.5)/H)).rgb;if(cm>rev*RL*1.9)c=bg;
  float hw=fwidth(hk)+.004,hm=smoothstep(HK-hw,HK+hw,hk),tw=fwidth(vtoe)+.03,tm=smoothstep(-TL-tw,-TL+tw,vtoe);hm=cm<0.?0.:1.-hm;c=mix(c,trim,max(hm,tm));
  vec3 n=normalize(vn);bool back=!gl_FrontFacing;if(back)n=-n;
- bool cuff=cm<0.;float rib=cuff?.42:.03;
+ bool cuff=cm<0.;float rib=cuff?.42:DC>.5?0.:.03;
  float rp=vu*6.2831853/4.;n=normalize(n+normalize(vt)*rib*sin(rp));
- float fw=fwidth(vu),f=clamp(1.25-fw*3.2,0.,1.),x=fract(vu),y=fract(row+abs(x-.5)*.95);
+ float fw=fwidth(vu),f=(DC>.5&&!cuff)?0.:clamp(1.25-fw*3.2,0.,1.),x=fract(vu),y=fract(row+abs(x-.5)*.95);
  float st=smoothstep(.16,0.,min(x,1.-x))*.55+smoothstep(.28,0.,min(y,1.-y))*.6;
  n.y+=(y-.5)*.28*f;n.x+=(.5-x)*.22*f;n=normalize(n);
  float ns=fract(sin(dot(floor(vec2(vu*2.,row*2.)),vec2(12.9898,78.233)))*43758.5453);
@@ -966,7 +968,7 @@ void main(){
  float kd=max(0.,(dot(n,K)+.35)/1.35),fd=max(0.,(dot(n,F)+.3)/1.3),sky=.5+.5*n.y,nv=max(0.,n.z);
  float E=.27+.17*sky+.60*kd*(.55+.45*kd)+.24*fd;
  // التظليل الداخلي: بين الغرز، وتحت المطاط، وعند ثنية الكاحل
- float ao=1.;ao*=1.-.27*st*f;ao*=1.-(cuff?.15:.02)*(.5-.5*cos(rp));
+ float ao=1.;ao*=1.-.27*st*f;ao*=1.-(cuff?.15:DC>.5?0.:.02)*(.5-.5*cos(rp));
  if(abs(cm)<.10)ao*=.78;if(cm>0.)ao*=1.-.13*exp(-cm*2.2);
  if(cm>0.)ao*=1.-.10*smoothstep(.05,0.,abs(hk-HK));
  ao*=mix(.86,1.,smoothstep(0.,.55,nv));
@@ -996,6 +998,8 @@ function bakeSock(){
  if(S.leg.p){const z=zoneFill(S.leg,LR,N,-L.t);d.set(z.subarray(0,N*LR),CR*N)}
  d.set(L.d.subarray(0,show*N),(CR+off)*N);
  if(footOn())d.set(footFill(FR,pre,Math.round(1.571*D.rf*S.rpc)),F0*N);
+ // ساق أقصر من الرسمة: تكمل الرسمة على الكاحل وظهر القدم كما في القماش المتصل
+ if(!S.rep&&!S.leg.p){const t=D.leg*S.rpc,g=F0+pre-t-1.571*D.rf*S.rpc;for(let r=Math.max(0,Math.ceil(t)-off);r<L.h;r++){const f=Math.round(off+r+g);if(f<F0||f>=H)continue;for(let q=0;q<N;q++){const v=L.d[r*N+q];if(v!=S.bg)d[f*N+q]=v}}}
  skI={N,H,CR,LR,F0:F0+pre,mid:L.mid,d,off};skI.v=whole(skI);skC=toCanvas({d:skI.v,w:N,h:H});skinOK=false;
 }
 // الرسمة التي يقطعها الكعب أو الأصابع لا تظهر في المعاينة (وملف الماكينة لا يتغيّر)
@@ -1016,7 +1020,7 @@ function legMesh(){const R0=buildMesh(0,1,0).ring,J=R0.length,V=[],I=[],T=[],n=4
  for(let i=0;i<=n;i++){const h=i/n*50-3,u=Math.max(0,h)/46,z=.985+.20*Math.sin(Math.min(1,u*2.2)*1.571)*(1-.35*u);for(let j=0;j<=J;j++){const p=R0[j%J],a=R0[(j+1)%J],b=R0[(j-1+J)%J],t=[a[0]-b[0],a[2]-b[2]],l=Math.hypot(...t)||1;let N=[t[1]/l,0,-t[0]/l];if(N[0]*(p[0]-c[0])+N[2]*(p[2]-c[1])<0)N=N.map(v=>-v);V.push(c[0]+(p[0]-c[0])*z,top+h,c[1]+(p[2]-c[1])*z,...N,0,1,0,0,h,0);T.push(h)}}
  for(let i=0;i<n;i++)for(let j=0;j<J;j++){const q=i*(J+1)+j;I.push(q,q+1,q+J+1,q+1,q+J+2,q+J+1)}return{V:new Float32Array(V),toe:new Float32Array(T),I:new Uint16Array(I),box:[0,0,0,0]}}
 const MC=new Map();
-function useMesh(beta,sq,tf=0){const key=[S.wcm,S.legcm,S.footcm,S.cuffcm,S.footw,beta,sq,tf].join();let m=MC.get(key);if(!m){m=beta=="leg"?legMesh():buildMesh(beta,sq,tf);if(MC.size>9){const[k,o]=MC.entries().next().value;MC.delete(k);if(o.g&&gl)for(const b of["vb","tb","ib"])gl.deleteBuffer(o[b])}MC.set(key,m)}
+function useMesh(beta,sq,tf=0){const key=[S.wcm,S.legcm,S.footcm,S.cuffcm,S.footw,beta,sq,tf,decal()].join();let m=MC.get(key);if(!m){m=beta=="leg"?legMesh():buildMesh(beta,sq,tf);if(MC.size>9){const[k,o]=MC.entries().next().value;MC.delete(k);if(o.g&&gl)for(const b of["vb","tb","ib"])gl.deleteBuffer(o[b])}MC.set(key,m)}
  if(G3&&m.g!=G3){for(const[b,d,t]of[["vb",m.V],["tb",m.toe],["ib",m.I,1]]){m[b]=gl.createBuffer();const T=t?gl.ELEMENT_ARRAY_BUFFER:gl.ARRAY_BUFFER;gl.bindBuffer(T,m[b]);gl.bufferData(T,d,gl.STATIC_DRAW)}m.g=G3}return beta=="leg"?m:msh=m}
 // تنعيم بلا فلاتر المتصفح: تصغير ثم تكبير على مراحل
 function soft(src,w,h,n){let a=src;for(let i=0;i<n;i++){const o=document.createElement("canvas");o.width=Math.max(4,Math.round(a.width*.6));o.height=Math.max(4,Math.round(a.height*.6));const x=o.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(a,0,0,o.width,o.height);a=o}for(let i=0;i<n;i++){const o=document.createElement("canvas");o.width=Math.round(a.width/.6);o.height=Math.round(a.height/.6);const x=o.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(a,0,0,o.width,o.height);a=o}return a}
@@ -1030,7 +1034,7 @@ function sock3(cv,yaw,pitch,zm=1,o={}){
  g.useProgram(G3.pr);g.bindTexture(g.TEXTURE_2D,G3.tx);
  if(!skinOK||G3.has!=has){g.pixelStorei(g.UNPACK_ALIGNMENT,1);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,has?skC:skinBlank());for(const[a,b]of[[g.TEXTURE_MIN_FILTER,g.NEAREST],[g.TEXTURE_MAG_FILTER,g.NEAREST],[g.TEXTURE_WRAP_S,g.REPEAT],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,a,b);skinOK=true;G3.has=has}
  v3("C",c.C);v3("rt",c.rt);v3("up",c.up);v3("cd",c.cd);g.uniform2f(U.k,c.k*cv.height/cv.width,c.k);
- f("N",I.N);f("H",I.H);f("CR",I.CR);f("CC",S.cuffcm);f("LR",I.LR);f("F0",I.F0);f("rpc",S.rpc);f("rev",reveal);f("RL",rl);f("TL",.17*S.footcm);f("DL",dims().leg);f("DRF",1.571*dims().rf);f("HK",heelK());f("uo",uo);v3("bg",bg.map(q=>q/255));v3("trim",tr.map(q=>q/255));f("fy",0);
+ f("N",I.N);f("H",I.H);f("CR",I.CR);f("CC",S.cuffcm);f("LR",I.LR);f("F0",I.F0);f("rpc",S.rpc);f("rev",reveal);f("RL",rl);f("TL",.17*S.footcm);f("DL",dims().leg);f("DRF",1.571*dims().rf);f("HK",heelK());f("DC",decal()?1:0);f("uo",uo);v3("bg",bg.map(q=>q/255));v3("trim",tr.map(q=>q/255));f("fy",0);
  const bind=m=>{g.bindBuffer(g.ARRAY_BUFFER,m.vb);for(let i=0;i<4;i++){g.enableVertexAttribArray(i);g.vertexAttribPointer(i,3,g.FLOAT,false,48,i*12)}g.bindBuffer(g.ARRAY_BUFFER,m.tb);g.enableVertexAttribArray(4);g.vertexAttribPointer(4,1,g.FLOAT,false,0,0);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,m.ib)},mesh=leg=>{for(const q of L){const m=leg||q.m;bind(m);g.uniform4f(U.io,q.x||0,q.z||0,Math.cos(q.r||0),Math.sin(q.r||0));g.uniform1f(U.iy,q.y);g.drawElements(g.TRIANGLES,m.I.length,g.UNSIGNED_SHORT,0)}};
  // ظل الجورب نفسه على الأرض، عريض وناعم ثم أدقّ عند نقطة الملامسة
  if(!o.air&&c.cd[1]>-.02){const z=Math.min(1,(qual<.9?150:260)/cv.height);g.disable(g.DEPTH_TEST);g.enable(g.BLEND);g.blendEquation(g.MAX);f("mode",1);for(const[dec,al,n]of qual<.9&&!o.fit?[[7,.46,4]]:[[13,.40,5],[2.2,.62,3]]){size(Math.round(cv.width*z),Math.round(cv.height*z));v3("foot",[dec,al,0]);mesh();const t=soft(glc,0,0,n),y=t.getContext("2d");y.globalCompositeOperation="destination-in";for(const V of[0,1]){const e=V?y.createLinearGradient(0,0,0,t.height):y.createLinearGradient(0,0,t.width,0);e.addColorStop(0,V?"#000":"#0000");e.addColorStop(.14,"#000");e.addColorStop(V?.95:.86,"#000");e.addColorStop(1,"#0000");y.fillStyle=e;y.fillRect(0,0,t.width,t.height)}x.globalAlpha=Math.min(1,o.sh??1);x.drawImage(t,0,0,cv.width,cv.height)}x.globalAlpha=1;g.disable(g.BLEND)}
@@ -1114,11 +1118,11 @@ function paintBg(x,w,h,id,lay){if(id=="none")return;const[a,b]=bgOf(id),g=lay?x.
 function fourUp(c,id){const W=c.width,H=c.height,x=c.getContext("2d"),t=document.createElement("canvas"),n=W>=H*1.3?4:2;paintBg(x,W,H,id);const dk=["green","navy","wine","dark"].includes(id),cw=W/n,ch=H/(4/n);x.textAlign="center";x.fillStyle=dk?"#fff":"#002623";x.font=`600 ${Math.round(Math.min(cw,ch)*.05)}px Rubik,Tahoma`;VIEWS.forEach((v,i)=>{const a=W-(i%n+1)*cw,b=Math.floor(i/n)*ch;t.width=Math.round(cw);t.height=Math.round(ch*.84);sock3(t,v[2],v[3],1,{fit:.07});x.drawImage(t,a,b+ch*.03);x.fillText(v[1],a+cw/2,b+ch*.94)})}
 /* صور الاستوديو: جورب مصوّر بإضاءة حقيقية على قدم حقيقية الشكل، ويُركّب عليه التصميم غرزة بغرزة */
 const TP=new Map(),LIN=Float32Array.from({length:256},(_,i)=>Math.pow(i/255,2.2)),GAM=Uint8ClampedArray.from({length:4097},(_,i)=>Math.round(255*Math.pow(i/4096,1/2.2)));
-const tplOf=n=>{if(TP.has(n)){const p=TP.get(n);TP.delete(n);TP.set(n,p);return p}const B="tpl/"+n,pd=async(u)=>{const i=await img(u),c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(i,0,0);const d=x.getImageData(0,0,c.width,c.height);c.width=1;return d},p=Promise.all([pd(B+".webp"),pd(B+"_uv.png"),pd(B+"_m.webp"),fetch(B+".json").then(r=>{if(!r.ok)throw 0;return r.json()})]).then(([P,U,M,j])=>({P,U:U.data,M:M.data,w:P.width,j})).catch(e=>{TP.delete(n);throw e});TP.set(n,p);if(TP.size>3)TP.delete(TP.keys().next().value);return p};
+const tplOf=(f,dc)=>{const n=f+(dc?"+":"");if(TP.has(n)){const p=TP.get(n);TP.delete(n);TP.set(n,p);return p}const B="tpl/"+f,pd=async(u)=>{const i=await img(u),c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(i,0,0);const d=x.getImageData(0,0,c.width,c.height);c.width=1;return d},p=Promise.all([pd(B+".webp"),pd(B+(dc?"_uvd.png":"_uv.png")),pd(B+"_m.webp"),fetch(B+".json").then(r=>{if(!r.ok)throw 0;return r.json()})]).then(([P,U,M,j])=>({P,U:U.data,M:M.data,w:P.width,j})).catch(e=>{TP.delete(n);throw e});TP.set(n,p);if(TP.size>3)TP.delete(TP.keys().next().value);return p};
 // ترقيم الرسومات المنفصلة على القماش (أجزاء الرسمة الواحدة المتقاربة رقم واحد)
 function motifs(I,bg,N){if(I.ids)return I.ids;const{d,H}=I,id=new Int32Array(N*H);let n=0;const g=2;for(let s=0;s<d.length;s++){if(d[s]==bg||id[s])continue;n++;const st=[s];id[s]=n;let a=1e9,b=-1,c=0,cnt=0;const all=[s];while(st.length){const p=st.pop(),x=p%N,y=p/N|0;cnt++;a=Math.min(a,y);b=Math.max(b,y);for(let j=-g;j<=g;j++)for(let i=-g;i<=g;i++){const v=y+j;if(v<0||v>=H)continue;const q=v*N+((x+i)%N+N)%N;if(d[q]!=bg&&!id[q]){id[q]=n;st.push(q);all.push(q)}}}if(b-a>90||cnt>N*40)for(const q of all)id[q]=-1}for(let i=0;i<id.length;i++)if(id[i]<0)id[i]=0;return I.ids=id}
-async function photo(n,skin=1,step=1){const{P,U,M,w,j}=await tplOf(n);if(S.G&&!skC)bakeSock();const has=!!S.G&&!!skC,I=skI,O=Math.floor(w/step),out=new ImageData(O,O),o=out.data,p=P.data,hw=w/2,N=S.total,D=dims(),kk=S.legcm/26.5,PAL=(has?S.pal:[[255,255,255],[152,133,97]]).map(c=>c.map(v=>LIN[v])),bg=has?S.bg:0,tr=has?(S.trim??S.bg):1,sk=SKINS[skin].map((v,i)=>LIN[v]/LIN[[222,170,140][i]]),HK=heelK(),rpc=S.rpc;
- const kf=S.footcm/26,zh=(j.h||26.5)-(j.c||3.6),zo=S.legcm-S.cuffcm-zh*kf,TL=.17*25.6,cell=(k,u,v)=>{const C=j.cen[k],t=u+C[1],T=t-Math.floor(t),z=v*45-5,cm=z*kf+zo*Math.min(1,z/zh);let d=T-(S.side?C[0]:.5);d-=Math.round(d);const q=((Math.floor(I.mid+C[2]*d*N)%N)+N)%N,row=Math.floor(z<0?(z/3.6+1)*I.CR:cm<D.leg?I.CR+cm*rpc:I.F0+(cm-D.leg-1.571*D.rf)*rpc);return clamp(row,0,I.H-1)*N+q};
+async function photo(n,skin=1,step=1){const dc=/_/.test(n)&&decal(),{P,U,M,w,j}=await tplOf(n,dc);if(S.G&&!skC)bakeSock();const has=!!S.G&&!!skC,I=skI,O=Math.floor(w/step),out=new ImageData(O,O),o=out.data,p=P.data,hw=w/2,N=S.total,D=dims(),kk=S.legcm/26.5,PAL=(has?S.pal:[[255,255,255],[152,133,97]]).map(c=>c.map(v=>LIN[v])),bg=has?S.bg:0,tr=has?(S.trim??S.bg):1,sk=SKINS[skin].map((v,i)=>LIN[v]/LIN[[222,170,140][i]]),HK=heelK(),rpc=S.rpc;
+ const kf=S.footcm/26,zh=(j.h||26.5)-(j.c||3.6),zo=S.legcm-S.cuffcm-zh*kf,TL=.17*25.6,cell=(k,u,v)=>{const C=j.cen[k],t=u+C[1],T=t-Math.floor(t),z=v*45-5,cm=z*kf+(dc?0:zo*Math.min(1,z/zh));let d=T-(S.side?C[0]:.5);d-=Math.round(d);const q=((Math.floor(I.mid+C[2]*d*N)%N)+N)%N,row=Math.floor(z<0?(z/3.6+1)*I.CR:cm<D.leg?I.CR+cm*rpc:I.F0+(cm-D.leg-1.571*D.rf)*rpc);return clamp(row,0,I.H-1)*N+q};
  const look=(k,u,v,hk,to)=>{if(hk*2.2<HK||to<TL)return tr;if(!has)return 0;const c=cell(k,u,v),g=I.d[c];return g!=bg&&cut&&cut.has(k*1e5+cut.id[c])?bg:g};
  // رسمة لا تكتمل لأن الكعب أو الأصابع يقطعانها: لا تظهر في الصورة
  let cut=null;if(has&&(S.rep||S.leg.p||S.foot.p||S.fct)){const id=motifs(I,bg,N);if(id){cut=new Set();cut.id=id;for(let y=0;y<hw;y+=2)for(let x=0;x<hw;x+=2){const A=(y*w+x)*4,k=Math.floor(U[A+2]/61)-1;if(k<0||M[(y*2*w+x*2)*4]<200)continue;const hk=U[A+2+hw*4]/255*2.2,to=(U[A+2]%61)/10;if(hk<HK+.02||to<TL+.1){const c=cell(k,(U[A]*256+U[A+1])/65535,(U[A+hw*4]*256+U[A+1+hw*4])/65535);if(id[c])cut.add(k*1e5+id[c])}}}}
@@ -1295,7 +1299,7 @@ addEventListener("resize",()=>{layCrop();draw();if($("patDlg").open)edraw()});
 if(window.top===window.self&&/^http/.test(location.protocol)){history.replaceState({z:0},"");const arm=()=>{if(!history.state||!history.state.z)history.pushState({z:1},"")};addEventListener("pointerdown",arm,{once:true});
  addEventListener("popstate",()=>{const d=$$("dialog[open]").pop();if(d)d.close();else if(libOn)$("lview").hidden?libClose():viewClose();else if(step>1)go(step-1);else return;arm()})}
 // تنبيه عند صدور نسخة أحدث بدل بقاء الصفحة القديمة مفتوحة
-{const V="febde41cf3",chk=()=>{if(document.hidden||!/^http/.test(location.protocol)||inClaude())return;fetch("v.txt",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(/^[0-9a-f]{10}$/.test(t)&&t!=V)$("upd").hidden=false}).catch(()=>{})};$("upd").onclick=()=>location.reload();setTimeout(chk,2500);addEventListener("visibilitychange",chk);setInterval(chk,6e5)}
+{const V="a45a50a185",chk=()=>{if(document.hidden||!/^http/.test(location.protocol)||inClaude())return;fetch("v.txt",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(/^[0-9a-f]{10}$/.test(t)&&t!=V)$("upd").hidden=false}).catch(()=>{})};$("upd").onclick=()=>location.reload();setTimeout(chk,2500);addEventListener("visibilitychange",chk);setInterval(chk,6e5)}
 if("serviceWorker"in navigator&&location.protocol=="https:"&&window.top===window.self)navigator.serviceWorker.register("sw.js").catch(()=>{});
 /* التصدير: BMP مفهرس غير مضغوط */
 function bmp(data,w,h,cols,bits){
