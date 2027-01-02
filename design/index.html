@@ -358,7 +358,7 @@ header h1 button{display:flex;align-items:center;gap:9px;padding:4px 6px;margin:
 @media (max-width:559px),(max-width:720px) and (min-height:501px){#exG{grid-template-columns:1fr;gap:10px}.exb{height:36dvh}#exG figure:last-child .exb{height:25dvh}#exS2{grid-template-columns:1fr}#exDlg .acts{bottom:-16px;padding-bottom:14px;margin-bottom:-16px}#exDlg .acts .full{padding:12px 6px;font-size:16px}#exK button{flex:1;width:auto}}
 @media(max-height:500px) and (min-width:560px){#exDlg{width:97vw;padding-bottom:0!important}.exb{height:calc(100dvh - 150px)}#exG{margin-top:6px}#exDlg .acts{bottom:0;margin:0;padding:6px 0 10px}#exDlg .acts .full{padding:9px}}
 #exG{clear:both}
-</style>
+#upd{position:fixed;z-index:60;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#6b1f2a;color:#fff;border-radius:14px;padding:14px 22px;font-weight:600;box-shadow:0 8px 30px #0006;max-width:92vw}#upd[hidden]{display:none}#shot4{background:#988561;color:#001a18;border-color:#988561;font-weight:600}#shot4 .i{color:#001a18}</style>
 </head>
 <body data-step="1">
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -473,7 +473,7 @@ header h1 button{display:flex;align-items:center;gap:9px;padding:4px 6px;margin:
 <button class="tool" id="fresh" style="align-self:center;margin-top:auto">رسمة جديدة</button>
 </div>
 </div>
-<aside><div class="seg types"></div><button class="lnk" id="dimB"><svg class="i"><use href="#rulI"/></svg>أبعاد الجورب</button><canvas id="sock" width="680" height="720"></canvas><div class="three" id="three"></div><div id="cm"></div><div id="long" hidden>الرسمة أطول من الساق</div><button class="spinB" id="spinB" hidden><svg class="i"><use href="#rotI"/></svg>معاينة 360°</button><button id="see" hidden><svg class="i"><use href="#vieI"/></svg>عرض من 4 زوايا</button><div class="seg place" id="place4"><button data-p="1">الرسمة على الجانب</button><button data-p="0">الرسمة في الأمام</button></div><button class="lnk" id="shot4" data-shot><svg class="i"><use href="#camI"/></svg>حفظ صورة الجورب</button></aside>
+<aside><div class="seg types"></div><button class="lnk" id="dimB"><svg class="i"><use href="#rulI"/></svg>أبعاد الجورب</button><canvas id="sock" width="680" height="720"></canvas><div class="three" id="three"></div><div id="cm"></div><div id="long" hidden>الرسمة أطول من الساق</div><button class="spinB" id="spinB" hidden><svg class="i"><use href="#rotI"/></svg>معاينة 360°</button><button id="see" hidden><svg class="i"><use href="#vieI"/></svg>عرض من 4 زوايا</button><div class="seg place" id="place4"><button data-p="1">الرسمة على الجانب</button><button data-p="0">الرسمة في الأمام</button></div><button class="lnk" id="shot4" data-shot><svg class="i"><use href="#camI"/></svg>صور الجورب: وضعيات وخلفيات</button></aside>
 </main>
 <footer><button id="back">السابق</button><button id="next">التالي</button></footer>
 
@@ -498,7 +498,7 @@ header h1 button{display:flex;align-items:center;gap:9px;padding:4px 6px;margin:
 <div class="lb">التنظيف<div class="seg n" id="exN"></div><button class="tool" id="exY" aria-pressed="false">نصفان متطابقان</button></div><div class="lb">الألوان<div class="seg n" id="exK"></div></div><div class="lb"><div id="exP"></div><button class="tool" id="exU"><svg class="i"><use href="#undoI"/></svg>تراجع</button></div></div>
 <p id="exL" hidden>النقشة صغيرة في هذه الصورة. اطلب من الزبون صورة أقرب، أو قلّل حجم النقشة لتصبح أنظف.</p><div class="acts"><button class="full" id="exZt" hidden>هذه هي النقشة، علّم الأداة</button><button class="full" id="exA">استخدامها كرسمة رئيسية</button><button class="full alt" id="exB">حفظها كنقشة متكرّرة</button></div></dialog>
 <dialog id="lrDlg"><h2>علّم الأداة من تعديلاتك</h2><p class="h">بعد أن تنهي التعديل في برنامج ياشا تاتش، ارفع الصورتين هنا. تقارن الأداة بينهما وتصحّح النقوش القادمة بالطريقة نفسها.</p><div id="lrS"><button id="lr1"><canvas hidden></canvas><b>صورة الجورب الأصلية</b><small>الصورة التي أرسلها الزبون</small></button><button id="lr2"><canvas hidden></canvas><b>النقشة النهائية</b><small>ملف BMP المحفوظ من ياشا تاتش</small></button></div><button class="full" id="lrGo" disabled>تعليم الأداة</button><p id="lrN"></p><h3 id="lrO">مهام السحب السابقة</h3><div id="lrL"></div><input type="file" id="lrF" accept="image/*,.bmp" hidden><input type="file" id="lrU" accept="image/*,.bmp" hidden></dialog>
-<dialog id="stDlg"><h2>صورة الجورب</h2><div id="stG"><div id="stV"><canvas id="stC"></canvas></div><div id="stO"><h3>الوضعية</h3><div id="stP"></div><div id="stKw" hidden><h3>لون البشرة</h3><div id="stK"></div></div><h3>الخلفية</h3><div id="stB"></div><h3>الأبعاد</h3><div id="stZ"></div><div class="acts"><button class="full" id="stS">حفظ الصورة</button><button class="full alt" id="stA">حفظ كل الوضعيات</button></div></div></div></dialog>
+<button id="upd" hidden>صدرت نسخة أحدث. اضغط للتحديث</button><dialog id="stDlg"><h2>صورة الجورب</h2><div id="stG"><div id="stV"><canvas id="stC"></canvas></div><div id="stO"><h3>الوضعية</h3><div id="stP"></div><div id="stKw" hidden><h3>لون البشرة</h3><div id="stK"></div></div><h3>الخلفية</h3><div id="stB"></div><h3>الأبعاد</h3><div id="stZ"></div><div class="acts"><button class="full" id="stS">حفظ الصورة</button><button class="full alt" id="stA">حفظ كل الوضعيات</button></div></div></div></dialog>
 <dialog id="askDlg"><h2 id="askT"></h2><input id="askI" maxlength="40" autocomplete="off"><button class="full" id="askOk">حفظ</button><button class="full alt" id="askCopy">حفظ كنسخة جديدة</button><button class="full alt" data-close>إلغاء</button></dialog>
 <dialog id="moveDlg"><h2>نقل المكتبة إلى جهاز آخر</h2><button class="full" id="lexp">تنزيل ملف المكتبة</button><button class="full alt" id="limp">إضافة من ملف</button><button class="full alt" data-close>إغلاق</button></dialog>
 
@@ -920,20 +920,25 @@ const POSE=.6,FOOT={"n": 121, "J": 112, "t": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 const rotP=(p,a,c)=>{const x=p[0]-c[0],y=p[1]-c[1],k=Math.cos(a),q=Math.sin(a);p[0]=c[0]+x*k+y*q;p[1]=c[1]-x*q+y*k};
 function buildMesh(beta=0,sq=1,tf=0){
  const D0=dims(),J=FOOT.J,n=FOOT.n;if(!FP){const r=atob(FOOT.b),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);FP=new Int16Array(u.buffer)}
- const k=S.footcm/26,top=S.legcm,pv=PVT[1]*k,ls=(top-pv)/(26.5-PVT[1]),g=mixf(1,S.wcm/10/k,.55),P=[],M=[],hm=34+20;let hr=0,rf=0;
- for(let i=0;i<n;i++){const t=FOOT.t[i],a=FOOT.a[i],o=[];let c=[0,0,0];for(let j=0;j<J;j++){const q=(i*J+j)*6;o.push([FP[q]/600,FP[q+1]/600,FP[q+2]/600,FP[q+3]/600,FP[q+4]/3000,FP[q+5]/600]);for(let d=0;d<3;d++)c[d]+=o[j][d]/J}
+ const k=S.footcm/26,top=S.legcm,pv=PVT[1]*k,ls=(top-pv)/(26.5-PVT[1]),low=top<26.4*k,g=mixf(1,S.wcm/10/k,.55),P=[],M=[],hm=34+20;let hr=0,rf=0;
+ for(let i=0;i<n;i++){const t=FOOT.t[i],a=FOOT.a[i],o=[];let c=[0,0,0];for(let j=0;j<J;j++){const q=(i*J+j)*6;o.push([FP[q]/600,FP[q+1]/600,FP[q+2]/600,FP[q+3]/600,FP[q+4]/3000,FP[q+5]/600,FP[q+1]/600]);for(let d=0;d<3;d++)c[d]+=o[j][d]/J}
   const rho=o.map(p=>Math.hypot(p[0]-PVT[0],p[1]-PVT[1])*k),sp=t==0?PVT[1]-a:t==1?a/1.5708*9:9+a-PVT[0];if(t==1){hr+=rho[0]/41;rf+=rho[J/2]/41}
   for(const p of o){if(tf)rotP(p,-smooth((sp-11.8)/8.6)*tf,[18.6,3.9]);if(beta)rotP(p,smooth((sp+3.5)/14.5)*beta,[5.2,8])}
-  for(let d=0;d<3;d++)c[d]=o.reduce((s,p)=>s+p[d],0)/J;const cuff=t==0&&(a-PVT[1])*ls>top-pv-S.cuffcm;
-  for(const p of o){const z=g-(cuff?.015:0);p[0]=(c[0]+(p[0]-c[0])*z)*k;p[2]=p[2]*z*k*sq;p[1]=t==0?pv+(a-PVT[1])*ls:(c[1]+(p[1]-c[1])*z)*k}
-  P.push(o);M.push({t,a,rho})}
+  for(let d=0;d<3;d++)c[d]=o.reduce((s,p)=>s+p[d],0)/J;const U=low?o.map(p=>t==0?pv+(a-PVT[1])*k:p[6]*k):null;const cuff=!low&&t==0&&(a-PVT[1])*ls>top-pv-S.cuffcm;
+  for(const p of o){const z=g-(cuff?.015:0);p[0]=(c[0]+(p[0]-c[0])*z)*k;p[2]=p[2]*z*k*sq;p[1]=t==0&&!low?pv+(a-PVT[1])*ls:(c[1]+(p[1]-c[1])*z)*k}
+  if(low)o.forEach((p,j)=>p[6]=U[j]);P.push(o);M.push({t,a,rho})}
+ if(low)trimLeg(P,top,k,J,n);
  const leg=top-S.cuffcm-pv,V=[],I=[],toeA=[],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],nrm=v=>{const l=Math.hypot(...v)||1;return v.map(q=>q/l)};
- const vk=(S.legcm-S.cuffcm)/22.9,emit=(a,b)=>{const s=V.length/12;for(let i=a;i<=b;i++)for(let j=0;j<=J;j++){const jj=j%J,p=P[i][jj],m=M[i],T=nrm(sub(P[i][(jj+1)%J],P[i][(jj-1+J)%J])),L=sub(P[Math.min(i+1,n-1)][jj],P[Math.max(i-1,0)][jj]),N=i>n-3?nrm(sub(p,P[n-12][jj]).map((v,d)=>d?v*.5:v+1)):nrm([T[2]*L[1]-T[1]*L[2],T[0]*L[2]-T[2]*L[0],T[1]*L[0]-T[0]*L[1]]),cm=m.t==0?Math.max(-S.cuffcm,(p[3]<0?p[3]/3.6*S.cuffcm:p[3]*vk)):p[3]*vk;V.push(p[0],p[1],p[2],N[0],N[1],N[2],T[0],T[1],T[2],(j/J-.5)*6.2831853,cm,p[4]);toeA.push(-p[5]*k)}
+ const lg=top-S.cuffcm-pv,lcm=v=>v<9?v*lg/9:lg+(v-9)*k,emit=(a,b)=>{const s=V.length/12;for(let i=a;i<=b;i++)for(let j=0;j<=J;j++){const jj=j%J,p=P[i][jj],m=M[i],T=nrm(sub(P[i][(jj+1)%J],P[i][(jj-1+J)%J])),L=sub(P[Math.min(i+1,n-1)][jj],P[Math.max(i-1,0)][jj]),N=i>n-3?nrm(sub(p,P[n-12][jj]).map((v,d)=>d?v*.5:v+1)):nrm([T[2]*L[1]-T[1]*L[2],T[0]*L[2]-T[2]*L[0],T[1]*L[0]-T[0]*L[1]]),cm=low?p[3]:m.t==0?Math.max(-S.cuffcm,(p[3]<0?p[3]/3.6*S.cuffcm:lcm(p[3]))):lcm(p[3]);V.push(p[0],p[1],p[2],N[0],N[1],N[2],T[0],T[1],T[2],(j/J-.5)*6.2831853,cm,p[4]);toeA.push(-p[5]*k)}
   for(let i=0;i<b-a;i++)for(let j=0;j<J;j++){const q=s+i*(J+1)+j;I.push(q,q+J+1,q+1,q+1,q+J+1,q+J+2)}};
  emit(0,n-1);
  const box=[1e9,-1e9,1e9,-1e9];for(let i=0;i<V.length;i+=12){box[0]=Math.min(box[0],V[i]);box[1]=Math.max(box[1],V[i]);box[2]=Math.min(box[2],V[i+1]);box[3]=Math.max(box[3],V[i+1])}
  return{V:new Float32Array(V),toe:new Float32Array(toeA),I:new Uint16Array(I),D:{...D0,leg,r0:hr,rf},box,ring:P[0]};
 }
+// جورب أقصر: تُقصّ الساق عند الارتفاع المطلوب ويبدأ المطاط من خط القص، ويبقى شكل القدم والكاحل كما هو
+function trimLeg(P,top,k,J,n){const cut=[];let far=0;for(let j=0;j<J;j++){let i=0;while(i<n-30&&P[i+1][j][6]>top)i++;const a=P[i][j][6],b=P[i+1][j][6],f=i+clamp((a-top)/((a-b)||1),0,1);cut.push(f);far=Math.max(far,f)}
+ const m=Math.min(n-18,Math.ceil(far)+22),O=P.map(r=>r.map(p=>p.slice())),cc=S.cuffcm,f0=top-cc-22.9*k;
+ for(let j=0;j<J;j++){let d=0;for(let i=0;i<n;i++){const t=i<m?cut[j]+(m-cut[j])*i/m:i,a=Math.min(n-2,Math.floor(t)),w=t-a,A=O[a][j],B=O[a+1][j],p=P[i][j];for(let q=0;q<7;q++)p[q]=A[q]+(B[q]-A[q])*w;if(i){const r=P[i-1][j];d+=Math.hypot(p[0]-r[0],p[1]-r[1],p[2]-r[2])}const e=d-cc;p[3]=e<0?e:mixf(e,Math.max(.01,p[3]*k+f0),smooth(e/9))}}}
 const VS=`#version 300 es
 precision highp float;in vec3 p,n,t;in vec3 a;in float toe;uniform vec3 C,rt,up,cd;uniform vec2 k;uniform float mode,uo,N,fy;uniform vec4 io;uniform float iy;
 out vec3 vn,vt;out vec3 va;out float vu,vtoe;out vec3 wp;
@@ -948,23 +953,23 @@ void main(){
  if(mode<-.5){vec3 n=normalize(vn);if(n.z<0.)n=-n;float d1=max(0.,dot(n,normalize(vec3(-.45,.7,.6)))),d2=max(0.,dot(n,normalize(vec3(.75,-.1,.5)))),rim=pow(1.-max(0.,n.z),2.5);float occ=smoothstep(-.2,2.6,vtoe-1.);vec3 r=trim*(.66+.42*d1+.14*d2)*mix(.66,1.,occ)*mix(.86,1.,smoothstep(0.,.6,n.z));r+=vec3(.16,.06,.03)*rim*.35+vec3(.06)*pow(d1,14.);o=vec4(r,1.);return;}
  float cm=va.y,hk=va.z,tb=3.14159265-abs(va.x),row=cm<0.?(cm/CC+1.)*CR:cm<DL?CR+cm*rpc:F0+(cm-DL-DRF)*rpc;
  vec3 c=texture(skin,vec2(vu/N,(clamp(floor(row),0.,H-1.)+.5)/H)).rgb;if(cm>rev*RL*1.9)c=bg;
- float hw=fwidth(hk)+.004,hm=smoothstep(HK-hw,HK+hw,hk),tw=fwidth(vtoe)+.03,tm=smoothstep(-TL-tw,-TL+tw,vtoe);hm=1.-hm;c=mix(c,trim,max(hm,tm));
+ float hw=fwidth(hk)+.004,hm=smoothstep(HK-hw,HK+hw,hk),tw=fwidth(vtoe)+.03,tm=smoothstep(-TL-tw,-TL+tw,vtoe);hm=cm<0.?0.:1.-hm;c=mix(c,trim,max(hm,tm));
  vec3 n=normalize(vn);bool back=!gl_FrontFacing;if(back)n=-n;
- bool cuff=cm<0.;float rib=cuff?.62:.06;
+ bool cuff=cm<0.;float rib=cuff?.42:.03;
  float rp=vu*6.2831853/4.;n=normalize(n+normalize(vt)*rib*sin(rp));
- float fw=fwidth(vu),f=clamp(1.5-fw*1.9,0.,1.),x=fract(vu),y=fract(row+abs(x-.5)*.95);
+ float fw=fwidth(vu),f=clamp(1.25-fw*3.2,0.,1.),x=fract(vu),y=fract(row+abs(x-.5)*.95);
  float st=smoothstep(.16,0.,min(x,1.-x))*.55+smoothstep(.28,0.,min(y,1.-y))*.6;
  n.y+=(y-.5)*.28*f;n.x+=(.5-x)*.22*f;n=normalize(n);
  float ns=fract(sin(dot(floor(vec2(vu*2.,row*2.)),vec2(12.9898,78.233)))*43758.5453);
  // إضاءة استوديو: صندوق ضوء كبير من أعلى اليسار، وعاكس من اليمين، وارتداد الأرضية
  vec3 K=normalize(vec3(-.50,.58,.64)),F=normalize(vec3(.82,.10,.56));
  float kd=max(0.,(dot(n,K)+.35)/1.35),fd=max(0.,(dot(n,F)+.3)/1.3),sky=.5+.5*n.y,nv=max(0.,n.z);
- float E=.145+.15*sky+.80*kd*kd*(1.35-.35*kd)+.21*fd;
+ float E=.27+.17*sky+.60*kd*(.55+.45*kd)+.24*fd;
  // التظليل الداخلي: بين الغرز، وتحت المطاط، وعند ثنية الكاحل
- float ao=1.;ao*=1.-.27*st*f;ao*=1.-(cuff?.20:.05)*(.5-.5*cos(rp));
+ float ao=1.;ao*=1.-.27*st*f;ao*=1.-(cuff?.15:.02)*(.5-.5*cos(rp));
  if(abs(cm)<.10)ao*=.78;if(cm>0.)ao*=1.-.13*exp(-cm*2.2);
- ao*=1.-.10*smoothstep(.05,0.,abs(hk-HK));
- ao*=mix(.80,1.,smoothstep(0.,.55,nv));
+ if(cm>0.)ao*=1.-.10*smoothstep(.05,0.,abs(hk-HK));
+ ao*=mix(.86,1.,smoothstep(0.,.55,nv));
  vec3 lin=pow(c,vec3(2.2));lin*=.97+.05*ns;
  // زغب القطن: هالة خفيفة عند الحواف تأخذ لون الخيط
  float sheen=pow(1.-nv,3.5);
@@ -1018,7 +1023,7 @@ function soft(src,w,h,n){let a=src;for(let i=0;i<n;i++){const o=document.createE
 function sock3(cv,yaw,pitch,zm=1,o={}){
  initGL();const b0=o.beta??(pitch<-.6?.15:POSE),L=(o.inst||[{}]).map(q=>{const b=q.beta??b0,tf=q.tf??o.tf??(o.air||o.sq<1?0:b*.86),m=useMesh(b,o.sq??1,tf);return{...q,m,y:(q.y||0)-m.box[2]}});msh=L[0].m;
  const has=!!S.G&&!!skC,I=has?skI:{...ZERO,N:S.total,mid:S.total/2},bg=has?S.pal[S.bg]:[255,255,255],tr=has?S.pal[S.trim??S.bg]:[152,133,97];let c=cam(cv,yaw,pitch,o.roll||0);const x=cv.getContext("2d");c.k*=zm;if(o.fit!=null)c=fitCam(c,cv,L,o.fit);
- const uo=I.mid-((S.side?.25:0)+(S.side&&o.us||0))*I.N,rl=dims().leg+PADL;
+ const uo=I.mid-((S.side?.25:0)+(S.side&&o.us||0))*I.N,rl=dims().leg+dims().LF+PADL;
  x.setTransform(1,0,0,1,0,0);if(!o.keep)x.clearRect(0,0,cv.width,cv.height);x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";
  if(!G3){for(const q of L)sockCPU(x,cv,{...c,C:[c.C[0]-(q.x||0),c.C[1]-q.y,c.C[2]-(q.z||0)]},I,bg,tr,uo,has);return}
  const g=gl,U=G3.U,v3=(n,v)=>U[n]&&g.uniform3f(U[n],...v),f=(n,v)=>U[n]&&g.uniform1f(U[n],v),size=(W,H)=>{if(glc.width!=W||glc.height!=H){glc.width=W;glc.height=H}g.viewport(0,0,W,H);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)};
@@ -1040,12 +1045,12 @@ function sockCPU(x,cv,c,I,bg,tr,uo,has){
  const Q=[];for(let t=0;t<msh.I.length;t+=6)Q.push(t);const ix=msh.I;Q.sort((a,b)=>Z[ix[a]]+Z[ix[a+5]]-Z[ix[b]]-Z[ix[b+5]]);
  for(const t of Q){const a=ix[t],b=ix[t+2],e=ix[t+1],f=ix[t+5],th=(V[a*12+9]+V[b*12+9])/2,cm=(V[a*12+10]+V[e*12+10])/2;const hk=(V[a*12+11]+V[e*12+11])/2;
   let k=bg;const DD=dims(),row=Math.floor(cm<0?(cm/S.cuffcm+1)*I.CR:cm<DD.leg?I.CR+cm*S.rpc:I.F0+(cm-DD.leg-1.571*DD.rf)*S.rpc),u=((Math.floor(th/6.2832*I.N+uo)%I.N)+I.N)%I.N;
-  if(has&&row>=0&&row<I.H)k=S.pal[(I.v||I.d)[row*I.N+u]];if(hk<heelK()||msh.toe[a]>-.17*S.footcm)k=tr;
+  if(has&&row>=0&&row<I.H)k=S.pal[(I.v||I.d)[row*I.N+u]];if(cm>0&&hk<heelK()||msh.toe[a]>-.17*S.footcm)k=tr;
   const nx=dot(c.rt,a,3),ny=dot(c.up,a,3),nz=dot(c.cd,a,3),back=nz<0,li=back?.3:.46+.08*ny+.66*Math.max(0,-.55*nx+.55*ny+.6*nz)+.14*Math.max(0,.8*nx+.5*nz);
   x.fillStyle=x.strokeStyle=`rgb(${k.map(q=>Math.min(255,q*li+6)|0)})`;x.beginPath();x.moveTo(X[a],Y[a]);x.lineTo(X[b],Y[b]);x.lineTo(X[f],Y[f]);x.lineTo(X[e],Y[e]);x.closePath();x.fill();x.stroke()}
 }
 const VIEWS=[["front","من الأمام",0,.44,420],["side","من الجانب",Math.PI/2,.13,720],["back","من الخلف",Math.PI,.17,420],["sole","من الأسفل",0,-1.46,420]];
-function views(){const on=step==5?$("three"):$("viewDlg").open?$("threeD"):null;if(on)$$("canvas",on).forEach((c,i)=>sock3(c,VIEWS[i][2]+(i==3?0:sway*.35),VIEWS[i][3]))}
+function views(){const on=step==5?$("three"):$("viewDlg").open?$("threeD"):null;if(on)$$("canvas",on).forEach((c,i)=>sock3(c,VIEWS[i][2]+(i==3?0:sway*.35),VIEWS[i][3],i?1:.9))}
 let hTurn=0;
 function sock(){if($("spinDlg").open)return;const to=step==4&&zt=="trim"?(S.side?1.05:1.75):0;hTurn+=(to-hTurn)*.14;if(Math.abs(to-hTurn)<.004)hTurn=to;if(step!=5)sock3($("sock"),(S.side?1.22:.5)+hTurn+rot+sway,tilt);views()}
 
@@ -1113,7 +1118,7 @@ const tplOf=n=>{if(TP.has(n)){const p=TP.get(n);TP.delete(n);TP.set(n,p);return 
 // ترقيم الرسومات المنفصلة على القماش (أجزاء الرسمة الواحدة المتقاربة رقم واحد)
 function motifs(I,bg,N){if(I.ids)return I.ids;const{d,H}=I,id=new Int32Array(N*H);let n=0;const g=2;for(let s=0;s<d.length;s++){if(d[s]==bg||id[s])continue;n++;const st=[s];id[s]=n;let a=1e9,b=-1,c=0,cnt=0;const all=[s];while(st.length){const p=st.pop(),x=p%N,y=p/N|0;cnt++;a=Math.min(a,y);b=Math.max(b,y);for(let j=-g;j<=g;j++)for(let i=-g;i<=g;i++){const v=y+j;if(v<0||v>=H)continue;const q=v*N+((x+i)%N+N)%N;if(d[q]!=bg&&!id[q]){id[q]=n;st.push(q);all.push(q)}}}if(b-a>90||cnt>N*40)for(const q of all)id[q]=-1}for(let i=0;i<id.length;i++)if(id[i]<0)id[i]=0;return I.ids=id}
 async function photo(n,skin=1,step=1){const{P,U,M,w,j}=await tplOf(n);if(S.G&&!skC)bakeSock();const has=!!S.G&&!!skC,I=skI,O=Math.floor(w/step),out=new ImageData(O,O),o=out.data,p=P.data,hw=w/2,N=S.total,D=dims(),kk=S.legcm/26.5,PAL=(has?S.pal:[[255,255,255],[152,133,97]]).map(c=>c.map(v=>LIN[v])),bg=has?S.bg:0,tr=has?(S.trim??S.bg):1,sk=SKINS[skin].map((v,i)=>LIN[v]/LIN[[222,170,140][i]]),HK=heelK(),rpc=S.rpc;
- const vk=(S.legcm-S.cuffcm)/22.9,TL=.17*25.6,cell=(k,u,v)=>{const C=j.cen[k],t=u+C[1],T=t-Math.floor(t),z=v*45-5,cm=z*vk;let d=T-(S.side?C[0]:.5);d-=Math.round(d);const q=((Math.floor(I.mid+C[2]*d*N)%N)+N)%N,row=Math.floor(z<0?(z/3.6+1)*I.CR:cm<D.leg?I.CR+cm*rpc:I.F0+(cm-D.leg-1.571*D.rf)*rpc);return clamp(row,0,I.H-1)*N+q};
+ const kf=S.footcm/26,zh=(j.h||26.5)-(j.c||3.6),zo=S.legcm-S.cuffcm-zh*kf,TL=.17*25.6,cell=(k,u,v)=>{const C=j.cen[k],t=u+C[1],T=t-Math.floor(t),z=v*45-5,cm=z*kf+zo*Math.min(1,z/zh);let d=T-(S.side?C[0]:.5);d-=Math.round(d);const q=((Math.floor(I.mid+C[2]*d*N)%N)+N)%N,row=Math.floor(z<0?(z/3.6+1)*I.CR:cm<D.leg?I.CR+cm*rpc:I.F0+(cm-D.leg-1.571*D.rf)*rpc);return clamp(row,0,I.H-1)*N+q};
  const look=(k,u,v,hk,to)=>{if(hk*2.2<HK||to<TL)return tr;if(!has)return 0;const c=cell(k,u,v),g=I.d[c];return g!=bg&&cut&&cut.has(k*1e5+cut.id[c])?bg:g};
  // رسمة لا تكتمل لأن الكعب أو الأصابع يقطعانها: لا تظهر في الصورة
  let cut=null;if(has&&(S.rep||S.leg.p||S.foot.p||S.fct)){const id=motifs(I,bg,N);if(id){cut=new Set();cut.id=id;for(let y=0;y<hw;y+=2)for(let x=0;x<hw;x+=2){const A=(y*w+x)*4,k=Math.floor(U[A+2]/61)-1;if(k<0||M[(y*2*w+x*2)*4]<200)continue;const hk=U[A+2+hw*4]/255*2.2,to=(U[A+2]%61)/10;if(hk<HK+.02||to<TL+.1){const c=cell(k,(U[A]*256+U[A+1])/65535,(U[A+hw*4]*256+U[A+1+hw*4])/65535);if(id[c])cut.add(k*1e5+id[c])}}}}
@@ -1125,7 +1130,10 @@ async function photo(n,skin=1,step=1){const{P,U,M,w,j}=await tplOf(n);if(S.G&&!s
  const c=document.createElement("canvas");c.width=c.height=O;c.getContext("2d").putImageData(out,0,0);c.anchor=j.anchor;return c}
 
 // الصورة الواقعية أولًا، وإن تعذّر تحميلها يُرسم الجورب داخل المتصفح
-const PHC=new Map();async function studioP(c,w,h,s=PHO){if(s.pose=="four"){studio(c,w,h,s);return}let t;try{const key=[s.pose,["worn","walk"].includes(s.pose)?s.skin:0,stKey.n].join();t=PHC.get(key);if(!t){t=await photo(s.pose,s.skin);PHC.set(key,t);if(PHC.size>4)PHC.delete(PHC.keys().next().value)}}catch(e){studio(c,w,h,s);return}
+const PHC=new Map();// لكل ارتفاع ساق صور خاصة به، فلا يظهر الجورب القصير طويلًا
+const tall=()=>{const t=S.legcm*26/S.footcm;return t<14.5?"_s":t<21.5?"_m":t>33?"_k":""};
+const PHOK=new Set(["duo", "lay", "pair", "side", "stand", "toe", "walk", "worn"]);const canPose=p=>!["worn","walk","duo"].includes(p)||PHOK.has(p+tall());
+async function studioP(c,w,h,s=PHO){const nm=s.pose+tall();if(s.pose=="four"||!PHOK.has(nm)){studio(c,w,h,s);return}let t;try{const key=[nm,["worn","walk"].includes(s.pose)?s.skin:0,stKey.n].join();t=PHC.get(key);if(!t){t=await photo(nm,s.skin);PHC.set(key,t);if(PHC.size>4)PHC.delete(PHC.keys().next().value)}}catch(e){studio(c,w,h,s);return}
  c.width=w;c.height=h;const x=c.getContext("2d"),lay=s.pose=="lay",k=t.anchor=="top"||t.anchor=="left"?Math.max(w,h*(w>h?1:.0))/t.width:Math.min(Math.max(w,h*.8),Math.min(w*1.18,h))/t.width;paintBg(x,w,h,s.bg,lay);x.imageSmoothingQuality="high";const a=t.anchor,f=a=="top"?(w>h?h/t.width:w/t.width*1.0):a=="left"?Math.min(w,h)/t.width*(h>w?1:1):k,W=t.width*f;x.drawImage(t,a=="left"?0:(w-W)/2,a=="top"?0:a=="left"?h-W:(h-W)*(h>w?.55:.5),W,W)}
 const stKey={n:0};
 function studio(c,w,h,s=PHO){c.width=w;c.height=h;const x=c.getContext("2d"),p=POSES.find(q=>q[0]==s.pose),k=reveal;reveal=1;try{if(!p[2]){fourUp(c,s.bg);return}const o0=p[2][0].o||{};paintBg(x,w,h,s.bg,o0.lay);const t=document.createElement("canvas");
@@ -1138,10 +1146,11 @@ function stThumbs(){const q=qual;qual=1;let i=0;const L=$$("#stP button canvas")
 {const mk=(id,a,v,t,inner)=>{const b=document.createElement("button");b.dataset.v=v;b.innerHTML=inner||"";if(t)b.append(t);b.onclick=a;$(id).append(b);return b};
  POSES.forEach(p=>mk("stP",()=>{PHO={...PHO,pose:p[0],dy:0,dp:0};stDraw()},p[0],p[1],'<canvas width="132" height="132"></canvas>'));SIZES.forEach(z=>mk("stZ",()=>{PHO={...PHO,size:z[0]};stDraw()},z[0],z[1]));
  BGS.forEach(b=>{const e=mk("stB",()=>{PHO={...PHO,bg:b[0]};stDraw();stThumbs()},b[0]);e.ariaLabel="خلفية: "+b[1];e.title=b[1]});SKINS.forEach((c,i)=>{const e=mk("stK",()=>{PHO={...PHO,skin:i};stDraw()},i);e.style.background=hex(c);e.ariaLabel="لون البشرة "+(i+1)});
- const fn=p=>(S.name||"design").replace(/[\\/:*?"<>|]/g,"")+"_"+p.replace(/ /g,"_")+".png",blob=c=>new Promise(ok=>c.toBlob(b=>b?ok(b):fetch(c.toDataURL("image/png")).then(r=>r.blob()).then(ok,()=>ok(null)))),save=async id=>{const z=SIZES.find(q=>q[0]==PHO.size),c=document.createElement("canvas"),q=qual;qual=1;await studioP(c,z[2],z[3],{...PHO,pose:id});qual=q;const b=await blob(c);c.width=1;if(b)await down(b,fn(POSES.find(p=>p[0]==id)[1]));return!!b};
- const run=async L=>{const B=[$("stS"),$("stA")];B.forEach(b=>b.disabled=true);let n=0;for(const id of L){if(L.length>1)toast("تُحفظ الصورة "+(n+1)+" من "+L.length);await new Promise(r=>setTimeout(r,L.length>1?350:20));try{if(await save(id))n++}catch(e){}}B.forEach(b=>b.disabled=false);toast(!n?"تعذّر حفظ الصورة، أعد المحاولة":n==1?"حُفظت صورة الجورب في التنزيلات":"حُفظت "+n+" صور في التنزيلات")};
- $("stS").onclick=()=>run([PHO.pose]);$("stA").onclick=()=>run(POSES.map(p=>p[0]));
- $$("[data-shot]").forEach(b=>b.onclick=()=>{PHO.dy=PHO.dp=0;stKey.n++;PHC.clear();$("stDlg").showModal();stDraw();setTimeout(stThumbs,60)});addEventListener("resize",()=>{if($("stDlg").open)stDraw()})}
+ const fn=p=>(S.name||"design").replace(/[\\/:*?"<>|]/g,"")+"_"+p.replace(/ /g,"_")+".png",blob=c=>new Promise(ok=>c.toBlob(b=>b?ok(b):fetch(c.toDataURL("image/png")).then(r=>r.blob()).then(ok,()=>ok(null)))),save=async id=>{const z=SIZES.find(q=>q[0]==PHO.size),c=document.createElement("canvas"),q=qual;qual=1;await studioP(c,z[2],z[3],{...PHO,pose:id});qual=q;const b=await blob(c);c.width=1;return b&&[fn(POSES.find(p=>p[0]==id)[1]),b]};
+ const run=async L=>{const B=[$("stS"),$("stA")],F=[],t=B[1].textContent;B.forEach(b=>b.disabled=true);for(const id of L){if(L.length>1)B[1].textContent="تجهيز "+(F.length+1)+" من "+L.length;await new Promise(r=>setTimeout(r,30));try{const f=await save(id);if(f)F.push(f)}catch(e){}}
+  try{if(F.length==1)await down(F[0][1],F[0][0]);else if(F.length)await down(await zipAll(F),fn("كل الوضعيات").replace(/png$/,"zip"))}catch(e){F.length=0}B[1].textContent=t;B.forEach(b=>b.disabled=false);toast(!F.length?"تعذّر حفظ الصورة، أعد المحاولة":F.length==1?"حُفظت صورة الجورب في التنزيلات":"حُفظت "+F.length+" صور في ملف مضغوط واحد")};
+ $("stS").onclick=()=>run([PHO.pose]);$("stA").onclick=()=>run(POSES.map(p=>p[0]).filter(canPose));
+ $$("[data-shot]").forEach(b=>b.onclick=()=>{PHO.dy=PHO.dp=0;stKey.n++;PHC.clear();if(!canPose(PHO.pose))PHO.pose="toe";$$("#stP button").forEach(e=>e.hidden=!canPose(e.dataset.v));$("stDlg").showModal();stDraw();setTimeout(stThumbs,60)});addEventListener("resize",()=>{if($("stDlg").open)stDraw()})}
 function palette(){
  $("pal").innerHTML="";
  S.pal.forEach((c,i)=>{const b=document.createElement("button");b.className="sw"+(i==S.cur?" on":"");b.style.background=hex(c);b.style.color=lum(c)>140?"#002623":"#fff";b.innerHTML='<svg class="i"><use href="#penI"/></svg>';b.ariaLabel="لون "+(i+1);
@@ -1285,6 +1294,8 @@ addEventListener("resize",()=>{layCrop();draw();if($("patDlg").open)edraw()});
 
 if(window.top===window.self&&/^http/.test(location.protocol)){history.replaceState({z:0},"");const arm=()=>{if(!history.state||!history.state.z)history.pushState({z:1},"")};addEventListener("pointerdown",arm,{once:true});
  addEventListener("popstate",()=>{const d=$$("dialog[open]").pop();if(d)d.close();else if(libOn)$("lview").hidden?libClose():viewClose();else if(step>1)go(step-1);else return;arm()})}
+// تنبيه عند صدور نسخة أحدث بدل بقاء الصفحة القديمة مفتوحة
+{const V="febde41cf3",chk=()=>{if(document.hidden||!/^http/.test(location.protocol)||inClaude())return;fetch("v.txt",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(/^[0-9a-f]{10}$/.test(t)&&t!=V)$("upd").hidden=false}).catch(()=>{})};$("upd").onclick=()=>location.reload();setTimeout(chk,2500);addEventListener("visibilitychange",chk);setInterval(chk,6e5)}
 if("serviceWorker"in navigator&&location.protocol=="https:"&&window.top===window.self)navigator.serviceWorker.register("sw.js").catch(()=>{});
 /* التصدير: BMP مفهرس غير مضغوط */
 function bmp(data,w,h,cols,bits){
@@ -1297,9 +1308,12 @@ function bmp(data,w,h,cols,bits){
 let dl=null;if(window.claude&&claude.use)claude.use("downloads").then(d=>dl=d).catch(()=>{});
 const inClaude=()=>!!(window.claude&&claude.use);
 // ملف مضغوط بسيط: يلزم فقط عند فتح الأداة من رابط لا يسمح بتنزيل BMP
-async function zipOne(name,blob){const d=new Uint8Array(await blob.arrayBuffer()),n=new TextEncoder().encode(name);let c=-1;for(const b of d){c^=b;for(let i=0;i<8;i++)c=c>>>1^(c&1?0xEDB88320:0)}c=~c>>>0;
- const h=(sig,cen)=>{const v=new DataView(new ArrayBuffer(cen?46:30));let o=0;const w=x=>{v.setUint16(o,x,true);o+=2},l=x=>{v.setUint32(o,x>>>0,true);o+=4};l(sig);if(cen)w(20);w(20);w(0x800);w(0);w(0);w(0x5c21);l(c);l(d.length);l(d.length);w(n.length);w(0);if(cen){w(0);w(0);w(0);l(0);l(0)}return new Uint8Array(v.buffer)};
- const a=h(0x04034b50),z=h(0x02014b50,1),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,1,true);e.setUint16(10,1,true);e.setUint32(12,z.length+n.length,true);e.setUint32(16,a.length+n.length+d.length,true);return new Blob([a,n,d,z,n,new Uint8Array(e.buffer)],{type:"application/zip"})}
+async function zipAll(files){const P=[],Z=[];let off=0,zl=0;for(const[name,blob]of files){const d=new Uint8Array(await blob.arrayBuffer()),n=new TextEncoder().encode(name);let c=-1;for(let i=0;i<d.length;i++)c=CRC[(c^d[i])&255]^(c>>>8);c=~c>>>0;
+ const h=(sig,cen)=>{const v=new DataView(new ArrayBuffer(cen?46:30));let o=0;const w=x=>{v.setUint16(o,x,true);o+=2},l=x=>{v.setUint32(o,x>>>0,true);o+=4};l(sig);if(cen)w(20);w(20);w(0x800);w(0);w(0);w(0x5c21);l(c);l(d.length);l(d.length);w(n.length);w(0);if(cen){w(0);w(0);w(0);l(0);l(off)}return new Uint8Array(v.buffer)};
+ P.push(h(0x04034b50),n,d);Z.push(h(0x02014b50,1),n);off+=30+n.length+d.length;zl+=46+n.length}
+ const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,zl,true);e.setUint32(16,off,true);return new Blob([...P,...Z,new Uint8Array(e.buffer)],{type:"application/zip"})}
+const CRC=Uint32Array.from({length:256},(_,i)=>{for(let k=0;k<8;k++)i=i>>>1^(i&1?0xEDB88320:0);return i});
+const zipOne=(name,blob)=>zipAll([[name,blob]]);
 async function down(blob,f){
  if(inClaude()){
   if(!dl){toast("التنزيل غير متاح من هذا الرابط");return}
