@@ -1159,8 +1159,8 @@ async function photo(n,skin=1,step=1){const dc=PHOK.has(n+"#d")&&decal(),{P,U,M,
 
 // الصورة الواقعية أولًا، وإن تعذّر تحميلها يُرسم الجورب داخل المتصفح
 const PHC=new Map();// لكل ارتفاع ساق صور خاصة به، فلا يظهر الجورب القصير طويلًا
-const tall=()=>{const t=S.legcm*26/S.footcm;return t<14.5?"_s":t<21.5?"_m":t>33?"_k":""};
-const PHOK=new Set(["duo", "duo_s", "lay", "pair", "pair_s", "side", "side_s", "stand", "stand_s", "toe", "toe_s", "walk", "walk_s", "worn", "worn_s", "duo#d", "duo_s#d", "pair#d", "pair_s#d", "side#d", "side_s#d", "stand#d", "stand_s#d", "toe#d", "toe_s#d", "walk#d", "walk_s#d", "worn_s#d"]);const canPose=p=>!["worn","walk","duo","lay"].includes(p)||PHOK.has(p+tall());
+const tall=()=>{const t=S.legcm*26/S.footcm;return t<14.5?"_s":t<21.5?"_q":t>33?"_k":""};
+const PHOK=new Set(["duo", "duo_q", "duo_s", "lay", "pair", "pair_q", "pair_s", "side", "side_q", "side_s", "stand", "stand_q", "stand_s", "toe", "toe_q", "toe_s", "walk", "walk_q", "walk_s", "worn", "worn_q", "worn_s", "duo#d", "duo_q#d", "duo_s#d", "lay#d", "pair#d", "pair_q#d", "pair_s#d", "side#d", "side_q#d", "side_s#d", "stand#d", "stand_q#d", "stand_s#d", "toe#d", "toe_q#d", "toe_s#d", "walk#d", "walk_q#d", "walk_s#d", "worn#d", "worn_q#d", "worn_s#d"]);const canPose=p=>!["worn","walk","duo","lay"].includes(p)||PHOK.has(p+tall());
 async function studioP(c,w,h,s=PHO){await bgLoad(s.bg,s.pose=="lay");const nm=s.pose+tall();if(s.pose=="four"||!PHOK.has(nm)){studio(c,w,h,s);return}let t;try{const key=[nm,["worn","walk"].includes(s.pose)?s.skin:0,stKey.n].join();t=PHC.get(key);if(!t){t=await photo(nm,s.skin);PHC.set(key,t);if(PHC.size>4)PHC.delete(PHC.keys().next().value)}}catch(e){studio(c,w,h,s);return}
  c.width=w;c.height=h;const x=c.getContext("2d"),lay=s.pose=="lay",k=t.anchor=="top"||t.anchor=="left"?Math.max(w,h*(w>h?1:.0))/t.width:Math.min(Math.max(w,h*.8),Math.min(w*1.18,h))/t.width;paintBg(x,w,h,s.bg,lay);x.imageSmoothingQuality="high";const a=t.anchor,f=a=="top"?(w>h?h/t.width:w/t.width*1.0):a=="left"?Math.min(w,h)/t.width*(h>w?1:1):k,W=t.width*f;x.drawImage(t,a=="left"?0:(w-W)/2,a=="top"?0:a=="left"?h-W:(h-W)*(h>w?.55:.5),W,W)}
 const stKey={n:0};
@@ -1332,7 +1332,7 @@ addEventListener("resize",()=>{layCrop();draw();if($("patDlg").open)edraw()});
 if(window.top===window.self&&/^http/.test(location.protocol)){history.replaceState({z:0},"");const arm=()=>{if(!history.state||!history.state.z)history.pushState({z:1},"")};addEventListener("pointerdown",arm,{once:true});
  addEventListener("popstate",()=>{const d=$$("dialog[open]").pop();if(d)d.close();else if(libOn)$("lview").hidden?libClose():viewClose();else if(step>1)go(step-1);else return;arm()})}
 // تنبيه عند صدور نسخة أحدث بدل بقاء الصفحة القديمة مفتوحة
-{const V="7a811e37bf",chk=()=>{if(document.hidden||!/^http/.test(location.protocol)||inClaude())return;fetch("v.txt",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(/^[0-9a-f]{10}$/.test(t)&&t!=V)$("upd").hidden=false}).catch(()=>{})};$("upd").onclick=()=>location.reload();setTimeout(chk,2500);addEventListener("visibilitychange",chk);setInterval(chk,6e5)}
+{const V="ddcc1fde4f",chk=()=>{if(document.hidden||!/^http/.test(location.protocol)||inClaude())return;fetch("v.txt",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(/^[0-9a-f]{10}$/.test(t)&&t!=V)$("upd").hidden=false}).catch(()=>{})};$("upd").onclick=()=>location.reload();setTimeout(chk,2500);addEventListener("visibilitychange",chk);setInterval(chk,6e5)}
 if("serviceWorker"in navigator&&location.protocol=="https:"&&window.top===window.self)navigator.serviceWorker.register("sw.js").catch(()=>{});
 /* التصدير: BMP مفهرس غير مضغوط */
 function bmp(data,w,h,cols,bits){
