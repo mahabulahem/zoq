@@ -918,18 +918,18 @@ function foldH(p,C,w){const[x,y,z]=p,n=Math.exp(-((x-C[0])**2+(y-C[1])**2)/(w*w)
 // β: ميل القدم إلى الأسفل (القدم المشدودة)، sq: تسطيح الجورب حين يكون مفرودًا
 const POSE=.74;
 function buildMesh(beta=0,sq=1,tf=0){
- const D=dims(),{R,rf,Px,Py}=D,A=[],J=112,CR=0;
+ const D=dims(),{R,rf,Px,Py}=D,A=[],J=112,CR=0,fl=sq<1;
  const wr=(d,c)=>(beta||sq<1?.008:.02)*R*Math.exp(-d*d/7)*Math.sin(d*3.3)*(.5+.5*c);
  const top=S.legcm-Py,n1=90;
  for(let i=0;i<=n1;i++){const h=top*(1-i/n1),f=h/top,g=smooth(f*1.05),cu=h>top-S.cuffcm;
-  const ak=Math.exp(-Math.pow((h-.75*R)/(1.5*R),2)),hd=R*(.93+.20*g-.07*ak-(cu?.03:0)),lat=R*(.84+.28*g-.06*ak-(cu?.03:0));
-  A.push({x:.0945*R-.2*R*g,y:Py+h,dx:1,dy:0,hd,lat,ph:0,toe:-9,w:h,part:0,cu:top-h})}
+  const ak=(fl?-.3:1)*Math.exp(-Math.pow((h-.75*R)/(1.5*R),2)),hd=R*(.93+.20*g-.07*ak-(cu?.03:0)),lat=R*(.84+.28*g-.06*ak-(cu?.03:0));
+  A.push({x:(fl?.022:.0945)*R-(fl?.1:.2)*R*g,y:Py+h,dx:1,dy:0,hd,lat,ph:0,toe:-9,w:h,part:0,cu:top-h})}
  const n2=48;
- for(let i=1;i<=n2;i++){const p=i/n2*Math.PI/2,k=i/n2,rb=rf+1.751*R+(D.r1-rf-1.751*R)*k+.30*D.r0*Math.pow(Math.sin(Math.pow(k,.92)*Math.PI),1.7),m=(rf+rb)/2;
+ for(let i=1;i<=n2;i++){const p=i/n2*Math.PI/2,k=i/n2,rb=rf+(fl?1.893:1.751)*R+(D.r1-rf-(fl?1.893:1.751)*R)*k+(fl?.17:.30)*D.r0*Math.pow(Math.sin(Math.pow(k,.92)*Math.PI),1.7),m=(rf+rb)/2;
   A.push({x:Px-Math.cos(p)*m,y:Py-Math.sin(p)*m,dx:Math.cos(p),dy:Math.sin(p),hd:(rb-rf)/2,lat:R*(.793+.17*smooth(k)+.10*Math.pow(Math.sin(2*p),1.5)),ph:p,toe:-9,w:0,m,part:i<n2/2?1:i==n2/2?2:3})}
  const n3=90,u0=1-1.55*R/D.LF;
  for(let i=1;i<=n3;i++){const t=i/n3,u=t<.6?u0*t/.6:u0+(1-u0)*Math.sin((t-.6)/.4*Math.PI/2),q=clamp((u-u0)/(1-u0),0,1),c=Math.sqrt(Math.max(1e-4,1-Math.pow(q,2.5)));
-  const fk=mixf(1,S.footw/S.wcm,smooth(u/.4)),arch=.34*smooth(u/.16)*R*Math.exp(-Math.pow((u-.27)/.2,2)),top=fk*R*mixf(1.72,.80,Math.pow(smooth(u*1.02),.86)),bot=arch,cy=(top+bot)/2,hd=(top-bot)/2*(.10+.90*c),lat=fk*R*(.98-.13*Math.exp(-Math.pow((u-.28)/.2,2))+.27*smooth((u-.15)/.55))*c;
+  const fk=mixf(1,S.footw/S.wcm,smooth(u/.4)),arch=(fl?.05:.34)*smooth(u/.16)*R*Math.exp(-Math.pow((u-.27)/.2,2)),top=fk*R*mixf(1.72,fl?1.5:.94,Math.pow(smooth(u*1.02),.86)),bot=arch,cy=(top+bot)/2,hd=(top-bot)/2*(.10+.90*c),lat=fk*R*(.98-.13*Math.exp(-Math.pow((u-.28)/.2,2))+.27*smooth((u-.15)/.55))*c;
   A.push({x:Px+u*D.LF,y:mixf(cy,cy*.86,q),dx:0,dy:1,hd,lat,ph:Math.PI/2,toe:u*D.LF-(D.LF-D.toe),w:u*D.LF,u,part:4})}
  // امتلاء القماش كأن فيه قدمًا
  const full=sq<1?1.02:1.13;for(const a of A){const k=a.part==4?full+.04*smooth(a.w/(2*R)):full;a.hd*=k;a.lat*=k}
@@ -942,7 +942,7 @@ function buildMesh(beta=0,sq=1,tf=0){
  const emit=(a,b,foot)=>{const s=V.length/12;
   for(let i=a;i<=b;i++)for(let j=0;j<=J;j++){const p=P[i][j],r=A[i],T=nrm(sub(P[i][(j+1)%J||J],P[i][(j-1+J)%J])),W=sub(P[Math.min(i+1,P.length-1)][j],P[Math.max(i-1,0)][j]);
    const N=nrm([T[2]*W[1]-T[1]*W[2],T[0]*W[2]-T[2]*W[0],T[1]*W[0]-T[0]*W[1]]),rho=r.m?r.m-Math.cos(p[3])*r.hd:0;
-   const fc=[Px-.9*R,Py-.3*R],h0=foldH(p,fc,2.3*R),e=.14,am=(r.toe>0?.8:1.15)*(sq<1?1.5:1);for(let a=0;a<3;a++){const t=p.slice(0,3);t[a]+=e;N[a]-=am*(foldH(t,fc,2.3*R)-h0)*.12/e}{const l=Math.hypot(...N);for(let a=0;a<3;a++)N[a]/=l}
+   const fc=[Px-.9*R,Py-.3*R],h0=foldH(p,fc,2.3*R),e=.14,am=(r.toe>0?.45:r.part==4?.6:.8)*(fl?1.5:1);for(let a=0;a<3;a++){const t=p.slice(0,3);t[a]+=e;N[a]-=am*(foldH(t,fc,2.3*R)-h0)*.12/e}{const l=Math.hypot(...N);for(let a=0;a<3;a++)N[a]/=l}
    // العمود: سم من أول الساق (أو من أول القدم)، والمطاط بالسالب
    const cm=foot?(r.part==4?r.w:-(Math.PI/2-r.ph)*rho):(r.part==0?r.cu-S.cuffcm:D.leg+r.ph*rho);
    V.push(p[0],p[1],p[2],N[0],N[1],N[2],T[0]*1,T[1]*1,T[2]*1,p[3],cm,foot?r.ph+10:r.ph);V[V.length-1]+=0;toeA.push(r.toe)}
@@ -970,21 +970,28 @@ void main(){
  float hx=!ft?(cm<LG?.7854+(LG-cm)/HR:abs(ph-.7854)):(cm>0.?.7854+cm/HR:abs(ph-.7854));float tb=3.14159265-abs(va.x),e=.72*HK*pow(max(0.,1.-tb/(1.34*(.6+.4*HK))),.62),hm=smoothstep(.02,-.02,hx-e)*smoothstep(.02,.06,e),tm=smoothstep(-.06,.06,vtoe+.55*cos(va.x));
  c=mix(c,trim,max(hm,tm));
  vec3 n=normalize(vn);bool back=!gl_FrontFacing;if(back)n=-n;
- bool cuff=!ft&&cm<0.;float rib=cuff?.75:(!ft?.30*(1.-smoothstep(0.,.5,ph)):.12*smoothstep(1.5,2.4,tb));
+ bool cuff=!ft&&cm<0.;float rib=cuff?.62:(!ft?.10*(1.-smoothstep(0.,.5,ph)):.05);
  float rp=vu*6.2831853/4.;n=normalize(n+normalize(vt)*rib*sin(rp));
  float fw=fwidth(vu),f=clamp(1.5-fw*1.9,0.,1.),x=fract(vu),y=fract(row+abs(x-.5)*.95);
  float st=smoothstep(.16,0.,min(x,1.-x))*.55+smoothstep(.28,0.,min(y,1.-y))*.6;
  n.y+=(y-.5)*.28*f;n.x+=(.5-x)*.22*f;n=normalize(n);
  float ns=fract(sin(dot(floor(vec2(vu*2.,row*2.)),vec2(12.9898,78.233)))*43758.5453);
- float d1=max(0.,dot(n,normalize(vec3(-.55,.62,.62)))),d2=max(0.,dot(n,normalize(vec3(.75,.15,.5)))),am=.5+.5*n.y;
- float li=.40+.17*am+.52*d1+.17*d2;
- li*=1.-.2*st*f;li*=.975+.05*ns;li*=1.-(cuff?.16:.07)*(.5-.5*cos(rp));
- if(!ft&&abs(cm)<.09)li*=.8;
- li*=1.-.22*smoothstep(.06,0.,abs(hx-e))*step(tb,1.3)*step(.02,ph);
- float rim=pow(1.-max(0.,n.z),3.);
- li*=mix(.80,1.,smoothstep(0.,.62,n.z));li*=1.-.16*(1.-smoothstep(0.,1.9,abs(ph-.55)*1.6+(ft&&cm>0.?cm*.3:0.)+(!ft&&cm<LG?(LG-cm)*.3:0.)))*smoothstep(.2,-.9,-cos(va.x));
- vec3 r=c*li+vec3(.10)*rim*(.4+.6*d1)+vec3(.018);
- if(back)r=c*(.36+.26*am)*mix(.62,1.,smoothstep(-.2,-1.,cm/CC));
+ // إضاءة استوديو: صندوق ضوء كبير من أعلى اليسار، وعاكس من اليمين، وارتداد الأرضية
+ vec3 K=normalize(vec3(-.50,.58,.64)),F=normalize(vec3(.82,.10,.56));
+ float kd=max(0.,(dot(n,K)+.35)/1.35),fd=max(0.,(dot(n,F)+.3)/1.3),sky=.5+.5*n.y,nv=max(0.,n.z);
+ float E=.145+.15*sky+.80*kd*kd*(1.35-.35*kd)+.21*fd;
+ // التظليل الداخلي: بين الغرز، وتحت المطاط، وعند ثنية الكاحل
+ float ao=1.;ao*=1.-.27*st*f;ao*=1.-(cuff?.20:.05)*(.5-.5*cos(rp));
+ if(!ft&&abs(cm)<.10)ao*=.78;if(!ft&&cm>0.)ao*=1.-.13*exp(-cm*2.2);
+ ao*=1.-.10*smoothstep(.06,0.,abs(hx-e))*step(tb,1.3)*step(.02,ph);
+ ao*=1.-.20*(1.-smoothstep(0.,1.9,abs(ph-.55)*1.6+(ft&&cm>0.?cm*.3:0.)+(!ft&&cm<LG?(LG-cm)*.3:0.)))*smoothstep(.2,-.9,-cos(va.x));
+ ao*=mix(.80,1.,smoothstep(0.,.55,nv));
+ vec3 lin=pow(c,vec3(2.2));lin*=.97+.05*ns;
+ // زغب القطن: هالة خفيفة عند الحواف تأخذ لون الخيط
+ float sheen=pow(1.-nv,3.5);
+ vec3 r=lin*E*ao+(lin*.5+.035)*sheen*(.25+.75*kd);
+ if(back)r=lin*(.16+.16*sky)*mix(.45,1.,smoothstep(-.1,-1.,cm/CC));
+ r=r/(1.+max(vec3(0.),r-.82)*.55);r=pow(clamp(r,0.,1.),vec3(1./2.2));
  o=vec4(r,1.);}`;
 let qual=1,gl=null,G3=null,glc=null,msh=null,skinOK=false,skC=null,skI=null;
 function initGL(){
